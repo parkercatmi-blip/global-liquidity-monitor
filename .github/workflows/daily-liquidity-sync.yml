@@ -1,0 +1,46 @@
+name: Daily Global Liquidity Sync (工作日北京时间 12:00)
+
+on:
+  schedule:
+    # 04:00 UTC = 12:00 Asia/Shanghai (Mon-Fri)
+    - cron: '0 4 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch daily market & high-frequency indicators
+        run: node scripts/sync_market_data.mjs --mode daily --touch-timestamp
+
+      - name: Run AI daily maintenance (if GEMINI_API_KEY is configured)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-pro' }}
+        run: node scripts/ai_maintain.mjs --mode daily
+
+      - name: Verify HTML, JS syntax, Sankey conservation & 10x10 matrix symmetry
+        run: node scripts/verify_liquidity.js
+
+      - name: Commit & push updated report
+        run: |
+          git config user.name "global-liquidity-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/latest-snapshot.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(daily): sync global liquidity indicators ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M CST'))"
+            git push
+          fi

@@ -1,0 +1,48 @@
+name: Weekly & Monthly Deep Liquidity Maintenance (每周六北京时间 12:00)
+
+on:
+  schedule:
+    # 04:00 UTC Saturday = 12:00 Asia/Shanghai Saturday
+    - cron: '0 4 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-deep-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch weekly market & FRED macro plumbing data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: node scripts/sync_market_data.mjs --mode weekly --touch-timestamp
+
+      - name: Run AI weekly & monthly deep research update (if GEMINI_API_KEY is configured)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-pro' }}
+        run: node scripts/ai_maintain.mjs --mode weekly
+
+      - name: Verify HTML, JS syntax, Sankey conservation & 10x10 matrix symmetry
+        run: node scripts/verify_liquidity.js
+
+      - name: Commit & push deep updated report
+        run: |
+          git config user.name "global-liquidity-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/latest-snapshot.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(weekly): deep macro & cross-asset liquidity update ($(TZ=Asia/Shanghai date +'%Y-%m-%d CST'))"
+            git push
+          fi

@@ -1,0 +1,4268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球跨资产资金流动性深度研究报告（2026年12月）</title>
+  <style>
+    /* ==========================================================================
+       Design System: Institutional Macro Monograph (Tufte / BIS / FT Editorial)
+       - Pure white document & table surfaces (#FFFFFF), pure black ink (#000000)
+       - High-precision semantic palette reserved strictly for SVG data encoding
+       - Zero external dependencies; crisp offline rendering & print stylesheet
+       ========================================================================== */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F7F8FA;
+      --ink: #000000;
+      --ink-secondary: #000000;
+      --rule-strong: #000000;
+      --rule-mid: #475569;
+      --rule-light: #CBD5E1;
+      --rule-hairline: #E2E8F0;
+
+      /* Data-encoding palette (strictly for charts & indicators) */
+      --c-inflow: #0F766E;      /* Deep Teal - Net Inflow / Absorption */
+      --c-inflow-soft: #CCFBF1;
+      --c-outflow: #B91C1C;     /* Deep Crimson - Net Outflow / Deleveraging */
+      --c-outflow-soft: #FEE2E2;
+      --c-gold: #B45309;        /* Burnished Amber - Gold */
+      --c-oil: #334155;         /* Petro Slate - Oil */
+      --c-metal: #C2410C;       /* Copper Rust - Industrial Metals */
+      --c-crypto: #6D28D9;      /* Electric Violet - Crypto */
+      --c-semi: #1D4ED8;        /* Silicon Cobalt - Semiconductors */
+      --c-bond: #047857;        /* Sovereign Emerald - Treasuries/MMF */
+      --c-corp: #9D174D;        /* Corporate Claret - Corporate Bonds / AI Debt */
+      --c-reit: #0E7490;        /* Architectural Cyan - Real Estate */
+      --c-equity: #4338CA;      /* Index Indigo - Broad Equities */
+
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --max-w: 1320px;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      line-height: 1.22;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0 0 0.85rem;
+      color: var(--ink);
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Layout Shell */
+    .page-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Sticky Editorial Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      border-color: var(--rule-strong);
+      background: var(--bg-subtle);
+      outline: none;
+    }
+
+    /* Masthead */
+    .masthead {
+      padding: 42px 0 28px;
+      border-bottom: 2px solid var(--rule-strong);
+    }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 10px;
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1.03rem;
+      max-width: 66ch;
+      line-height: 1.7;
+    }
+
+    .thesis-box {
+      border-left: 3px solid var(--rule-strong);
+      padding: 4px 0 4px 18px;
+    }
+
+    .thesis-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .thesis-box p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
+    /* Macro KPI Strip (4x2 Symmetrical Grid) */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .kpi-cell {
+      padding: 15px 16px;
+      border-right: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-cell:nth-child(4n) {
+      border-right: none;
+    }
+
+    .kpi-cell:nth-last-child(-n+4) {
+      border-bottom: none;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Section Architecture */
+    .section {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .sec-desc {
+      max-width: 78ch;
+      font-size: 0.94rem;
+      margin: 6px 0 0;
+    }
+
+    /* Controls / Segmented Buttons */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .ctrl-btn[aria-pressed="true"],
+    .ctrl-btn.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    /* Chart Frames */
+    .chart-frame {
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      padding: 20px 20px 14px;
+      position: relative;
+    }
+
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chart-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    /* Sankey Info Bar */
+    .sankey-inspector {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--rule-light);
+      border-left: 4px solid #000000;
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .inspector-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* Two-column layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Asset Drilldown Inspector Card */
+    .drill-card {
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: #FFFFFF;
+    }
+
+    .drill-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      margin-bottom: 14px;
+    }
+
+    .drill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .drill-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .dm-box {
+      border: 1px solid var(--rule-light);
+      padding: 8px 10px;
+      border-radius: 3px;
+    }
+
+    .dm-k {
+      font-size: 0.73rem;
+      display: block;
+    }
+
+    .dm-v {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .drill-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.87rem;
+    }
+
+    .drill-list li {
+      padding-left: 12px;
+      border-left: 2px solid #000000;
+    }
+
+    .drill-list strong {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    /* Quarterly Small Multiples */
+    .multiples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--rule-light);
+      border-top: 3px solid #000000;
+      padding: 12px 14px 10px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mini-card:hover,
+    .mini-card.selected {
+      border-color: #000000;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .mini-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .mini-status {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .mini-note {
+      font-size: 0.76rem;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    /* Institutional Three-Line Table (三线表: Pure White Cells + Pure Black Ink) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      background: #FFFFFF;
+    }
+
+    table.data-table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 0.85rem;
+    }
+
+    table.data-table thead th {
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+      font-weight: 700;
+      padding: 11px 10px;
+      border-bottom: 1.5px solid #000000;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    table.data-table thead th:hover {
+      text-decoration: underline;
+    }
+
+    table.data-table tbody td {
+      background: #FFFFFF;
+      color: #000000;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--rule-hairline);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tbody tr {
+      cursor: pointer;
+    }
+
+    table.data-table tbody tr:hover td {
+      outline: none;
+      box-shadow: inset 0 -1px 0 #000000, inset 0 1px 0 #000000;
+    }
+
+    .flow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bar-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 104px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Deep Research Monographs Grid */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .dossier-card {
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: #FFFFFF;
+    }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule-light);
+      margin-bottom: 10px;
+    }
+
+    .dossier-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .dossier-body p {
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .dossier-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Macro Framework Cards & Scenario Simulator */
+    .macro-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .pillar-card {
+      border: 1px solid var(--rule-strong);
+      border-top: 3px solid #000000;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: #FFFFFF;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .pillar-card h4 {
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+
+    .scenario-panel {
+      margin-top: 24px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: #FFFFFF;
+    }
+
+    .scenario-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #000000;
+      margin-bottom: 16px;
+    }
+
+    .scenario-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sc-kpi {
+      border: 1px solid var(--rule-light);
+      padding: 10px 12px;
+      border-radius: 3px;
+      background: #FFFFFF;
+    }
+
+    .sc-kpi-label {
+      font-size: 0.74rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .sc-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .scenario-summary {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid #000000;
+      border-top: 1px solid var(--rule-hairline);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    /* Fu Peng Shrink-Circle & Options Microstructure Desk */
+    .desk-panel {
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: #FFFFFF;
+      margin-top: 22px;
+    }
+
+    .desk-subhead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #000000;
+      margin-bottom: 16px;
+    }
+
+    .slider-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 14px;
+      border: 1px solid var(--rule-light);
+      border-radius: 3px;
+      background: #FFFFFF;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: #000000;
+      cursor: pointer;
+    }
+
+    .slider-hint {
+      font-size: 0.72rem;
+    }
+
+    .risk-banner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .risk-box {
+      border: 1px solid #000000;
+      border-left-width: 4px;
+      padding: 10px 12px;
+      border-radius: 3px;
+      background: #FFFFFF;
+    }
+
+    .risk-box-k {
+      font-size: 0.73rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .risk-box-v {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .water-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .water-card {
+      border: 1px solid var(--rule-light);
+      border-left: 3px solid #000000;
+      padding: 10px 12px;
+      border-radius: 3px;
+      background: #FFFFFF;
+    }
+
+    .water-card h4 {
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .water-card p {
+      font-size: 0.8rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--rule-light);
+      border-radius: 3px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .check-row.triggered {
+      border-color: #000000;
+      border-left: 4px solid var(--c-outflow);
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: #000000;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid #000000;
+      border-radius: 3px;
+      background: #FFFFFF;
+      font-size: 0.85rem;
+    }
+
+    .meter-bar-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 320px;
+      height: 10px;
+      border: 1px solid #000000;
+      background: #FFFFFF;
+      position: relative;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    /* Five-Act Part Banners, Logic Chain, Paradox Box & Playbook */
+    .logic-chain {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: 1.5px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .logic-step {
+      padding: 11px 12px;
+      border-right: 1px solid var(--rule-light);
+      text-decoration: none;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.15s ease;
+    }
+
+    .logic-step:last-child {
+      border-right: none;
+    }
+
+    .logic-step:hover {
+      background: var(--bg-subtle);
+    }
+
+    .logic-step-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .logic-step-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .logic-step-sub {
+      font-size: 0.72rem;
+    }
+
+    .part-banner {
+      margin-top: 46px;
+      padding: 14px 0 10px;
+      border-top: 2.5px solid #000000;
+      border-bottom: 1px solid #000000;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .part-banner-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .part-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1.5px solid #000000;
+      background: #000000;
+      color: #FFFFFF;
+      letter-spacing: 0.06em;
+    }
+
+    .part-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+
+    .part-question {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .paradox-box {
+      margin-bottom: 22px;
+      border: 1.5px solid #000000;
+      border-left: 5px solid #000000;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      background: #FFFFFF;
+    }
+
+    .paradox-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .paradox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .paradox-item strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.85rem;
+    }
+
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .playbook-card {
+      border: 1px solid #000000;
+      border-top: 4px solid #000000;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      background: #FFFFFF;
+    }
+
+    .playbook-weight {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 4px 0 8px;
+    }
+
+    .playbook-card p {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .playbook-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .evidence-strip {
+      margin-top: 22px;
+      border: 1px solid #000000;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      background: #FFFFFF;
+    }
+
+    .sync-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 10px;
+      border: 1px solid #000000;
+      border-radius: var(--radius);
+      background: #FFFFFF;
+    }
+
+    .sync-toggle input {
+      accent-color: #000000;
+      cursor: pointer;
+    }
+
+    /* Floating SVG Tooltip */
+    .tooltip {
+      position: fixed;
+      z-index: 120;
+      pointer-events: none;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #000000;
+      border-radius: 3px;
+      padding: 10px 12px;
+      max-width: 300px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--rule-hairline);
+      padding-bottom: 4px;
+    }
+
+    /* SVG Interactive States */
+    svg text {
+      fill: #000000;
+      font-family: var(--font-sans);
+    }
+
+    .sankey-link {
+      transition: opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .sankey-node {
+      cursor: pointer;
+    }
+
+    .scatter-bubble {
+      cursor: pointer;
+      transition: transform 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .matrix-cell {
+      cursor: pointer;
+      transition: stroke-width 0.12s ease;
+    }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #000000;
+      font-size: 0.8rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell {
+        border-right: 1px solid var(--rule-light);
+        border-bottom: 1px solid var(--rule-light);
+      }
+      .kpi-cell:nth-child(4n) {
+        border-right: 1px solid var(--rule-light);
+      }
+      .kpi-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .kpi-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+      .masthead-grid,
+      .split-grid,
+      .equal-grid,
+      .dossier-grid,
+      .report-footer {
+        grid-template-columns: 1fr;
+      }
+      .multiples-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .macro-pillars,
+      .scenario-kpis,
+      .slider-strip,
+      .risk-banner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-wrap {
+        padding: 0 14px 56px;
+      }
+      .topbar-inner {
+        padding: 8px 14px;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell {
+        border-right: 1px solid var(--rule-light);
+        border-bottom: 1px solid var(--rule-light);
+      }
+      .kpi-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .multiples-grid,
+      .macro-pillars,
+      .scenario-kpis,
+      .slider-strip,
+      .risk-banner,
+      .checklist-grid,
+      .logic-chain,
+      .paradox-grid,
+      .playbook-grid,
+      .evidence-strip {
+        grid-template-columns: 1fr;
+      }
+      .logic-step {
+        border-right: none;
+        border-bottom: 1px solid var(--rule-light);
+      }
+      .sankey-inspector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .topbar, .control-bar, .tooltip {
+        display: none !important;
+      }
+      .section {
+        break-inside: avoid;
+      }
+      .page-wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-tag">GLOBAL LIQUIDITY MONITOR // DEC 2026</div>
+      <nav class="nav-links" aria-label="五篇报告导航">
+        <a href="#part-1">一、宏观总闸门</a>
+        <a href="#part-2">二、供给与资金流</a>
+        <a href="#part-3">三、缩圈与共振</a>
+        <a href="#part-4">四、交易台与策略</a>
+        <a href="#part-5">五、全资产底稿</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- MASTHEAD -->
+    <section class="masthead">
+      <div class="kicker-row">
+        <span>GLOBAL MACRO &amp; CROSS-ASSET LIQUIDITY MONOGRAPH // 机构级全球流动性深度研报</span>
+        <span>数据基准期：2026年11月–12月初（FOMC 12月9日 &amp; BOJ 中旬议息前夕）</span>
+      </div>
+      <div class="masthead-grid">
+        <div>
+          <h1>全球跨资产资金流动性深度研究</h1>
+          <p class="subtitle">
+            严格遵循<strong>“宏观水闸（Why）→ 供给抽血与资金流向（Where）→ 缩圈次序与挤兑共振（How）→ 期权踩踏、情景联动与策略落地（Action）→ 全谱系底稿（Evidence）”</strong>五篇递进框架，全维度覆盖黄金、石油、金属、加密货币、半导体、国债/货基、大企业发债、房产/REITs 与宽基权益。
+          </p>
+        </div>
+        <aside class="thesis-box" aria-label="核心判断">
+          <div class="thesis-label">Executive Thesis // 核心研判</div>
+          <p>
+            2026 年底全球广义流动性存量虽创 <strong>$105.2T</strong> 高位，但边际流动性已发生质变：<strong>ON RRP 缓冲垫归零</strong>叠加美国 <strong>$2.0T 赤字 / $1.0T TGA</strong> 与<strong>大企业 $2.58T 天量发债</strong>，将 10Y 美债推上 5.05%、IG 企业债推至 5.95%。高实际利率、一级供给抽血与 <strong>USD/JPY 160–161</strong> 套息警戒共振，正迫使外圈高弹性资产率先“破圈出清”，资金向现金/短债/优质信用债与跨区核心权益收缩。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MACRO KPI STRIP -->
+    <section class="kpi-strip" aria-label="核心宏观流动性基准指标">
+      <div class="kpi-cell">
+        <span class="kpi-label">全球广义流动性 (G4 M2/M3)</span>
+        <span class="kpi-val">$105.2T</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-bond);"></span>美国 M2 $23.53T（存量高但边际受限）</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Fed 净流动性 / ON RRP</span>
+        <span class="kpi-val">$5.75T / ≈$0</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-outflow);"></span>TGA ~$1.0T；$2T RRP 海绵垫已耗尽</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">美国10年期国债 / 实际利率</span>
+        <span class="kpi-val">5.05% / ~1.75%</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-outflow);"></span>名义 5.01–5.08% 减核心PCE 3.3%</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">美元指数 (DXY) / USD·JPY</span>
+        <span class="kpi-val">105.1 / 160.5</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-gold);"></span>美元21个月高点；日元触干预红线</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">全球货币市场基金 (MMF)</span>
+        <span class="kpi-val">&gt;$13.5T</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-inflow);"></span>12月初单周净流入超 +$115B</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">美国企业债 YTD 发行量</span>
+        <span class="kpi-val">$2.58T</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-corp);"></span>同比 +19.9%（AI 占非金融 IG ~31%）</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">企业债收益率 (IG / HY)</span>
+        <span class="kpi-val">5.95% / 8.40%</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-corp);"></span>OAS 利差 94bp / 351bp（吸金阶梯）</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">加密现货ETF &amp; 稳定币</span>
+        <span class="kpi-val">-$6.2B / -$20B</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-crypto);"></span>11月BTC ETF创纪录流出；暗线收缩</span>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE 5-ACT LOGIC CHAIN BAR -->
+    <nav class="logic-chain" aria-label="研报五篇逻辑主线">
+      <a class="logic-step" href="#part-1">
+        <span class="logic-step-tag">PART I · WHY</span>
+        <span class="logic-step-title">宏观水闸与央行撕裂</span>
+        <span class="logic-step-sub">为何 M2 涨但资产跌？净流动性与 G4</span>
+      </a>
+      <a class="logic-step" href="#part-2">
+        <span class="logic-step-tag">PART II · WHERE</span>
+        <span class="logic-step-title">一级抽血与资金迁徙</span>
+        <span class="logic-step-sub">企债 $2.58T、桑基流向、短期 vs YTD</span>
+      </a>
+      <a class="logic-step" href="#part-3">
+        <span class="logic-step-tag">PART III · HOW</span>
+        <span class="logic-step-title">缩圈次序与挤兑共振</span>
+        <span class="logic-step-sub">吃鸡缩圈雷达、变现四象限、10×10 矩阵</span>
+      </a>
+      <a class="logic-step" href="#part-4">
+        <span class="logic-step-tag">PART IV · ACTION</span>
+        <span class="logic-step-title">期权台、推演与哑铃策略</span>
+        <span class="logic-step-sub">负Gamma/Vanna、情景联动、右侧触发器</span>
+      </a>
+      <a class="logic-step" href="#part-5">
+        <span class="logic-step-tag">PART V · EVIDENCE</span>
+        <span class="logic-step-title">全谱系底稿与口径分级</span>
+        <span class="logic-step-sub">11大资产三线表、分类研报、数据说明</span>
+      </a>
+    </nav>
+
+    <!-- ========================================================================
+         PART I: MACRO LIQUIDITY FOUNDATION (WHY)
+         ======================================================================== -->
+    <div class="part-banner" id="part-1">
+      <div class="part-banner-left">
+        <span class="part-code">PART I</span>
+        <span class="part-title">第一篇｜总闸门：全球宏观流动性与政策分化</span>
+      </div>
+      <span class="part-question">核心命题：广义货币 M2 仍在扩张，为何全球资产却出现流动性紧缩？</span>
+    </div>
+
+    <section class="section" id="macro-framework" style="padding-top:24px;">
+      <!-- Core Macro Paradox Box -->
+      <div class="paradox-box">
+        <div class="paradox-head">
+          <h3>核心业务悖论拆解：为什么全球 M2 创 $105.2T 新高，黄金、铜与比特币却同步大跌？</h3>
+          <span class="drill-tag">存量 Stock ≠ 边际 Flow</span>
+        </div>
+        <div class="paradox-grid">
+          <div class="paradox-item">
+            <strong>① 缓冲海绵归零，财政发债直抽准备金</strong>
+            过去 2 万亿美元隔夜逆回购（ON RRP）已彻底耗尽。现在美国 2 万亿财政赤字与约 1 万亿 TGA 账户的每一次缴款回笼，都直接从私营银行准备金（$2.90T）抽血，边际流动性弹性大幅收紧。
+          </div>
+          <div class="paradox-item">
+            <strong>② “国债 + AI 企债”双重一级供给吞噬增量</strong>
+            新增货币并未流向二级风险资产，而是被主权债供给与创纪录的美国企业债发行（YTD $2.58T，+19.9% YoY，AI 巨头占非金融 IG 31%）在一级市场直接锁定吸收。
+          </div>
+          <div class="paradox-item">
+            <strong>③ 高正实际利率重塑全球机会成本</strong>
+            美国 Q3 GDP 达 4.3%、核心 PCE 黏在 3.3%，令 10Y 名义美债突破 5.05%（隐含正实际利率 ~1.75%+）、IG 企业债达 5.95%，直接碾压零票息的黄金与比特币。
+          </div>
+        </div>
+      </div>
+
+      <div class="equal-grid">
+        <!-- Macro Visual A: US Net Liquidity Plumbing -->
+        <div class="chart-frame">
+          <div class="chart-scroll">
+            <svg id="net-liquidity-svg" viewBox="0 0 580 350" width="100%" style="min-width: 460px; display: block;" role="img" aria-label="美联储净流动性水管解剖瀑布图"></svg>
+          </div>
+          <div class="chart-footer">
+            <span>公式：Fed 净流动性 = 总资产($6.73T) − TGA(~$1.00T) − ON RRP(~$0)</span>
+            <span>银行准备金 ~$2.90T（高于 $2.5T 稀缺红线）</span>
+          </div>
+        </div>
+
+        <!-- Macro Visual B: G4 Central Bank Divergence -->
+        <div class="chart-frame">
+          <div class="chart-scroll">
+            <svg id="g4-policy-svg" viewBox="0 0 580 350" width="100%" style="min-width: 460px; display: block;" role="img" aria-label="全球四大央行政策分化对比图"></svg>
+          </div>
+          <div class="chart-footer">
+            <span>来源：Fed、ECB、BOJ、PBoC 及公开宏观监测（2026年12月初）</span>
+            <span>USD/JPY 逼近 160–161 财务省干预警戒带</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Macro Structural Tensions -->
+      <div class="macro-pillars">
+        <article class="pillar-card">
+          <div class="pillar-num">Macro Tension 01 // Fiscal Dominance</div>
+          <h4>财政主导与“零缓冲”净流动性</h4>
+          <p>美国 FY2026 财政赤字约 <strong>$2.0T</strong>，TGA 高位维持在 <strong>$0.95T–$1.03T</strong>。ON RRP 归零后，国债发行与税期缴款直接冲击银行准备金与隔夜融资利率（SOFR）。</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">Macro Tension 02 // US Reflation vs. World</div>
+          <h4>美国增长过热与全球周期撕裂</h4>
+          <p>美国 Q3 实际 GDP <strong>4.3%</strong> + 核心 PCE <strong>3.3%</strong> 倒逼市场定价 12 月 9 日加息 25bp；欧元区稳息（2.50%）、中国定向宽松防通缩，美欧中三方政策彻底脱钩。</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">Macro Tension 03 // Yen Carry Tightrope</div>
+          <h4>日元套息钢丝与干预风险</h4>
+          <p>日央行利率升至 <strong>1.25%</strong> 且 12 月中旬加息概率高企，但美日利差仍令 <strong>USD/JPY 测试 160–161</strong>。一旦财务省联合干预触发套息平仓，高贝塔资产将瞬间承压。</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">Macro Tension 04 // Credit-Driven AI Capex</div>
+          <h4>AI 资本开支由“现金流”转向“发债”</h4>
+          <p>科技巨头举债建算力（全球 AI 债务 $500B–$600B）与主权财政赤字形成双供给抽血，把无风险与高评级票息推至多年高位，成为二级市场资金流失的直接推手。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PART II: PRIMARY SUPPLY DRAIN & CROSS-ASSET FLOWS (WHERE)
+         ======================================================================== -->
+    <div class="part-banner" id="part-2">
+      <div class="part-banner-left">
+        <span class="part-code">PART II</span>
+        <span class="part-title">第二篇｜资金池：一级供给抽血与跨资产迁徙路径</span>
+      </div>
+      <span class="part-question">核心命题：钱从哪些资产流出？又被哪些一级发债与收益池吸收？</span>
+    </div>
+
+    <!-- Chart 01: CORPORATE BOND ISSUANCE & YIELD LADDER -->
+    <section class="section" id="corp-debt-special" style="padding-top:26px;">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 01 // Primary Market Siphon &amp; Yield Ladder</div>
+          <h2>大企业发债专题：一级市场 $2.58T 供给抽血与固收票息阶梯</h2>
+          <p class="sec-desc">
+            承接第一篇的“双供给抽血”逻辑：2026 年 Amazon、Alphabet、Meta、Oracle 等科技巨头全面转向<strong>“举债建算力”</strong>（占美国非金融 IG 发债 ~31%），叠加 2020–2021 低息债再融资墙，与 5% 美债共同构筑 <strong>3.70% → 5.05% → 5.95% → 8.40%</strong> 收益阶梯，对零票息资产形成强力抽水。
+          </p>
+        </div>
+      </div>
+
+      <div class="equal-grid">
+        <div class="chart-frame">
+          <div class="chart-scroll">
+            <svg id="corp-supply-svg" viewBox="0 0 580 340" width="100%" style="min-width: 460px; display: block;" role="img" aria-label="2026年大企业发债结构与AI债务工具拆解图"></svg>
+          </div>
+          <div class="chart-footer">
+            <span>来源：SIFMA（截至2026年11月）、美联储研究、Fitch Ratings</span>
+            <span>AI 算力相关发债占美国非金融 IG 约 31%</span>
+          </div>
+        </div>
+
+        <div class="chart-frame">
+          <div class="chart-scroll">
+            <svg id="yield-ladder-svg" viewBox="0 0 580 340" width="100%" style="min-width: 460px; display: block;" role="img" aria-label="全球固收与无息资产收益率阶梯对比图"></svg>
+          </div>
+          <div class="chart-footer">
+            <span>来源：FRED、ICE BofA / Bloomberg 指数（2026年12月初）</span>
+            <span>IG OAS ~94bp；HY OAS ~351bp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart 02: SANKEY DIAGRAM -->
+    <section class="section" id="sankey">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 02 // Global Cross-Asset Capital Flow Map</div>
+          <h2>全球跨资产资金流向桑基图（2026年11月–12月初）</h2>
+          <p class="sec-desc">
+            全景追踪资金如何从<strong>流出/调仓源端（左）</strong>，经由<strong>四大宏观传导枢纽（中）</strong>，最终沉淀至<strong>六大吸收池（右）</strong>——特别呈现“科技巨头发债抽血 → 通过 Capex 反哺数据中心 REITs”的实体回流闭环。点击节点或路径带可锁定追踪。
+          </p>
+        </div>
+        <div class="control-bar" role="group" aria-label="桑基图路径筛选">
+          <button class="ctrl-btn active" data-sankey-filter="all" aria-pressed="true">全部传导路径</button>
+          <button class="ctrl-btn" data-sankey-filter="yield" aria-pressed="false">高息虹吸链</button>
+          <button class="ctrl-btn" data-sankey-filter="corp" aria-pressed="false">大企业发债抽血链</button>
+          <button class="ctrl-btn" data-sankey-filter="margin" aria-pressed="false">去杠杆踩踏链</button>
+          <button class="ctrl-btn" data-sankey-filter="rotation" aria-pressed="false">结构性轮动链</button>
+        </div>
+      </div>
+
+      <div class="chart-frame">
+        <div class="chart-scroll">
+          <svg id="sankey-svg" viewBox="0 0 1240 600" width="100%" style="min-width: 960px; display: block;" role="img" aria-label="全球跨资产资金流向桑基图"></svg>
+        </div>
+        <div class="sankey-inspector" id="sankey-inspector" aria-live="polite">
+          <span class="inspector-badge" id="sankey-badge">交互提示</span>
+          <div id="sankey-detail">
+            悬停或点击图中任意资产节点或资金流带，可追踪其<strong>资金来源 → 宏观触发机制 → 最终承接池</strong>。条带宽度反映 2026 年 11 月至 12 月初的相对流动性迁徙强度（基于 WGC、SIFMA、ICI、ETF.com 及链上监测公开数据综合定标）。
+          </div>
+        </div>
+        <div class="chart-footer">
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background: var(--c-outflow);"></span>去杠杆踩踏链</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--c-corp);"></span>大企业发债抽血链</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--c-inflow);"></span>高息虹吸链</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--c-semi);"></span>结构性轮动链</span>
+          </div>
+          <span>口径说明：条带宽度为跨市场相对流动性迁徙权重（综合一级企业债供给、ETF 净申赎、期货去杠杆与链上收缩）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart 03: NET FLOW DIVERGENCE -->
+    <section class="section" id="divergence">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 03 // Tactical Pullback vs. Structural Allocation</div>
+          <h2>十一大资产池净流向动能对比：短期踩踏 vs. 全年结构（YTD）</h2>
+          <p class="sec-desc">
+            核心业务分辨：将<strong>“11月–12月初短期资金流向”</strong>与<strong>“2026全年累计（YTD）结构性定位”</strong>同屏对比，避免将高位战术去杠杆（如黄金、半导体、宽基美股）误判为结构性清仓，同时识别真正遭遇深层失血或冻结的领域（加密短线双杀、传统地产、锂电中游）。
+          </p>
+        </div>
+        <div class="control-bar" role="group" aria-label="净流向视角切换">
+          <button class="ctrl-btn active" data-flow-mode="recent" aria-pressed="true">11月–12月初短期动能</button>
+          <button class="ctrl-btn" data-flow-mode="ytd" aria-pressed="false">2026全年结构定位 (YTD)</button>
+          <button class="ctrl-btn" data-flow-mode="compare" aria-pressed="false">双期同屏对比</button>
+        </div>
+      </div>
+
+      <div class="chart-frame">
+        <div class="chart-scroll">
+          <svg id="divergence-svg" viewBox="0 0 1160 510" width="100%" style="min-width: 820px; display: block;" role="img" aria-label="各大类资产净资金流向对比柱状图"></svg>
+        </div>
+        <div class="chart-footer">
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background: var(--c-inflow);"></span>资金净流入 / 虹吸 (+1 至 +100)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--c-outflow);"></span>资金净流出 / 收缩 (-100 至 -1)</span>
+            <span class="legend-item"><span class="swatch" style="background: #FFFFFF; border: 2px solid #000000;"></span>空心菱形标记：2026 YTD 全年累计定位</span>
+          </div>
+          <span>注：动能指数为 -100 至 +100 标准化估值，右侧附可验证公开监测口径</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart 04: QUARTERLY EVOLUTION 2026 -->
+    <section class="section" id="timeline">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 04 // 2026 Quarterly Liquidity Regime Trajectory</div>
+          <h2>2026 年逐季（Q1 → Q4）九大核心资产资金流演进轨迹</h2>
+          <p class="sec-desc">
+            还原全年四个季度的主线切换：<strong>Q1 硬资产狂飙</strong>（金破 $5,500、银破 $118）→ <strong>Q2 加密首次流动性承压与企业加速发债</strong> → <strong>Q3 AI 举债冲顶与铜价见顶</strong>（铜达 $14,875/吨、10月债基创 $74B 记录）→ <strong>Q4 5% 美债引发全面再定价</strong>。点击任意卡片可直达下方四象限详细档案。
+          </p>
+        </div>
+      </div>
+      <div class="multiples-grid" id="multiples-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PART III: CONTRACTION ORDER, DEPTH & CRISIS CORRELATION (HOW)
+         ======================================================================== -->
+    <div class="part-banner" id="part-3">
+      <div class="part-banner-left">
+        <span class="part-code">PART III</span>
+        <span class="part-title">第三篇｜结构与共振：缩圈次序、变现深度与危机相关性</span>
+      </div>
+      <span class="part-question">核心命题：流动性收紧按什么次序清退资产？为何黄金与风险资产在 11 月罕见同跌？</span>
+    </div>
+
+    <!-- Chart 05: SHRINK-CIRCLE RADAR + WATER 3D -->
+    <section class="section" id="shrink-section" style="padding-top:26px;">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 05 // Liquidity Contraction Rings &amp; Water 3-Dimensions</div>
+          <h2>全球资产“吃鸡缩圈”动态雷达与水温/水量/水压分布仪表</h2>
+          <p class="sec-desc">
+            融合机构 FICC “吃鸡缩圈”方法论：流动性收紧从来不是全资产平均下跌，而是<strong>自外向内逐圈清退</strong>（最外圈加密/杠杆盘首当其冲，最内圈现金/短债/高评级 IG 形成最终抱团）。拖动滑块可实时模拟不同收紧程度下的破圈边界（默认 78% 对应 2026 年 12 月基准）。
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="chart-frame">
+          <div class="desk-subhead" style="margin-bottom:12px;padding-bottom:10px;">
+            <div>
+              <div class="sec-num">Interactive Radar // Drag to Simulate Tightening</div>
+              <h3>四层同心圆资产清退次序图</h3>
+            </div>
+            <div style="min-width:240px;">
+              <div class="slider-top">
+                <label for="tighten-slider">宏观流动性收紧度</label>
+                <span class="slider-val" id="tighten-val">78%（2026年12月基准）</span>
+              </div>
+              <input type="range" id="tighten-slider" min="15" max="98" step="1" value="78" style="width:100%;accent-color:#000000;cursor:pointer;" />
+            </div>
+          </div>
+          <div class="chart-scroll">
+            <svg id="shrink-circle-svg" viewBox="0 0 660 440" width="100%" style="min-width: 520px; display: block;" role="img" aria-label="全球资产流动性吃鸡缩圈同心圆图"></svg>
+          </div>
+          <div class="chart-footer">
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background: var(--c-inflow);"></span>安全圈内（资金抱团/承接）</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--c-outflow);"></span>破圈承压（率先清退/去杠杆）</span>
+              <span class="legend-item"><span class="swatch" style="background: #FFFFFF; border: 2px dashed #B91C1C;"></span>实时“缩圈”警戒线</span>
+            </div>
+            <span>注：第四篇宏观情景推演支持自动联动此收紧度滑块</span>
+          </div>
+        </div>
+
+        <aside class="drill-card">
+          <div class="drill-header">
+            <div>
+              <div class="sec-num">Three-Dimensional Liquidity Gauge</div>
+              <h3>水温 · 水量 · 水压分布与分子分母拆解</h3>
+            </div>
+            <span class="drill-tag" id="shrink-regime-tag">紧缩中后期（第3-4圈出清）</span>
+          </div>
+          <div class="water-grid" id="water-gauges">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chart 06: QUADRANT SCATTER + ASSET DRILLDOWN -->
+    <section class="section" id="quadrant">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 06 // Liquidity Depth × Rate Sensitivity Matrix</div>
+          <h2>资产变现深度与利率敏感度四象限图（点击气泡钻取单资产档案）</h2>
+          <p class="sec-desc">
+            横轴揭示<strong>“为何高流动性资产反而在恐慌期容易挨砸”</strong>（越靠右越易充当保证金“提款机”，如黄金与芯片 ETF；最左侧传统房产则陷入成交冰封）；纵轴衡量 5% 美债与强美元的净冲击方向。点击任意气泡即时切换右侧深度卡。
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="chart-frame">
+          <div class="chart-scroll">
+            <svg id="quadrant-svg" viewBox="0 0 740 500" width="100%" style="min-width: 580px; display: block;" role="img" aria-label="全球资产流动性深度与利率敏感度四象限散点图"></svg>
+          </div>
+          <div class="chart-footer">
+            <span>气泡大小 ≈ 全球可交易资金池相对规模（对数缩放）</span>
+            <span>点击任意资产气泡联动右侧详情面板</span>
+          </div>
+        </div>
+
+        <aside class="drill-card" id="asset-drilldown" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chart 07: STRESS CORRELATION MATRIX -->
+    <section class="section" id="correlation">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Chart 07 // Liquidity Squeeze Correlation Shift (10×10)</div>
+          <h2>跨资产流动性相关性热力图：常态分散 vs. 流动性挤兑态</h2>
+          <p class="sec-desc">
+            量化解释“多资产分散保护为何在去杠杆窗口期暂时失效”：切换下方模式可见，在<strong>2026年11月流动性挤兑态</strong>下，黄金、铜、半导体与比特币的相关系数跃升至 +0.62～+0.78，而与美元/10Y美债的负相关性放大至 -0.68～-0.84。
+          </p>
+        </div>
+        <div class="control-bar" role="group" aria-label="相关性状态切换">
+          <button class="ctrl-btn active" data-corr-mode="stress" aria-pressed="true">2026年11月流动性挤兑态</button>
+          <button class="ctrl-btn" data-corr-mode="normal" aria-pressed="false">历史常态分散态</button>
+          <button class="ctrl-btn" data-corr-mode="delta" aria-pressed="false">相关性跃升差值 (Δ)</button>
+        </div>
+      </div>
+
+      <div class="equal-grid">
+        <div class="chart-frame">
+          <div class="chart-scroll">
+            <svg id="heatmap-svg" viewBox="0 0 650 585" width="100%" style="min-width: 530px; display: block;" role="img" aria-label="跨资产相关性热力图"></svg>
+          </div>
+          <div class="chart-footer">
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background: #0F766E;"></span>强正相关 (+0.6~+1.0)</span>
+              <span class="legend-item"><span class="swatch" style="background: #F1F5F9;"></span>低相关 (~0)</span>
+              <span class="legend-item"><span class="swatch" style="background: #B91C1C;"></span>强负相关 (-0.6~-1.0)</span>
+            </div>
+            <span>基于跨资产滚动回报与资金流同向性估计</span>
+          </div>
+        </div>
+
+        <div class="drill-card">
+          <div class="drill-header">
+            <div>
+              <div class="sec-num">Transmission Mechanics</div>
+              <h3>五大流动性共振、抽血与脱钩机制解析</h3>
+            </div>
+            <span class="drill-tag" id="corr-mode-tag">当前：流动性挤兑态</span>
+          </div>
+          <ul class="drill-list">
+            <li>
+              <strong>1. “提款机效应”导致黄金与风险资产同跌（相关性由 +0.12 跃升至 +0.68）</strong>
+              当 AI 科技股与加密货币遭遇高波动抛售时，多资产对冲基金被迫卖出变现成本最低、年内浮盈最丰厚的黄金 ETF（11月流出 14～35 吨）来补充保证金，导致黄金短期丧失避险对冲属性。
+            </li>
+            <li>
+              <strong>2. 铜与半导体的“AI 资本开支共振”（相关性高达 +0.78）</strong>
+              2026 年铜（数据中心电力电网）与半导体（算力芯片）绑定于同一条“AI 基建 Capex”叙事。当华尔街在 10–11 月集中质疑云厂商资本开支变现节奏时，两者遭遇量化资金同步平仓（铜自 $14,875/吨回撤至 ~$12,122/吨）。
+            </li>
+            <li>
+              <strong>3. 5% 美债锚定的“全球资金重力井”（与黄金/加密相关性 -0.78 至 -0.84）</strong>
+              10 年期美债收益率站上 5.01%–5.08% 且 12 月 9 日 FOMC 市场定价加息 25bp，使无风险美元票息具备极强吸金力，形成对所有无息与长久期资产的统一估值压缩。
+            </li>
+            <li>
+              <strong>4. 大企业天量发债（$2.58T）的一级“抽血—回流双刃剑”</strong>
+              2026 年美国企业债发行同比暴增 19.9%，其中 AI 算力巨头（Amazon/Alphabet/Meta/Oracle 等）占非金融 IG 发行量约 31%，以 5.95% 投资级绝对票息直接分流二级市场资金；但募资旋即通过 Capex 回流至数据中心 REITs 与电力基建，形成独特的“债市抽血→实体算力回流”闭环。
+            </li>
+            <li>
+              <strong>5. 传统房产的“流动性冻结”与数据中心 REITs 的“结构脱钩”</strong>
+              美国 7%+ 房贷利率造成的“锁定效应”与国内地产库存出清，使传统实物房产交易流动性极低（相关性钝化）；反观上市数据中心与医疗 REITs 则承接了部分科技股轮出与企业债资本开支外溢，展现防御韧性。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PART IV: MICRO TRADING DESK, SCENARIO ENGINE & ACTIONABLE PLAYBOOK
+         ======================================================================== -->
+    <div class="part-banner" id="part-4">
+      <div class="part-banner-left">
+        <span class="part-code">PART IV</span>
+        <span class="part-title">第四篇｜微观交易台与策略落地：踩踏监控、情景联动与哑铃配置</span>
+      </div>
+      <span class="part-question">核心命题：如何监控微观踩踏临界点？12 月靴子落地后如何执行配置与右侧确认？</span>
+    </div>
+
+    <!-- Chart 08: OPTIONS MICROSTRUCTURE DESK -->
+    <section class="section" id="micro-desk" style="padding-top:26px;">
+      <div class="desk-panel" style="margin-top:0;">
+        <div class="desk-subhead">
+          <div>
+            <div class="sec-num">Chart 08 // Options Microstructure &amp; Dealer Hedging Simulator</div>
+            <h2>美股期权微观结构与流动性踩踏监控仪表盘（实时滑块联动）</h2>
+            <p class="sec-desc" style="margin-top:4px;">
+              将宏观流动性落地至交易台微观仓位：当 <strong>VIX 期限结构倒挂（Backwardation）</strong> 与 <strong>做市商负 Gamma（GEX &lt; 0）</strong> 共振时，做市商被迫顺势抛售放大踩踏；而当恐慌见顶、波动率回落时，<strong>Vanna 效应</strong>会触发机械回补买盘。
+            </p>
+          </div>
+          <div class="control-bar" role="group" aria-label="期权微观结构情景预设">
+            <button class="ctrl-btn active" data-opt-preset="dec2026" aria-pressed="true">基准：2026年12月FOMC前夕</button>
+            <button class="ctrl-btn" data-opt-preset="crash" aria-pressed="false">踩踏共振：VIX倒挂+负Gamma</button>
+            <button class="ctrl-btn" data-opt-preset="vanna" aria-pressed="false">Vanna挤压：鸽派降波反弹</button>
+            <button class="ctrl-btn" data-opt-preset="opex" aria-pressed="false">OPEX到期：正Gamma钉住</button>
+          </div>
+        </div>
+
+        <div class="slider-strip">
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="opt-vix">VIX 现货恐慌指数</label>
+              <span class="slider-val" id="opt-vix-val">21.5</span>
+            </div>
+            <input type="range" id="opt-vix" min="11" max="45" step="0.5" value="21.5" />
+            <span class="slider-hint">≥28 触发“VIX 击球点”左侧警戒</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="opt-slope">VIX 期限斜率 (M2−M1)</label>
+              <span class="slider-val" id="opt-slope-val">-0.4</span>
+            </div>
+            <input type="range" id="opt-slope" min="-6.0" max="4.0" step="0.2" value="-0.4" />
+            <span class="slider-hint">&lt;0 倒挂(Backwardation) = 踩踏预警</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="opt-gex">做市商净 Gamma (GEX)</label>
+              <span class="slider-val" id="opt-gex-val">-$2.8B</span>
+            </div>
+            <input type="range" id="opt-gex" min="-8.0" max="6.0" step="0.2" value="-2.8" />
+            <span class="slider-hint">&lt;0 负Gamma区 = 做市商追涨杀跌</span>
+          </div>
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="opt-spot">标普/大盘瞬时涨跌冲击</label>
+              <span class="slider-val" id="opt-spot-val">-1.5%</span>
+            </div>
+            <input type="range" id="opt-spot" min="-5.0" max="5.0" step="0.1" value="-1.5" />
+            <span class="slider-hint">模拟宏观数据落地时的现货跳空冲击</span>
+          </div>
+        </div>
+
+        <div class="risk-banner" id="opt-risk-banner" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="equal-grid">
+          <div class="chart-frame" style="padding:16px 16px 12px;">
+            <div class="chart-scroll">
+              <svg id="vix-curve-svg" viewBox="0 0 560 285" width="100%" style="min-width: 440px; display: block;" role="img" aria-label="VIX期货期限结构实时曲线图"></svg>
+            </div>
+          </div>
+          <div class="chart-frame" style="padding:16px 16px 12px;">
+            <div class="chart-scroll">
+              <svg id="dealer-flow-svg" viewBox="0 0 560 285" width="100%" style="min-width: 440px; display: block;" role="img" aria-label="做市商Gamma与Vanna动态对冲流拆解图"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart 09: INTEGRATED MACRO SCENARIO SIMULATOR (CROSS-LINKED!) -->
+      <div class="scenario-panel" id="scenario-simulator">
+        <div class="scenario-header">
+          <div>
+            <div class="sec-num">Chart 09 // Dec 9 FOMC &amp; Mid-Dec BOJ Unified Stress Test</div>
+            <h3>2026年12月宏观情景压力推演（支持一键同步联动缩圈雷达、期权台与清单）</h3>
+          </div>
+          <div class="control-bar" role="group" aria-label="宏观情景切换">
+            <label class="sync-toggle" title="开启后切换宏观情景将自动把压力参数推送至缩圈雷达、期权滑块与每日清单">
+              <input type="checkbox" id="scenario-sync-toggle" checked />
+              <span>联动缩圈与期权台</span>
+            </label>
+            <button class="ctrl-btn active" data-scenario="base" aria-pressed="true">情景 A：基准双鹰加息（~55%）</button>
+            <button class="ctrl-btn" data-scenario="dovish" aria-pressed="false">情景 B：Fed 按兵不动鸽派（~30%）</button>
+            <button class="ctrl-btn" data-scenario="carry" aria-pressed="false">情景 C：干预与套息踩踏（~15%）</button>
+          </div>
+        </div>
+
+        <div class="scenario-kpis" id="scenario-kpis" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="chart-scroll">
+          <svg id="scenario-svg" viewBox="0 0 1120 330" width="100%" style="min-width: 780px; display: block;" role="img" aria-label="宏观情景下十一大资产预期资金流冲击图"></svg>
+        </div>
+
+        <div class="scenario-summary" id="scenario-summary" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- ACTIONABLE STRATEGY PLAYBOOK & RIGHT-SIDE INFLECTION TRIGGERS -->
+      <div class="desk-panel" id="strategy-playbook">
+        <div class="desk-subhead">
+          <div>
+            <div class="sec-num">Actionable Strategy // Dumbbell Allocation &amp; Right-Side Triggers</div>
+            <h3>投资组合执行框架：当前紧缩期“哑铃配置”与五大资产右侧反转确认表</h3>
+          </div>
+          <span class="drill-tag">原则：左侧控制杠杆 · 右侧确认信号</span>
+        </div>
+
+        <div class="playbook-grid">
+          <article class="playbook-card" style="border-top-color: var(--c-inflow);">
+            <div class="pillar-num">Left Wing // 防御票息盾（核心压舱石）</div>
+            <div class="playbook-weight">45% – 55%</div>
+            <p><strong>核心配置：</strong>美元货币市场基金（3.5%–3.9%）、短久期美国国债（规避长端发债久期冲击）、高评级蓝筹投资级企业债（IG ~5.95%，优选现金流充裕标的，规避高杠杆 AI 边缘发行人）。</p>
+            <p><strong>业务目标：</strong>吃满无风险与高评级票息，同时保留充沛的“干火药”应对 12 月 FOMC / BOJ 尾部波动与左侧击球机会。</p>
+          </article>
+          <article class="playbook-card" style="border-top-color: var(--c-semi);">
+            <div class="pillar-num">Core Bridge // 跨区分散与现金流基建</div>
+            <div class="playbook-weight">25% – 30%</div>
+            <p><strong>核心配置：</strong>美股宽基被动指数 + 欧洲低估值权益分散（欧元区通胀降至 3.7% 受益）、上市运营型 REITs（AI 数据中心机房与老龄化医疗，承接科技发债 Capex 反哺）。</p>
+            <p><strong>业务目标：</strong>不完全踏空权益与 AI 生产力长趋势，同时降低单一高拥挤科技硬件的估值回撤风险。</p>
+          </article>
+          <article class="playbook-card" style="border-top-color: var(--c-gold);">
+            <div class="pillar-num">Right Wing // 赔率观察池与事件催化</div>
+            <div class="playbook-weight">15% – 25%</div>
+            <p><strong>核心配置：</strong>黄金（逢 3,500–3,600 缩量企稳分批布局）、白银（紧盯 2027 年 1 月 $3.1B 商品指数被动买盘）、半导体内部切换（算力龙头 → HBM 存储与网络设备）；加密货币严守右侧确认纪律。</p>
+            <p><strong>业务目标：</strong>以低杠杆博弈通胀见顶或 FOMC 转鸽后的流动性释放弹性，严禁在负 Gamma + 倒挂期盲目加杠杆抄底。</p>
+          </article>
+        </div>
+
+        <h4 style="margin-bottom:10px;font-size:0.95rem;">表 01｜五大承压资产“右侧反转确认信号”追踪三线表（何时从防御切向进攻？）</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>承压赛道</th>
+                <th>当前流动性状态（2026年12月初）</th>
+                <th>核心右侧反转触发阈值（满足 ≥2 项）</th>
+                <th>证伪 / 二次下杀风险红线</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>黄金与白银</strong></td>
+                <td class="num">金 $3,600–$3,700 / 银 $43–$46；11月ETF流出14–35吨</td>
+                <td>① 10Y 美债回落破 4.85% 且 DXY 失守 103.5；② GLD 结束净赎回连续 5 日净流入；③ 2027年1月商品指数再平衡（白银 +$3.1B）放量承接。</td>
+                <td>12月9日 FOMC 释放 2027 连续加息指引，推动实际利率破 2.1% 且现货跌穿 $3,500 强支撑。</td>
+              </tr>
+              <tr>
+                <td><strong>加密货币 (BTC)</strong></td>
+                <td class="num">BTC &lt;$60,000；11月ETF -$6.2B；稳定币 -$20B</td>
+                <td>① 链上稳定币总市值结束两月萎缩转为连续 2 周净增发；② IBIT 等美国现货 ETF 单周转净流入；③ VIX 回到 20 以下且结束期限倒挂。</td>
+                <td>USD/JPY 触发联合干预引发日元套息踩踏，叠加稳定币继续净销毁导致流动性深度枯竭。</td>
+              </tr>
+              <tr>
+                <td><strong>半导体与 AI 硬件</strong></td>
+                <td class="num">SOX 剧烈震荡；SOXX 11月底触及超卖；内部换仓</td>
+                <td>① 云巨头 2027 Capex 指引不降反稳且 AI 云收入增速匹配自由现金流；② 大企业 AI 发债 OAS 停止走阔；③ SOXL 杠杆投机拥挤度显著降温。</td>
+                <td>头部大模型商商业化不及预期，或 5.2%+ 美债收益率迫使机构系统性下调高估值成长股倍数。</td>
+              </tr>
+              <tr>
+                <td><strong>铜与原油商品</strong></td>
+                <td class="num">铜 ~$12,122/吨（LME库存34.6万吨）；布油 $93–$96</td>
+                <td>① LME 铜显性库存拐头去化 + 美国 2027 精炼铜关税预期落地消化；② 中国财政逆周期加码带动实物制造 PMI 重返扩张；③ OPEC+ 强化 2027 减产纪律。</td>
+                <td>全球制造业同步放缓叠加 IEA 预测的 2027 原油过剩兑现，商品指数遭遇进一步被动减仓。</td>
+              </tr>
+              <tr>
+                <td><strong>传统住宅与商办</strong></td>
+                <td class="num">美30Y房贷 &gt;7%（锁死）；中国定向托底去库</td>
+                <td>① 美国 30Y 房贷利率实质回落至 6.0% 下方打破“锁定效应”；② 中国一线及强二线核心区二手房成交连续放量且房企信用债利差收窄。</td>
+                <td>美国高利率长期化维持 7%+ 房贷成本；传统低效写字楼面临集中到期估值重估。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DAILY TRADING DESK CHECKLIST -->
+      <div class="desk-panel">
+        <div class="desk-subhead" style="margin-bottom:10px;">
+          <div>
+            <div class="sec-num">Daily Execution // Macro-to-Micro Liquidity Checklist</div>
+            <h3>交易台每日宏观—微观流动性复盘 Checklist（自动联动情景与期权台 / 支持手动勾选）</h3>
+          </div>
+          <button class="ctrl-btn" id="reset-checklist-btn">恢复 2026年12月 基准状态</button>
+        </div>
+        <div class="checklist-grid" id="desk-checklist">
+          <!-- Populated dynamically via JS -->
+        </div>
+        <div class="check-meter" id="check-meter" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PART V: COMPREHENSIVE ASSET LEDGER, DOSSIERS & EVIDENCE GRADING
+         ======================================================================== -->
+    <div class="part-banner" id="part-5">
+      <div class="part-banner-left">
+        <span class="part-code">PART V</span>
+        <span class="part-title">第五篇｜全谱系底稿：十一大资产总表、深度研报与数据口径说明</span>
+      </div>
+      <span class="part-question">核心命题：供检索、排序、打印归档与逐赛道深度复核的完整机构底稿</span>
+    </div>
+
+    <!-- Table 02: COMPREHENSIVE COMPARISON TABLE -->
+    <section class="section" id="matrix-table" style="padding-top:26px;">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Table 02 // Comprehensive Asset Liquidity Ledger</div>
+          <h2>全球十一大资产池流动性全维度对比三线表</h2>
+          <p class="sec-desc">
+            支持按列标题点击排序，或按资金方向筛选；点击任意一行可快速定位至第三篇四象限详情卡。全表采用纯白底色、纯黑文字的三线表规范。
+          </p>
+        </div>
+        <div class="control-bar" role="group" aria-label="表格资金状态筛选">
+          <button class="ctrl-btn active" data-table-filter="all" aria-pressed="true">全部资产 (11)</button>
+          <button class="ctrl-btn" data-table-filter="inflow" aria-pressed="false">净流入/承接 (5)</button>
+          <button class="ctrl-btn" data-table-filter="outflow" aria-pressed="false">净流出/去杠杆 (5)</button>
+          <button class="ctrl-btn" data-table-filter="frozen" aria-pressed="false">冻结/分化 (1)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="liquidity-table">
+          <thead>
+            <tr>
+              <th data-sort="name">资产类别 ↕</th>
+              <th data-sort="price">2026年12月初基准价/收益率</th>
+              <th data-sort="recentFlow">11–12月动能 ↕</th>
+              <th data-sort="ytdFlow">2026 YTD定位 ↕</th>
+              <th data-sort="liquidity">变现深度 ↕</th>
+              <th>核心量化资金流监测（公开数据）</th>
+              <th>资金主导流向与驱动机制</th>
+              <th>2027 Q1 关键催化</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEEP RESEARCH DOSSIERS -->
+    <section class="section" id="dossiers">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">Dossiers // Asset-by-Asset Deep Research</div>
+          <h2>分资产类别深度流动性研报与 2027 前瞻（11 大赛道）</h2>
+          <p class="sec-desc">
+            逐一拆解黄金、石油、工业与贵金属、加密货币、半导体、大企业发债、国债、货基、传统房产、运营型 REITs 及宽基权益的底层流动性结构、资金流向与 2027 年核心前瞻。
+          </p>
+        </div>
+      </div>
+      <div class="dossier-grid" id="dossier-grid">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Methodology & Evidence Grading -->
+      <div class="evidence-strip" aria-label="数据口径与方法论分级声明">
+        <div>
+          <strong>① 一手公开实测数据（Measured Ground-Truth）：</strong>
+          全球 M2 ($105.2T)、美国 M2 ($23.53T)、Fed 总资产 ($6.73T)、TGA (~$1.00T)、银行准备金 ($2.90T)、ON RRP (≈$0)、10Y 美债 (5.01%–5.08%)、DXY (104.8–105.3)、USD/JPY (160–161)、美国 Q3 GDP (4.3%) / 核心 PCE (3.3%)、SIFMA 企业债 YTD 发行 ($2,575.5B / +19.9% YoY)、AI 非金融 IG 占比 (~31%)、IG/HY 收益率与 OAS (5.95%/94bp, 8.40%/351bp)、全球 MMF (&gt;$13.5T)、11月黄金 ETF 流出 (14–35吨)、11月现货 BTC ETF 流出 (-$6.2B) 与稳定币收缩 (-$20B)、LME 铜库存 (&gt;34.6万吨) 等均锚定截至 2026 年 12 月初公开机构披露。
+        </div>
+        <div>
+          <strong>② 跨资产分析性建模指标（Modeled Analytical Indicators）：</strong>
+          为在同一量纲下对比横跨股市、债市、商品、加密与实物地产的流动性强弱，本报告构建了标准化的 <strong>动能指数（-100 至 +100）</strong>、<strong>变现深度评分（0–100）</strong>、<strong>桑基图相对迁徙权重（总流 184 守恒）</strong>、<strong>10×10 挤兑相关性矩阵</strong>、<strong>缩圈雷达边界</strong>及<strong>期权 Gamma/Vanna 推演公式</strong>，用于直观展示传导机理与压力情景方向，不代表单一交易所实时逐笔委托数据。
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="report-footer">
+      <div>
+        <strong>主要参考机构与数据源：</strong>
+        美联储公开数据（FRED）、美国财政部（Treasury.gov）、美国证券业及金融市场协会（SIFMA）、世界黄金协会（WGC）、惠誉评级（Fitch Ratings）、美国投资公司协会（ICI）、国际能源署（IEA）、伦敦金属交易所（LME）、世界白银协会（Silver Institute）、Crane Data、ETF.com 及主要市场公开研究报告。
+      </div>
+      <div>
+        <strong>风险提示与使用说明：</strong>
+        全球流动性格局对 <strong>2026 年 12 月 8–9 日美联储 FOMC 议息会议</strong>、12 月中旬日本央行议息、美国非农/CPI 数据及 2027 年 1 月商品指数年度再平衡（S&amp;P GSCI / BCOM）高度敏感。本文件为独立宏观流动性研究与可视化参考，不构成任何具体投资建议。
+      </div>
+    </footer>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. STRUCTURED DATASET (Ground-truthed to Nov–Dec 2026 Research)
+         ======================================================================== */
+      const ASSETS = [
+        {
+          id: 'mmf',
+          name: '货币基金与美元现金',
+          shortName: '货基/现金',
+          category: '现金与类现金',
+          color: '#0F766E',
+          statusGroup: 'inflow',
+          statusLabel: '强力虹吸',
+          price: '7日年化 3.5%–3.9% | 总规模 >$13.5T',
+          recentFlow: 92,
+          ytdFlow: 88,
+          liquidity: 99,
+          rateSensitivity: 82,
+          poolSize: 13.5, // Trillion USD scale reference
+          measuredFlow: '全球MMF规模站稳 >$13.5T 历史高位；12月初单周净流入超 +$115B',
+          mechanism: '高无风险利率锚定 + 风险资产波动期避风港；承接来自加密、商品与高波动权益的撤离现金。',
+          catalyst: '12月9日 FOMC 利率决议；若加息兑现将进一步延长现金“吃息”周期。',
+          quarters: [62, 70, 74, 92],
+          quarterNotes: 'Q1–Q3 稳步扩张，Q4 随 5% 美债与股币波动迎来单周千亿级再回流。',
+          dossier: {
+            structure: '全球货币市场基金（MMF）已成为 2026 年底最大的流动性“蓄水池”，总规模维持在 13.5 万亿美元以上，零售与机构端 7 日年化净收益率稳定在 3.5%–3.9% 区间。',
+            flowDriver: '11 月下旬经历短暂季末/月末调仓流出后，12 月初迅速录得超 1,150 亿美元的单周强势回流。在 10 年期美债收益率站上 5% 关口、市场定价美联储 12 月加息 25bp 的背景下，无风险高票息对无息资产形成强力虹吸。',
+            outlook: '这批超 13.5 万亿美元的“干火药”既是当前压制风险资产估值的抽水机，也是未来一旦通胀见顶或政策转鸽后，推动跨资产报复性反弹的最大潜在买盘。'
+          }
+        },
+        {
+          id: 'treasuries',
+          name: '美国国债与短久期固收',
+          shortName: '国债/固收',
+          category: '主权债券',
+          color: '#047857',
+          statusGroup: 'inflow',
+          statusLabel: '防御净流入',
+          price: '10Y 美债 5.01%–5.08% | 短债领跑',
+          recentFlow: 76,
+          ytdFlow: 84,
+          liquidity: 96,
+          rateSensitivity: 38,
+          poolSize: 28.0,
+          measuredFlow: '11月美国政府债ETF净流入 ~$13B（全年破 $150B）；固收ETF 11月 +$33B~37B（10月曾创 $74B 纪录）',
+          mechanism: '典型“Flight-to-Safety”避险承接；资金显著偏向短久期国债以规避长端供给与通胀黏性风险。',
+          catalyst: '核心 PCE 通胀走势（现约 3.3%–3.8%）与美国财政部发债久期结构。',
+          quarters: [55, 64, 88, 76],
+          quarterNotes: '10月固收ETF创 $74B 历史纪录，11月虽放缓至 $35B 左右，但短久期美债仍是核心避风港。',
+          dossier: {
+            structure: '美债市场在 2026 年底扮演了双重角色：一方面，10 年期收益率攀升至 5.01%–5.08% 的多年高位区间，对全球长久期资产形成“估值重力井”；另一方面，国债 ETF 持续吸收防御性配置资金。',
+            flowDriver: '继 10 月全球固收 ETF 创下约 740 亿美元天量净流入后，11 月节奏回归常态（约 330–370 亿美元），其中主权/政府债 ETF 单月吸金约 130 亿美元，推动全年品类净流入突破 1,500 亿美元。资金内部高度偏向短久期品种，对超长债与信用债保持谨慎。',
+            outlook: '若 12 月 FOMC 释放偏鹰信号导致 10Y 收益率短暂冲破 5.15%，短端国债的票息优势将继续锁定机构防御资金；长端则需等待通胀回落确认。'
+          }
+        },
+        {
+          id: 'corp_debt',
+          name: '大企业发债与信用债（IG/AI巨头/HY）',
+          shortName: '大企业发债',
+          category: '企业信用债',
+          color: '#9D174D',
+          statusGroup: 'inflow',
+          statusLabel: '一级巨量抽血/利差紧绷',
+          price: 'IG 5.95% (OAS 94bp) | HY 8.40% (351bp)',
+          recentFlow: 64,
+          ytdFlow: 91,
+          liquidity: 74,
+          rateSensitivity: 12,
+          poolSize: 15.5,
+          measuredFlow: 'SIFMA: 美企债 YTD 发行 $2,575.5B（同比+19.9%）；AI巨头占非金融IG ~31%、全球AI债达 $500B–$600B',
+          mechanism: 'Amazon/Alphabet/Meta/Oracle 转向举债建算力（含百年债与GPU抵押SPV）+ 2020–21低息再融资墙，以高绝对票息大力吸收机构资金并抽离二级市场流动性。',
+          catalyst: '2027 AI 自由现金流兑现度、私募信贷/ABS承接上限及高收益再融资违约率。',
+          quarters: [68, 76, 86, 64],
+          quarterNotes: '全年发债创纪录增长近两成，Q3–Q4 AI巨头多币种超长债与私募SPV持续放量，12月初IG利差重回94bp紧位。',
+          dossier: {
+            structure: '大企业发债已成为 2026 年全球资金流动性格局中不可忽视的<strong>“一级市场巨型抽水机”</strong>。SIFMA 数据显示，截至 2026 年 11 月，美国企业债年内累计发行高达 <strong>2.5755 万亿美元（同比激增 19.9%）</strong>。核心变化在于传统轻资产科技巨头（Amazon、Alphabet、Meta、Oracle 等）打破“靠经营现金流自筹”的十年惯例，全面转向举债融资。',
+            flowDriver: '据美联储统计，AI 与先进计算相关发债已占 2026 年美国非金融投资级（IG）企业债发行量的 <strong>约 31%</strong>，全球广义 AI 相关债务规模逼近 <strong>5,000–6,000 亿美元</strong>，涵盖美元、欧元、英镑、瑞郎等多币种长债（甚至出现 Alphabet 英镑“百年债”以匹配数据中心超长寿命）以及表外 SPV、GPU 抵押 ABS 与私募信贷。供给放量叠加 5.95%（IG）/ 8.40%（HY）的高绝对收益率，使信用债一级市场强力分流了原本流向无息黄金、加密与二级股票的机构资金。',
+            outlook: '虽然整体 IG OAS 利差维持在 94–98bp 历史低位、HY 利差于 12 月初收窄至 351bp，但激进举债的 AI 基建发行人（如 Oracle 及部分 Neocloud）信用利差已出现局部走阔。华尔街警示无担保公募企业债正逼近年度吸收上限，2027 年融资将更依赖结构化 ABS 与私募信贷，同时需紧盯低评级企业面对高息再融资墙的利息覆盖压力。'
+          }
+        },
+        {
+          id: 'equities',
+          name: '宽基被动美股与欧股',
+          shortName: '宽基权益',
+          category: '股票市场',
+          color: '#4338CA',
+          statusGroup: 'inflow',
+          statusLabel: '被动吸金/欧股轮动',
+          price: 'S&P500 11月回撤~3% | 欧股STOXX反弹',
+          recentFlow: 70,
+          ytdFlow: 82,
+          liquidity: 93,
+          rateSensitivity: -22,
+          poolSize: 65.0,
+          measuredFlow: '11月美股ETF逆势净流入 $152B–$192B（VOO/QQQ领衔）；12月初欧股单周骤增至 +$11.65B（环比+81%）',
+          mechanism: '年底税务亏损收割（Tax-loss harvesting）+ 主动转被动 + 欧洲通胀回落至 3.7% 引发跨区估值轮动。',
+          catalyst: '美股盈利兑现度与欧央行相对美联储的政策分化空间。',
+          quarters: [60, 58, 72, 70],
+          quarterNotes: '11月指数虽波动，但被动ETF逆势创纪录吸金；12月初机构资金大举加仓欧洲股市。',
+          dossier: {
+            structure: '2026 年底权益市场最突出的流动性现象是“指数震荡但被动 ETF 天量吸金”。即便标普 500 在 11 月回撤约 3%，美国上市股票 ETF 仍逆势录得约 1,520 亿至 1,920 亿美元的庞大净流入。',
+            flowDriver: '资金主要流向 VOO、QQQ 等超大型宽基被动工具，受年底税损收割与退休金自动配置支撑。同时进入 12 月初，全球股票基金单周再获超 170 亿美元流入，其中欧洲股市单周吸金 116.5 亿美元（环比大增 81%），受欧元区通胀回落至 3.7% 与 STOXX 600 估值性价比驱动。',
+            outlook: '资金并未撤离权益大类，而是从高拥挤单一主题转向宽基被动与区域分散（美→欧），呈现出显著的防御性权益配置特征。'
+          }
+        },
+        {
+          id: 'reit',
+          name: '运营型 REITs（数据中心/医疗）',
+          shortName: '运营REITs',
+          category: '上市地产',
+          color: '#0E7490',
+          statusGroup: 'inflow',
+          statusLabel: '结构性承接',
+          price: '医疗溢价NAV | 数据中心AI景气',
+          recentFlow: 32,
+          ytdFlow: 46,
+          liquidity: 68,
+          rateSensitivity: -34,
+          poolSize: 4.2,
+          measuredFlow: '上市 REITs 跑赢非上市地产基金；数据中心、医疗与酒店/自助仓储领跑板块资金流入',
+          mechanism: '承接从高估值科技股轮出的现金流防御资金，押注 AI 算力机房、老龄化医疗等结构性长趋势。',
+          catalyst: '云巨头数据中心租赁签约增速与长端国债收益率见顶节奏。',
+          quarters: [18, 28, 42, 32],
+          quarterNotes: '上市REITs率先完成高利率适应，AI数据中心与医疗板块持续吸引机构配置。',
+          dossier: {
+            structure: '全球房地产在 2026 年底呈现剧烈的“冰火两重天”：上市运营型 REITs 已率先适应“高利率常态”，成为公开市场重要的现金流承接器。',
+            flowDriver: '机构资金从被动收租物业全面转向强运营属性资产：AI 训练与云计算驱动的<strong>数据中心/数字基建 REITs</strong> 持续获得巨额注资；受益于人口老龄化的<strong>医疗 REITs</strong> 频现对净资产值（NAV）的溢价交易；酒店度假与自助仓储板块亦展现较强韧性。',
+            outlook: '在科技硬件估值面临高利率考验时，兼具 AI 算力刚需与稳定派息的上市数字基建 REITs 成为机构跨资产再平衡的优选出口。'
+          }
+        },
+        {
+          id: 'semi',
+          name: '半导体与 AI 算力硬件',
+          shortName: '半导体/AI',
+          category: '科技硬件',
+          color: '#1D4ED8',
+          statusGroup: 'outflow',
+          statusLabel: '剧烈震荡/内部换仓',
+          price: 'SOX 剧烈震荡 | SOXX 11月底触及超卖',
+          recentFlow: -28,
+          ytdFlow: 66,
+          liquidity: 89,
+          rateSensitivity: -62,
+          poolSize: 12.5,
+          measuredFlow: '11月中旬 SOXX 等单日流出数十亿美元、DRAM存储ETF连月流出；但2026 YTD 仍累计吸金数百亿美元',
+          mechanism: '华尔街严审超大规模云厂商 AI Capex 变现时间表 + 5% 美债压制高估值；资金在算力龙头与网络/HBM存储间高频换仓。',
+          catalyst: '云巨头 2027 资本开支指引与大模型商业化现金流兑现。',
+          quarters: [78, 82, 54, -28],
+          quarterNotes: '上半年高歌猛进，Q4遭遇 Capex 变现重估与杠杆ETF（SOXL/SOXS）成倍放量博弈。',
+          dossier: {
+            structure: '费城半导体指数（SOX）及核心芯片 ETF（SMH、SOXX）在 2026 年 11 月至 12 月初经历了激烈的估值重定价，日均成交量一度放大至常态两倍以上，杠杆与反向工具（SOXL/SOXS）换手率激增。',
+            flowDriver: '11 月中旬科技抛售高峰期，SOXX 单日遭遇数十亿美元撤离，存储细分 ETF（如 DRAM）连续多月净流出；核心导火索是市场对云厂商数千亿美元 AI 数据中心资本开支（Capex）何时转化为自由现金流的质疑，叠加 5% 美债对高估值成长股的折现冲击。但从全年看，半导体 ETF 仍录得数百亿美元净流入，机构更多在做<strong>内部结构轮动</strong>（从拥挤算力切向网络设备与 HBM 高带宽存储）。',
+            outlook: '11 月底 SOXX 技术指标触及超卖并引发阶段性反弹，筹码处于“短期去泡沫、长期未证伪”的高频博弈期。'
+          }
+        },
+        {
+          id: 'housing',
+          name: '传统住宅与商业地产',
+          shortName: '传统房产',
+          category: '实物房产',
+          color: '#64748B',
+          statusGroup: 'frozen',
+          statusLabel: '流动性冻结/政策托底',
+          price: '美国30Y房贷 >7% | 中国一线企稳去库',
+          recentFlow: -48,
+          ytdFlow: -42,
+          liquidity: 18,
+          rateSensitivity: -76,
+          poolSize: 380.0,
+          measuredFlow: '美国二手房成交极度萎缩（95%+存量房贷低息锁定）；中国全国新房仍承压、定向降首付至15%与再贷款托底',
+          mechanism: '美国面临“高利率锁定效应 + 现金流挤压”；中国处于“有序去杠杆 + 消化过剩库存”，机构偏好长租公寓与养老社区。',
+          catalyst: '美国房贷利率能否回落至 6% 下方；中国一线城市去化周期与房企信用修复。',
+          quarters: [-35, -38, -42, -48],
+          quarterNotes: '全年成交流动性受高息与去库双重约束，呈现高度区域与业态分化。',
+          dossier: {
+            structure: '作为全球体量最庞大的存量资产，传统住宅与普通写字楼在 2026 年底的核心矛盾是<strong>“账面估值与交易流动性的严重错配”</strong>。',
+            flowDriver: '<strong>美国市场</strong>受 10 年期美债破 5% 传导，30 年期固定房贷利率顽固维持在 7% 上方；超 95% 存量业主锁定在疫情期低利率（大量低于 3%），拒绝置换引发深度“锁定效应（Lock-in Effect）”，导致成交量冰封、新开工受限。<strong>中国市场</strong>延续“托底而非强刺激”路径，央行通过下调首付比例至 15%、降低按揭成本及定向保障房再贷款缓释风险，北京、上海等一线核心区出现局部企稳，但全国范围仍处于去库存与房企缩表周期。',
+            outlook: '全球实物地产资金高度向“刚需居住（Living Sector：长租、学生公寓、养老）”集中，传统写字楼与高库存区域仍将面临漫长的流动性折价出清。'
+          }
+        },
+        {
+          id: 'gold',
+          name: '黄金与贵金属',
+          shortName: '黄金',
+          category: '贵金属',
+          color: '#B45309',
+          statusGroup: 'outflow',
+          statusLabel: '高位回调/12月初企稳',
+          price: '现货 $3,600–$3,700/oz（年内高点 >$5,500）',
+          recentFlow: -54,
+          ytdFlow: 52,
+          liquidity: 91,
+          rateSensitivity: -74,
+          poolSize: 18.5,
+          measuredFlow: '11月全球实物黄金ETF结束4连流入，净流出 14–35 吨（超 $2B+），GLD为主力；12月初现企稳回流迹象',
+          mechanism: '实际利率跳升 + DXY 105 压制 + 股币大跌时充当流动性“提款机”遭被动平仓 + 央行购金阶段放缓。',
+          catalyst: '12月9日 FOMC 表态、美国非农数据及 2027 年 1 月商品指数再平衡。',
+          quarters: [95, 42, 36, -54],
+          quarterNotes: 'Q1创破$5,500历史天价，7–10月ETF连涨，11月跌破支撑引发获利盘与保证金平仓，12月初初步止跌。',
+          dossier: {
+            structure: '国际金价在 2026 年初突破 5,500 美元/盎司创下历史天价后，于 11 月遭遇剧烈回调，目前在 3,600–3,700 美元/盎司关键区间博弈（较年内峰值回撤超 30%）。',
+            flowDriver: '据 WGC 与市场追踪数据，在连续 4 个月（7–10 月）净流入后，全球实物黄金 ETF 于 11 月净流出约 14–35 吨（资金超 20 亿美元），北美（GLD）与欧洲为主要抛压源，亚洲/中国部分黄金 ETF 在急跌段亦现赎回。除 5% 美债与强美元压制外，<strong>跨市场流动性挤兑引发的被动变现</strong>以及印度等消费大国加息均放大了跌幅。',
+            outlook: '全年维度黄金 ETF 仍保持净流入，央行长期储备逻辑未彻底逆转；12 月初随着 ADP 就业数据偏弱及加密市场剧震，资金流出已现企稳迹象，短期呈“短空长多”格局。'
+          }
+        },
+        {
+          id: 'oil',
+          name: '原油与传统能源',
+          shortName: '石油/能源',
+          category: '能源商品',
+          color: '#334155',
+          statusGroup: 'outflow',
+          statusLabel: '过剩预期/投机撤离',
+          price: '布伦特 $93–$96/桶 | WTI $83–$85/桶',
+          recentFlow: -65,
+          ytdFlow: -12,
+          liquidity: 87,
+          rateSensitivity: -46,
+          poolSize: 6.8,
+          measuredFlow: '11月原油大幅回撤近 20%；大宗商品综合 ETF 单月净流出超 $2.4B，期货投机多头转向防御',
+          mechanism: 'IEA/EIA 预警 2027 年供应转过剩 + 中东出口修复与美国库存回升，压倒霍尔木兹海峡等局部地缘溢价。',
+          catalyst: 'OPEC+ 2027 产油配额执行率、中东航运地缘风险及全球制造业 PMI。',
+          quarters: [74, 48, 22, -65],
+          quarterNotes: '上半年地缘溢价推高油价领跑大类，11月供应过剩预期叠加宏观去杠杆导致单月暴跌近20%。',
+          dossier: {
+            structure: '原油在 2026 年上半年一度因中东局势紧张领跑多资产回报，但进入 11–12 月遭遇急剧逆转：布伦特原油回落至 93–96 美元/桶，WTI 徘徊在 83–85 美元/桶，单月跌幅接近 20%。',
+            flowDriver: '期货市场投机资金迅速转向防御，广义大宗商品指数（如 GSG）11 月录得两位数跌幅，商品类 ETF 单月失血超 24 亿美元。尽管油轮遇袭与霍尔木兹海峡摩擦仍间歇性注入地缘风险溢价，但 IEA 与 EIA 均指出全球供需正切换至 2027 年过剩轨道，叠加中东出口恢复、俄罗斯供应韧性及美国商业原油累库，基本面空头占据上风。',
+            outlook: '油价进入“宏观需求走弱 + 2027过剩预期”与“地缘脉冲扰动”拉锯期，机构趋势资金短期仍以逢高减仓为主。'
+          }
+        },
+        {
+          id: 'metals',
+          name: '工业金属与白银（铜/银/铝/锂）',
+          shortName: '铜/银/工业金属',
+          category: '有色与战略金属',
+          color: '#C2410C',
+          statusGroup: 'outflow',
+          statusLabel: '历史级回撤/累库出清',
+          price: '铜 ~$12,122/吨 | 银 $43–$46/oz（高点 $118+）',
+          recentFlow: -72,
+          ytdFlow: 14,
+          liquidity: 78,
+          rateSensitivity: -68,
+          poolSize: 5.5,
+          measuredFlow: '铜创15年最大单月跌幅（自9月$14,875回落）；LME铜库存飙破34.6万吨；锂矿资金持续净流出；银2027年1月预计获$3.1B指数再平衡流入',
+          mechanism: 'AI 叙事同步退潮 + 2027 美国精炼铜关税预期关闭跨市套利致 LME 显性累库 + 锂中游过剩；白银虽暴跌但实物连续6年短缺。',
+          catalyst: '2027 年 1 月 S&P GSCI / BCOM 商品指数再平衡（白银预计 +$3.1B 被动买盘）及美国铜关税落地细则。',
+          quarters: [84, 52, 76, -72],
+          quarterNotes: 'Q1白银冲破$118、Q3铜创$14,875历史高点，Q4同步遭遇15年罕见去杠杆抛压，内部金属严重分化。',
+          dossier: {
+            structure: '金属板块在 2026 年底上演了极端的去杠杆行情：基准铜价自 9 月 14,875 美元/吨历史峰值重挫至 12,122 美元/吨附近，创 15 年来最大单月跌幅；白银则自 1 月 118–121 美元/盎司天价一度腰斩以上下探 38.2 美元，12 月初反抽至 43–46 美元/盎司；锂电上游则受中国中游产能过剩拖累持续疲弱。',
+            flowDriver: '资金撤离由三重力量叠加：一是铜作为“AI 电力基建代理资产”随科技股同步被量化基金平仓；二是 2027 年美国精炼铜关税预期扰乱 COMEX–LME 套利路径，推高 LME 显性库存突破 34.6 万吨；三是强美元全面压制有色金融属性。',
+            outlook: '结构性暗流已在酝酿：世界白银协会确认 2026 年白银连续第 6 年供需短缺（约 3,500 万盎司），花旗与法兴预计 <strong>2027 年 1 月商品指数年度再平衡将为白银带来约 31 亿美元被动买盘</strong>，底部承接力量正在积聚。'
+          }
+        },
+        {
+          id: 'crypto',
+          name: '加密货币（BTC/现货ETF/稳定币）',
+          shortName: '加密货币',
+          category: '数字资产',
+          color: '#6D28D9',
+          statusGroup: 'outflow',
+          statusLabel: '剧烈失血/流动性枯竭',
+          price: 'BTC <$60,000（11月跌~23%）',
+          recentFlow: -94,
+          ytdFlow: -35,
+          liquidity: 84,
+          rateSensitivity: -88,
+          poolSize: 2.3,
+          measuredFlow: '11月美国现货BTC ETF创纪录净流出 -$6.2B（IBIT占 -$5.24B）；12月4日单日再流出超 -$700M；链上稳定币两月收缩超 -$20B',
+          mechanism: '对全球边际美元流动性最敏感的“高贝塔晴雨表”：5% 美债 + 核心PCE反弹 + 稳定币净销毁 + 杠杆连环清算。',
+          catalyst: '稳定币总市值止跌回升、IBIT 等机构 ETF 流出衰竭及 FOMC 政策拐点。',
+          quarters: [45, -58, 26, -94],
+          quarterNotes: '6月曾现-$4.51B ETF流出，11月被-$6.2B新纪录彻底刷新，链上进入“割肉实现亏损”阶段。',
+          dossier: {
+            structure: '加密货币是 2026 年底全球流动性紧缩中受创最重的资产类别。比特币 11 月单月暴跌 22%–23%（自 77,850 美元跌破 60,000 美元关口），美国现货比特币 ETF 总净资产自逾千亿美元大幅缩水至 710–760 亿美元区间。',
+            flowDriver: '流动性出现“场内 ETF + 链上稳定币”双重失血：11 月美国现货 BTC ETF 录得 <strong>-62 亿美元</strong>历史最差单月净流出（打破 6 月 -45.1 亿美元旧纪录），仅贝莱德 IBIT 单只即流出约 52.4 亿美元；进入 12 月抛压未止（12 月 4 日单日再流出超 7 亿美元）。与此同时，过去两个月链上稳定币总供给萎缩超 <strong>200 亿美元</strong>，抽干了场内买盘“干火药”。',
+            outlook: '链上数据（Santiment）显示持有者已由“获利了结”转为“割肉锁损（Pain-taking）”。作为全球流动性最敏锐的边际风向标，加密市场企稳必须以美债收益率回落与稳定币停止净收缩为先决条件。'
+          }
+        }
+      ];
+
+      /* ========================================================================
+         1B. MACRO FRAMEWORK VISUALS (PLUMBING WATERFALL, G4 DIVERGENCE, SCENARIOS)
+         ======================================================================== */
+      function renderNetLiquidityPlumbing() {
+        const svg = document.getElementById('net-liquidity-svg');
+        svg.innerHTML = '';
+
+        svg.appendChild(svgEl('text', { x: 16, y: 24, 'font-size': '13.5', 'font-weight': '700' }, '美联储净流动性“水管解剖”与缓冲垫枯竭（万亿美元）'));
+        svg.appendChild(svgEl('text', { x: 16, y: 42, 'font-size': '11', opacity: '0.85' }, 'ON RRP 归零后，财政部 $1.0T TGA 波动直接传导至银行准备金与风险资产'));
+
+        const pL = 50, pR = 24, pT = 66, pB = 64;
+        const W = 580, H = 350;
+        const cW = W - pL - pR;
+        const cH = H - pT - pB;
+        const maxT = 7.6;
+        const yOf = (v) => pT + cH - (v / maxT) * cH;
+
+        [0, 2, 4, 6].forEach(t => {
+          const y = yOf(t);
+          svg.appendChild(svgEl('line', { x1: pL, y1: y, x2: W - pR, y2: y, stroke: t === 0 ? '#000000' : '#E2E8F0', 'stroke-width': t === 0 ? '1.4' : '1' }));
+          svg.appendChild(svgEl('text', { x: pL - 8, y: y + 4, 'text-anchor': 'end', 'font-size': '10.5', 'font-family': 'var(--font-mono)' }, `$${t}T`));
+        });
+
+        // Waterfall columns: [startVal, endVal]
+        const steps = [
+          { label: 'Fed 总资产', sub: '国债QT已止', from: 0, to: 6.73, color: '#1E293B', valTxt: '$6.73T', tip: '美联储已停止国债缩表（QT）以维护货币市场稳定，总资产稳定在约 $6.73T，转向有机准备金管理。' },
+          { label: '− 财政部 TGA', sub: 'FY26赤字$2T', from: 5.73, to: 6.73, color: '#B91C1C', valTxt: '-$1.00T', tip: '美国 2026 财年赤字约 $2.0T，财政部在美联储维持约 $0.95T–$1.03T 的 TGA 现金余额，直接抽离私营部门流动性。' },
+          { label: '− 隔夜逆回购', sub: '缓冲垫归零!', from: 5.73, to: 5.73, color: '#C2410C', valTxt: '~$0.00T', tip: '2021–2023 年曾存有逾 $2T 超额现金的 ON RRP 缓冲海绵已彻底耗尽。财政部发债不再由 RRP 消化，而是直接抽水银行准备金！' },
+          { label: '= Fed 净流动性', sub: '私营水池', from: 0, to: 5.75, color: '#0F766E', valTxt: '~$5.75T', tip: '净流动性公式（Fed Assets − TGA − RRP）当前约 $5.75T–$5.83T，完全受 TGA 缴款与发债节奏牵引。' },
+          { label: '银行准备金', sub: '红线 $2.5T', from: 0, to: 2.90, color: '#047857', valTxt: '$2.90T', tip: '商业银行准备金维持在约 $2.90T，高于约 $2.50T 的稀缺警戒线，但缓冲余量已显著收窄。' }
+        ];
+
+        const colStep = cW / steps.length;
+        const barW = 54;
+
+        // Draw scarcity floor dashed line on bank reserves column
+        const floorY = yOf(2.50);
+        const lastCx = pL + 4 * colStep + colStep / 2;
+        svg.appendChild(svgEl('line', {
+          x1: lastCx - barW / 2 - 12, y1: floorY, x2: lastCx + barW / 2 + 12, y2: floorY,
+          stroke: '#B91C1C', 'stroke-width': '1.6', 'stroke-dasharray': '4,2'
+        }));
+        svg.appendChild(svgEl('text', {
+          x: lastCx - barW / 2 - 14, y: floorY + 3, 'text-anchor': 'end', 'font-size': '9.5', 'font-weight': '700'
+        }, '稀缺红线 $2.5T'));
+
+        steps.forEach((st, i) => {
+          const cx = pL + i * colStep + colStep / 2;
+          const topV = Math.max(st.from, st.to);
+          const botV = Math.min(st.from, st.to);
+          const yTop = yOf(topV);
+          const yBot = yOf(botV);
+          const h = Math.max(6, yBot - yTop);
+
+          // Connector dotted line from previous bar
+          if (i === 1) {
+            svg.appendChild(svgEl('line', { x1: pL + 0 * colStep + colStep / 2 + barW / 2, y1: yOf(6.73), x2: cx - barW / 2, y2: yOf(6.73), stroke: '#64748B', 'stroke-dasharray': '3,2' }));
+          } else if (i === 2 || i === 3) {
+            svg.appendChild(svgEl('line', { x1: pL + (i - 1) * colStep + colStep / 2 + barW / 2, y1: yOf(5.73), x2: cx - barW / 2, y2: yOf(5.73), stroke: '#64748B', 'stroke-dasharray': '3,2' }));
+          }
+
+          const rect = svgEl('rect', {
+            x: cx - barW / 2, y: i === 2 ? yOf(5.73) - 3 : yTop, width: barW, height: h, rx: 2,
+            fill: st.color, 'fill-opacity': i === 2 ? '0.95' : '0.86', stroke: '#000000', 'stroke-width': '1', style: 'cursor:pointer;'
+          });
+          svg.appendChild(rect);
+
+          svg.appendChild(svgEl('text', {
+            x: cx, y: (i === 2 ? yOf(5.73) - 10 : yTop - 7), 'text-anchor': 'middle',
+            'font-size': '11.5', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, st.valTxt));
+
+          svg.appendChild(svgEl('text', { x: cx, y: yOf(0) + 18, 'text-anchor': 'middle', 'font-size': '10.8', 'font-weight': '700' }, st.label));
+          svg.appendChild(svgEl('text', { x: cx, y: yOf(0) + 34, 'text-anchor': 'middle', 'font-size': '9.8' }, st.sub));
+
+          rect.addEventListener('mouseenter', (e) => showTooltip(e, `${st.label}（${st.valTxt}）`, st.tip));
+          rect.addEventListener('mousemove', moveTooltip);
+          rect.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+
+      function renderG4Divergence() {
+        const svg = document.getElementById('g4-policy-svg');
+        svg.innerHTML = '';
+
+        svg.appendChild(svgEl('text', { x: 16, y: 24, 'font-size': '13.5', 'font-weight': '700' }, '全球四大央行（G4）基准利率与政策四向撕裂（2026年12月）'));
+        svg.appendChild(svgEl('text', { x: 16, y: 42, 'font-size': '11', opacity: '0.85' }, '全球同步宽松时代终结：美鹰、欧稳、日紧、中松驱动剧烈汇率与利差套利'));
+
+        const banks = [
+          {
+            name: '美联储 (Fed)',
+            rate: 3.88,
+            proj: 4.13,
+            stance: '限制性 / 定价12月+25bp',
+            macro: 'Q3 GDP 4.3% | 核心PCE 3.3% / 预期CPI 3.7%',
+            color: '#B91C1C',
+            tip: '美国经济韧性与黏性通胀迫使市场定价 12 月 9 日加息 25bp 至 4.00%–4.25%，成为全球流动性最大收紧源。'
+          },
+          {
+            name: '欧洲央行 (ECB)',
+            rate: 2.50,
+            proj: 2.50,
+            stance: '中性观望 (Steady Hold)',
+            macro: '欧元区通胀回落至 3.7% | 增长偏弱、欧股估值修复',
+            color: '#1D4ED8',
+            tip: '存款便利利率锚定 2.50% 按兵不动；较温和的政策路径与通胀回落推动 12 月初欧股单周吸金 $11.65B。'
+          },
+          {
+            name: '中国央行 (PBoC)',
+            rate: 1.50,
+            proj: 1.35,
+            stance: '逆周期定向宽松 (Dovish)',
+            macro: 'GDP 锚定 ~4.5% | 低通胀与地产去库、定向再贷款',
+            color: '#0F766E',
+            tip: '应对国内低通胀与地产去化压力，坚持降首付至 15% 与定向宽松（参考7天逆回购/政策利率低位），对全球通胀拉动温和。'
+          },
+          {
+            name: '日本央行 (BOJ)',
+            rate: 1.25,
+            proj: 1.50,
+            stance: '渐进正常化 / 12月加息预期',
+            macro: '薪资通胀正循环 | USD/JPY 测试 160–161 干预红线',
+            color: '#B45309',
+            tip: '摆脱数十年通缩后持续渐进加息（现 ~1.25%），但美日利差仍引发 USD/JPY 逼近 160–161，财务省高度警戒干预。'
+          }
+        ];
+
+        const bx = 132, maxBarW = 240, maxRate = 4.6, startY = 72, rowH = 66;
+        const xOf = (r) => bx + (r / maxRate) * maxBarW;
+
+        [0, 1, 2, 3, 4].forEach(t => {
+          const x = xOf(t);
+          svg.appendChild(svgEl('line', { x1: x, y1: startY - 8, x2: x, y2: startY + 4 * rowH - 12, stroke: '#E2E8F0', 'stroke-width': '1' }));
+          svg.appendChild(svgEl('text', { x, y: startY - 12, 'text-anchor': 'middle', 'font-size': '10', 'font-family': 'var(--font-mono)' }, `${t}%`));
+        });
+
+        banks.forEach((b, i) => {
+          const y = startY + i * rowH;
+          svg.appendChild(svgEl('text', { x: 16, y: y + 18, 'font-size': '12', 'font-weight': '700' }, b.name));
+          svg.appendChild(svgEl('text', { x: 16, y: y + 36, 'font-size': '9.8' }, b.stance));
+
+          const curW = (b.rate / maxRate) * maxBarW;
+          const bar = svgEl('rect', {
+            x: bx, y: y + 6, width: curW, height: 18, rx: 2,
+            fill: b.color, 'fill-opacity': '0.86', stroke: '#000000', 'stroke-width': '1', style: 'cursor:pointer;'
+          });
+          svg.appendChild(bar);
+
+          // Market priced direction arrow / marker
+          const projX = xOf(b.proj);
+          if (Math.abs(b.proj - b.rate) > 0.02) {
+            svg.appendChild(svgEl('line', {
+              x1: bx + curW, y1: y + 15, x2: projX, y2: y + 15,
+              stroke: '#000000', 'stroke-width': '2', 'stroke-dasharray': '2,2'
+            }));
+            svg.appendChild(svgEl('circle', { cx: projX, cy: y + 15, r: 4, fill: '#FFFFFF', stroke: '#000000', 'stroke-width': '1.8' }));
+          }
+
+          svg.appendChild(svgEl('text', {
+            x: Math.max(bx + curW, projX) + 10, y: y + 19,
+            'font-size': '11.2', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, b.proj !== b.rate ? `${b.rate.toFixed(2)}% → ${b.proj.toFixed(2)}%` : `${b.rate.toFixed(2)}% (Hold)`));
+
+          svg.appendChild(svgEl('text', {
+            x: bx, y: y + 40, 'font-size': '10.4'
+          }, b.macro));
+
+          const hit = svgEl('rect', { x: 10, y, width: 560, height: rowH - 8, fill: 'transparent', style: 'cursor:pointer;' });
+          hit.addEventListener('mouseenter', (e) => showTooltip(e, `${b.name} · ${b.stance}`, `<strong>宏观坐标：</strong>${b.macro}<br>${b.tip}`));
+          hit.addEventListener('mousemove', moveTooltip);
+          hit.addEventListener('mouseleave', hideTooltip);
+          svg.appendChild(hit);
+        });
+      }
+
+      /* Scenario Simulator Data & Renderer */
+      const SCENARIOS = {
+        base: {
+          title: '情景 A（基准定价 ~55%）：美联储 12 月 9 日加息 25bp + 日央行中旬同步加息',
+          kpis: [
+            { k: '10Y 美债收益率预期', v: '5.05% – 5.20%' },
+            { k: '美元指数 (DXY) 预期', v: '105.0 – 107.0' },
+            { k: 'USD/JPY 汇率预期', v: '155 – 158（震荡）' },
+            { k: '全球净流动性方向', v: '边际偏紧 / 高息延续' }
+          ],
+          summary: '<strong>传导推演：</strong>美联储兑现 25bp 加息（至 4.00%–4.25%）并维持偏鹰点阵图，10Y 美债高位钝化。超 $13.5T 货基、短久期美债与 6% 投资级大企业债继续稳健吸金；黄金与比特币在消息落地前二次探底测试支撑（黄金 $3,400–$3,550），但随后若靴子落地且无进一步加息指引，2027 年 1 月商品指数再平衡（白银 +$3.1B）将触发技术性修复。',
+          impacts: {
+            mmf: 82, treasuries: 56, corp_debt: 42, equities: 12, reit: -12,
+            semi: -34, housing: -52, gold: -46, oil: -54, metals: -48, crypto: -68
+          }
+        },
+        dovish: {
+          title: '情景 B（鸽派意外 ~30%）：非农显著走弱 + 美联储意外按兵不动（Hold）',
+          kpis: [
+            { k: '10Y 美债收益率预期', v: '回落至 4.65% – 4.80%' },
+            { k: '美元指数 (DXY) 预期', v: '急跌至 101.5 – 103.0' },
+            { k: 'USD/JPY 汇率预期', v: '150 – 153（温和回落）' },
+            { k: '全球净流动性方向', v: '大幅宽松 / 干火药出笼' }
+          ],
+          summary: '<strong>传导推演：</strong>若非农就业延续 ADP 疲软令 FOMC 放弃 12 月加息，实际利率下行叠加 $13.5T 货基“干火药”释放，将触发史诗级空头回补与再配置：黄金强势反攻 $4,000+ 关口，白银叠加 1 月 $3.1B 指数买盘弹性最大；加密 ETF 终止失血、半导体与运营 REITs 同步估值修复；仅货币基金面临边际分流。',
+          impacts: {
+            gold: 88, crypto: 84, metals: 76, semi: 72, reit: 64,
+            equities: 58, corp_debt: 52, treasuries: 48, oil: 38, housing: 26, mmf: -36
+          }
+        },
+        carry: {
+          title: '情景 C（尾部冲击 ~15%）：日本财务省联合外汇干预 + 美日套息踩踏（Carry Unwind）',
+          kpis: [
+            { k: '10Y 美债收益率预期', v: '先冲后落 4.85% – 5.15%' },
+            { k: '美元指数 (DXY) 预期', v: '剧烈宽幅震荡 102 – 106' },
+            { k: 'USD/JPY 汇率预期', v: '暴跌击穿 152（踩踏）' },
+            { k: '全球净流动性方向', v: '瞬间冻结 / 跨资产强平' }
+          ],
+          summary: '<strong>传导推演：</strong>若 USD/JPY 冲破 161 引发日方大规模入市干预并与 BOJ 鹰派加息共振，全球杠杆套息资金将重演“无差别强平”：高贝塔加密货币、半导体杠杆盘与工业铜首当其冲暴跌；大企业信用利差（尤其激进举债的 AI 发行人与 HY）急剧走阔；资金第一时间涌入美元现金、短久期美债与日元避险，黄金在经历短线“提款机”砸盘后率先迎来避险反转。',
+          impacts: {
+            mmf: 94, treasuries: 84, gold: 18, reit: -24, corp_debt: -38,
+            housing: -42, equities: -58, oil: -64, metals: -78, semi: -82, crypto: -92
+          }
+        }
+      };
+
+      let activeScenario = 'base';
+
+      function renderScenario() {
+        const sc = SCENARIOS[activeScenario];
+        const kpiEl = document.getElementById('scenario-kpis');
+        kpiEl.innerHTML = sc.kpis.map(item => `
+          <div class="sc-kpi">
+            <span class="sc-kpi-label">${item.k}</span>
+            <span class="sc-kpi-val">${item.v}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('scenario-summary').innerHTML = sc.summary;
+
+        const svg = document.getElementById('scenario-svg');
+        svg.innerHTML = '';
+
+        const W = 1120, H = 330;
+        const pL = 34, pR = 34, pT = 36, pB = 64;
+        const cW = W - pL - pR;
+        const cH = H - pT - pB;
+        const zeroY = pT + cH / 2;
+
+        // Sort assets by scenario impact descending
+        const sorted = [...ASSETS].sort((a, b) => sc.impacts[b.id] - sc.impacts[a.id]);
+        const colStep = cW / sorted.length;
+        const barW = Math.min(54, colStep * 0.56);
+
+        svg.appendChild(svgEl('line', { x1: pL, y1: zeroY, x2: W - pR, y2: zeroY, stroke: '#000000', 'stroke-width': '1.5' }));
+        svg.appendChild(svgEl('text', { x: pL, y: 16, 'font-size': '11.5', 'font-weight': '700' }, `${sc.title} — 预期 1–3 个月边际资金流向冲击（-100 剧烈抽血 至 +100 强力吸金）`));
+
+        sorted.forEach((a, i) => {
+          const val = sc.impacts[a.id];
+          const cx = pL + i * colStep + colStep / 2;
+          const h = Math.abs(val / 100) * (cH / 2 - 14);
+          const y = val >= 0 ? zeroY - h : zeroY;
+          const fill = val >= 0 ? '#0F766E' : '#B91C1C';
+
+          const rect = svgEl('rect', {
+            x: cx - barW / 2, y, width: barW, height: Math.max(3, h), rx: 2,
+            fill, 'fill-opacity': '0.86', stroke: '#000000', 'stroke-width': '0.9', style: 'cursor:pointer;'
+          });
+          svg.appendChild(rect);
+
+          svg.appendChild(svgEl('text', {
+            x: cx, y: val >= 0 ? y - 6 : y + h + 13,
+            'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, val > 0 ? `+${val}` : String(val)));
+
+          // Asset name along bottom
+          svg.appendChild(svgEl('circle', { cx: cx, cy: H - 36, r: 4, fill: a.color, stroke: '#000000', 'stroke-width': '0.7' }));
+          svg.appendChild(svgEl('text', {
+            x: cx, y: H - 16, 'text-anchor': 'middle', 'font-size': '10.8', 'font-weight': '700'
+          }, a.shortName));
+
+          rect.addEventListener('mouseenter', (e) => {
+            showTooltip(e, `${a.name} · 情景冲击`, `预期边际资金冲击：<strong class="num">${val > 0 ? '+' : ''}${val}</strong><br>点击可跳转查看该资产详细档案`);
+          });
+          rect.addEventListener('mousemove', moveTooltip);
+          rect.addEventListener('mouseleave', hideTooltip);
+          rect.addEventListener('click', () => {
+            selectAsset(a.id);
+            document.getElementById('quadrant').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-scenario]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-scenario]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeScenario = btn.dataset.scenario;
+          renderScenario();
+
+          // Cross-module linkage: push scenario macro stress into Shrink-Circle, Options Desk & Checklist
+          const syncBox = document.getElementById('scenario-sync-toggle');
+          if (syncBox && syncBox.checked) {
+            const linkMap = {
+              base:   { tighten: 78, preset: 'dec2026', rate: true,  crypto: true,  jpy: true },
+              dovish: { tighten: 46, preset: 'vanna',   rate: false, crypto: false, jpy: false },
+              carry:  { tighten: 92, preset: 'crash',   rate: true,  crypto: true,  jpy: true }
+            };
+            const cfg = linkMap[activeScenario];
+            if (cfg) {
+              document.getElementById('tighten-slider').value = cfg.tighten;
+              renderShrinkCircle();
+              const p = OPT_PRESETS[cfg.preset];
+              document.getElementById('opt-vix').value = p.vix;
+              document.getElementById('opt-slope').value = p.slope;
+              document.getElementById('opt-gex').value = p.gex;
+              document.getElementById('opt-spot').value = p.spot;
+              document.querySelectorAll('[data-opt-preset]').forEach(pb => {
+                const match = pb.dataset.optPreset === cfg.preset;
+                pb.classList.toggle('active', match);
+                pb.setAttribute('aria-pressed', match ? 'true' : 'false');
+              });
+              checklistState.ck_rate = cfg.rate;
+              checklistState.ck_crypto = cfg.crypto;
+              checklistState.ck_jpy = cfg.jpy;
+              renderOptionsDesk();
+            }
+          }
+        });
+      });
+
+      /* ========================================================================
+         2. SHARED TOOLTIP HELPER
+         ======================================================================== */
+      const tooltipEl = document.getElementById('tooltip');
+
+      function showTooltip(evt, title, bodyHtml) {
+        tooltipEl.innerHTML = `<div class="tooltip-title">${title}</div><div>${bodyHtml}</div>`;
+        tooltipEl.classList.add('visible');
+        tooltipEl.setAttribute('aria-hidden', 'false');
+        moveTooltip(evt);
+      }
+
+      function moveTooltip(evt) {
+        const pad = 14;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const rect = tooltipEl.getBoundingClientRect();
+        let x = evt.clientX + pad;
+        let y = evt.clientY + pad;
+        if (x + rect.width > vw - 12) x = evt.clientX - rect.width - pad;
+        if (y + rect.height > vh - 12) y = evt.clientY - rect.height - pad;
+        tooltipEl.style.left = Math.max(8, x) + 'px';
+        tooltipEl.style.top = Math.max(8, y) + 'px';
+      }
+
+      function hideTooltip() {
+        tooltipEl.classList.remove('visible');
+        tooltipEl.setAttribute('aria-hidden', 'true');
+      }
+
+      function svgEl(tag, attrs = {}, textContent = null) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        if (textContent !== null) el.textContent = textContent;
+        return el;
+      }
+
+      /* ========================================================================
+         3. CHART 01: INTERACTIVE CROSS-ASSET SANKEY DIAGRAM
+         ======================================================================== */
+      const SANKEY_NODES = [
+        // Col 0: Outflow / Deleveraging Sources
+        { id: 'src_crypto', col: 0, label: '加密货币 & 稳定币', sub: 'BTC ETF -$6.2B / 稳定币 -$20B', color: '#6D28D9', tag: '流出源', detail: '11月现货比特币 ETF 创纪录流出 $6.2B（IBIT占$5.24B），12月初抛压延续；链上稳定币两月收缩超 $20B，系本轮去杠杆失血最剧烈的资金源。' },
+        { id: 'src_gold', col: 0, label: '黄金 & 贵金属 ETF', sub: '11月流出 14–35吨 ($2B+)', color: '#B45309', tag: '流出源', detail: '打破连续4个月净流入，北美 GLD 与欧洲基金主导减持；既受 5% 美债压制，亦在股币暴跌中充当“高流动性提款机”。' },
+        { id: 'src_metals', col: 0, label: '工业金属 & 原油期货', sub: '铜创15年最大月跌 / 油跌~20%', color: '#C2410C', tag: '流出源', detail: '大宗商品 ETF 单月流出超 $2.4B；铜自 $14,875/吨急挫、LME库存破34.6万吨；原油受 2027 供应过剩预期压制。' },
+        { id: 'src_semi', col: 0, label: '半导体 & 高估值科技', sub: 'SOXX阶段流出 / AI Capex重估', color: '#1D4ED8', tag: '调仓源', detail: '华尔街重审 AI 资本开支自由现金流回报，引发芯片 ETF 单日数十亿美元波段流出与高拥挤算力仓位内部换仓。' },
+        { id: 'src_housing', col: 0, label: '传统房产 & 非上市物业', sub: '美7%+锁定 / 存量去化慢', color: '#64748B', tag: '冻结/轮出', detail: '高房贷利率与库存压力抑制实物房产交易活跃度，部分机构配置由传统非上市物业转向高息现金或上市运营型 REITs。' },
+
+        // Col 1: Macro Transmission Gates
+        { id: 'gate_yield', col: 1, label: '高利率重定价通道', sub: '10Y美债 5.05% / 12月加息预期', color: '#1E293B', tag: '核心枢纽', detail: '核心 PCE 通胀黏性（3.3%–3.8%）令市场定价 12 月 9 日 FOMC 加息 25bp，无风险票息飙升成为抽干无息资产流动性的最大重力井。' },
+        { id: 'gate_corp', col: 1, label: '大企业发债供给抽血', sub: 'YTD $2.58T (+19.9%) / AI占IG 31%', color: '#9D174D', tag: '一级供给枢纽', detail: 'Amazon/Alphabet/Meta/Oracle 等 AI 巨头与传统再融资墙催生创纪录发债潮（含百年债与芯片抵押SPV），以 5.95%–8.40% 绝对票息大力吸收机构资金，并部分反哺数据中心基建。' },
+        { id: 'gate_margin', col: 1, label: '跨市场保证金与去杠杆', sub: '股/币/商品联动踩踏', color: '#991B1B', tag: '风险枢纽', detail: '多资产杠杆账户在科技股回调与加密爆仓中被迫平仓高流动性黄金、铜与原油头寸，换取即时现金覆盖 Margin Call。' },
+        { id: 'gate_rotate', col: 1, label: '估值再平衡与区域轮动', sub: '税损收割 / 美→欧 / 算力→基建', color: '#1E40AF', tag: '轮动枢纽', detail: '年底机构并未全面清仓风险敞口，而是通过税损收割、主转被以及向欧洲股市（通胀降至3.7%）与数字基建 REITs 分散实现风格切换。' },
+
+        // Col 2: Absorption Pools
+        { id: 'dst_mmf', col: 2, label: '美元货币基金 & 现金', sub: '总池 >$13.5T / 12月初 +$115B', color: '#0F766E', tag: '最大承接池', detail: '3.5%–3.9% 的 7 日年化无风险收益吸引天量资金停泊，12月初单周净流入超 $115B，成为当前全球流动性最大蓄水池。' },
+        { id: 'dst_ust', col: 2, label: '美国国债 & 短久期固收', sub: '11月国债ETF +$13B / 固收+$35B', color: '#047857', tag: '防御承接池', detail: '政府债 ETF 年内吸金突破 $150B，11 月再获约 $13B 避险流入，资金高度聚焦短久期国债锁定票息并规避长端久期风险。' },
+        { id: 'dst_corp', col: 2, label: '大企业信用债 & AI私募信贷', sub: 'IG 5.95% / HY 8.40% / AI债$500B+', color: '#9D174D', tag: '一级吸收池', detail: '养老金、保险与核心债基（如 LQD）大举认购投资级企业债、多币种科技长债与芯片抵押 SPV，锁定近 6%–8.4% 绝对收益并压缩 IG OAS 至 94bp。' },
+        { id: 'dst_eq', col: 2, label: '宽基被动美股 & 欧洲股市', sub: '美股ETF +$152~192B / 欧股 +$11.65B', color: '#4338CA', tag: '权益承接池', detail: 'VOO/QQQ 等宽基被动工具逆势吸金；12月初欧股单周流入激增 81% 至 $11.65B，承接跨区轮动与逢低配置盘。' },
+        { id: 'dst_reit', col: 2, label: '数据中心 / 医疗等运营REITs', sub: 'AI机房刚需 & 企债Capex反哺', color: '#0E7490', tag: '结构承接池', detail: '不仅承接科技股轮出资金，更直接受益于科技巨头发债募资投向 AI 数据中心与电力基建的实体资本开支回流。' },
+        { id: 'dst_liq', col: 2, label: '保证金备付 & 债务偿付', sub: '去杠杆资金销毁 / 补仓沉淀', color: '#475569', tag: '去杠杆沉淀', detail: '链上稳定币收缩 $20B 及衍生品强平形成的流动性净收缩与券商保证金沉淀，短期退出二级市场风险博弈。' }
+      ];
+
+      const SANKEY_LINKS = [
+        // Col 0 -> Col 1 (Total = 184; Yield=60, Corp=32, Margin=66, Rotate=26)
+        { source: 'src_crypto', target: 'gate_yield', value: 20, theme: 'yield', desc: '5% 美债收益率大幅抬高持有无息加密资产的机会成本，驱动机构赎回现货 ETF。' },
+        { source: 'src_crypto', target: 'gate_corp', value: 6, theme: 'corp', desc: '部分高收益偏好资金从剧烈失血的加密市场转向 8.40% 收益率的高收益企业债（HY）与私募信贷。' },
+        { source: 'src_crypto', target: 'gate_margin', value: 26, theme: 'margin', desc: 'BTC 跌破 $60,000 引发杠杆强平与链上稳定币收缩 $20B，进入流动性枯竭链条。' },
+
+        { source: 'src_gold', target: 'gate_yield', value: 18, theme: 'yield', desc: '实际利率跳升与美元指数 105 压制无息黄金，GLD 等北美 ETF 录得显著赎回。' },
+        { source: 'src_gold', target: 'gate_corp', value: 8, theme: 'corp', desc: '机构削减无息黄金敞口，转而申购收益率逼近 6% 的 AA/A 级蓝筹与科技巨头投资级新债。' },
+        { source: 'src_gold', target: 'gate_margin', value: 14, theme: 'margin', desc: '多资产机构在股市与币圈回撤时抛售高流动性黄金，充当即时“提款机”补缴保证金。' },
+
+        { source: 'src_metals', target: 'gate_yield', value: 14, theme: 'yield', desc: '强美元与紧缩预期叠加 2027 原油过剩预测，促使大宗商品 ETF 净流出超 $2.4B。' },
+        { source: 'src_metals', target: 'gate_margin', value: 16, theme: 'margin', desc: '铜与 AI 科技股同步去杠杆，LME 库存激增触发量化趋势资金止损平仓。' },
+
+        { source: 'src_semi', target: 'gate_corp', value: 10, theme: 'corp', desc: '“以债代股”：部分机构减持高波动芯片/AI 股权，转而买入同一批科技巨头发行的 5.95% 投资级债券或 GPU 抵押 ABS。' },
+        { source: 'src_semi', target: 'gate_margin', value: 10, theme: 'margin', desc: '高波动下杠杆芯片 ETF（SOXL 等）与对冲基金被迫削减总敞口。' },
+        { source: 'src_semi', target: 'gate_rotate', value: 18, theme: 'rotation', desc: '资金从拥挤算力硬件轮出，转入宽基被动指数、欧洲低估值权益与数据中心 REITs。' },
+
+        { source: 'src_housing', target: 'gate_yield', value: 8, theme: 'yield', desc: '高房贷利率压抑实物房产周转，闲置购房/机构资金滞留高息货基吃息观望。' },
+        { source: 'src_housing', target: 'gate_corp', value: 8, theme: 'corp', desc: '传统非上市地产配置放缓，机构将部分固收替代预算转向大企业投资级债与公用事业债。' },
+        { source: 'src_housing', target: 'gate_rotate', value: 8, theme: 'rotation', desc: '地产配置由传统非上市写字楼/住宅转向公开上市的数据中心与医疗运营型 REITs。' },
+
+        // Col 1 -> Col 2 (Balanced: Yield=60, Corp=32, Margin=66, Rotate=26)
+        { source: 'gate_yield', target: 'dst_mmf', value: 28, theme: 'yield', desc: '货基以 3.5%–3.9% 无风险收益吸收最大份额撤离资金，12月初单周回流超 $115B。' },
+        { source: 'gate_yield', target: 'dst_ust', value: 20, theme: 'yield', desc: '短久期美国国债 ETF 单月吸金约 $13B，锁定 5% 附近无风险票息。' },
+        { source: 'gate_yield', target: 'dst_corp', value: 12, theme: 'yield', desc: '高息配置盘在美债基础上叠加 ~94bp 信用利差，配置核心投资级企业债（LQD等）。' },
+
+        { source: 'gate_corp', target: 'dst_corp', value: 22, theme: 'corp', desc: '被 2026 年 $2.58T 企业债一级发行潮（含超长百年债、高收益再融资债与私募信贷）直接吸收，形成对二级市场的显著抽血。' },
+        { source: 'gate_corp', target: 'dst_reit', value: 10, theme: 'corp', desc: '关键实体回流闭环：AI 巨头发债募得的数千亿美元通过 Capex 投入数据中心与电力网络，直接反哺运营型 REITs。' },
+
+        { source: 'gate_margin', target: 'dst_liq', value: 36, theme: 'margin', desc: '用于覆盖衍生品保证金、弥补亏损及链上稳定币净销毁，形成边际流动性收缩。' },
+        { source: 'gate_margin', target: 'dst_mmf', value: 20, theme: 'margin', desc: '风险头寸强平后暂时转为美元现金与隔夜货基观望，等待 12 月 FOMC 定调。' },
+        { source: 'gate_margin', target: 'dst_ust', value: 10, theme: 'margin', desc: '恐慌期部分避险盘直接切入高流动性国债抵押品池。' },
+
+        { source: 'gate_rotate', target: 'dst_eq', value: 20, theme: 'rotation', desc: '年底税损收割与跨区轮动推动美股宽基 ETF 逆势吸金、欧股单周骤增至 $11.65B。' },
+        { source: 'gate_rotate', target: 'dst_reit', value: 6, theme: 'rotation', desc: '数字基建/数据中心与医疗 REITs 承接 AI 产业链的防御型现金流轮动资金。' }
+      ];
+
+      let activeSankeyFilter = 'all';
+      let pinnedSankeyNode = null;
+
+      function renderSankey() {
+        const svg = document.getElementById('sankey-svg');
+        svg.innerHTML = '';
+
+        const W = 1240, H = 600;
+        const topPad = 48, botPad = 24;
+        const nodeW = 20;
+        const colX = [225, 605, 975]; // X positions of the vertical node bars
+        const availH = H - topPad - botPad;
+
+        // Column Headers
+        const colTitles = [
+          { x: 118, text: 'Ⅰ. 资金流出 / 调仓源端' },
+          { x: 615, text: 'Ⅱ. 宏观流动性传导枢纽' },
+          { x: 1105, text: 'Ⅲ. 资金净流入 / 承接池' }
+        ];
+        colTitles.forEach(ct => {
+          svg.appendChild(svgEl('text', {
+            x: ct.x, y: 22, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700'
+          }, ct.text));
+          svg.appendChild(svgEl('line', {
+            x1: ct.x - 95, y1: 30, x2: ct.x + 95, y2: 30, stroke: '#000000', 'stroke-width': '1.2'
+          }));
+        });
+
+        // Compute node totals
+        const nodeMap = {};
+        SANKEY_NODES.forEach(n => {
+          const inSum = SANKEY_LINKS.filter(l => l.target === n.id).reduce((s, l) => s + l.value, 0);
+          const outSum = SANKEY_LINKS.filter(l => l.source === n.id).reduce((s, l) => s + l.value, 0);
+          nodeMap[n.id] = { ...n, total: Math.max(inSum, outSum), inOffset: 0, outOffset: 0 };
+        });
+
+        // Layout columns vertically
+        const gap = 16;
+        const maxNodes = Math.max(...[0, 1, 2].map(c => SANKEY_NODES.filter(n => n.col === c).length));
+        const maxColTotal = Math.max(
+          ...[0, 1, 2].map(c => SANKEY_NODES.filter(n => n.col === c).reduce((s, n) => s + nodeMap[n.id].total, 0))
+        );
+        const scale = (availH - gap * (maxNodes - 1)) / maxColTotal;
+
+        [0, 1, 2].forEach(col => {
+          const nodes = SANKEY_NODES.filter(n => n.col === col).map(n => nodeMap[n.id]);
+          const totalH = nodes.reduce((s, n) => s + n.total * scale, 0) + gap * (nodes.length - 1);
+          let curY = topPad + (availH - totalH) / 2;
+          nodes.forEach(n => {
+            n.x = colX[col];
+            n.y = curY;
+            n.h = Math.max(22, n.total * scale);
+            curY += n.h + gap;
+          });
+        });
+
+        // Helper: determine if a link matches current filter / pinned node
+        const connectedNodes = new Set();
+        if (pinnedSankeyNode) {
+          connectedNodes.add(pinnedSankeyNode);
+          SANKEY_LINKS.forEach(l => {
+            if (l.source === pinnedSankeyNode) {
+              connectedNodes.add(l.target);
+              SANKEY_LINKS.forEach(l2 => { if (l2.source === l.target) connectedNodes.add(l2.target); });
+            }
+            if (l.target === pinnedSankeyNode) {
+              connectedNodes.add(l.source);
+              SANKEY_LINKS.forEach(l2 => { if (l2.target === l.source) connectedNodes.add(l2.source); });
+            }
+          });
+        }
+
+        function isLinkHighlighted(l) {
+          if (activeSankeyFilter !== 'all' && l.theme !== activeSankeyFilter) return false;
+          if (!pinnedSankeyNode) return true;
+          if (l.source === pinnedSankeyNode || l.target === pinnedSankeyNode) return true;
+          // 2-hop highlighting
+          const srcNode = nodeMap[l.source];
+          const tgtNode = nodeMap[l.target];
+          return connectedNodes.has(srcNode.id) && connectedNodes.has(tgtNode.id) &&
+                 (srcNode.col === 1 || tgtNode.col === 1);
+        }
+
+        // Draw links
+        const linksGroup = svgEl('g');
+        SANKEY_LINKS.forEach((l, idx) => {
+          const s = nodeMap[l.source];
+          const t = nodeMap[l.target];
+          const thick = l.value * scale;
+          const y0 = s.y + s.outOffset + thick / 2;
+          const y1 = t.y + t.inOffset + thick / 2;
+          s.outOffset += thick;
+          t.inOffset += thick;
+
+          const x0 = s.x + nodeW;
+          const x1 = t.x;
+          const cx = (x0 + x1) / 2;
+          const d = `M ${x0} ${y0} C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+
+          const hi = isLinkHighlighted(l);
+          const themeColors = { yield: '#0F766E', corp: '#9D174D', margin: '#B91C1C', rotation: '#1D4ED8' };
+          const strokeColor = themeColors[l.theme] || '#475569';
+
+          const path = svgEl('path', {
+            d,
+            fill: 'none',
+            stroke: strokeColor,
+            'stroke-width': Math.max(2, thick - 1),
+            'stroke-opacity': hi ? 0.36 : 0.06,
+            class: 'sankey-link',
+            'data-idx': idx
+          });
+
+          path.addEventListener('mouseenter', (e) => {
+            path.setAttribute('stroke-opacity', '0.72');
+            showTooltip(e, `${s.label} → ${t.label}`, `${l.desc}<br><strong class="num">相对流量权重：${l.value}</strong>`);
+            updateSankeyInspector(`${s.label} → ${t.label}`, l.desc);
+          });
+          path.addEventListener('mousemove', moveTooltip);
+          path.addEventListener('mouseleave', () => {
+            path.setAttribute('stroke-opacity', hi ? '0.36' : '0.06');
+            hideTooltip();
+          });
+
+          linksGroup.appendChild(path);
+        });
+        svg.appendChild(linksGroup);
+
+        // Draw nodes & labels
+        const nodesGroup = svgEl('g');
+        Object.values(nodeMap).forEach(n => {
+          const g = svgEl('g', { class: 'sankey-node', tabindex: '0', role: 'button', 'aria-label': `${n.label}: ${n.sub}` });
+          const isPinned = pinnedSankeyNode === n.id;
+
+          const rect = svgEl('rect', {
+            x: n.x,
+            y: n.y,
+            width: nodeW,
+            height: n.h,
+            rx: 2,
+            fill: n.color,
+            stroke: '#000000',
+            'stroke-width': isPinned ? '2.5' : '1'
+          });
+          g.appendChild(rect);
+
+          // Label positioning per column
+          let labelX, anchor, subY;
+          if (n.col === 0) {
+            labelX = n.x - 10;
+            anchor = 'end';
+          } else if (n.col === 2) {
+            labelX = n.x + nodeW + 10;
+            anchor = 'start';
+          } else {
+            // Center column: place boxed pill label centered over bar or neatly to top
+            labelX = n.x + nodeW / 2;
+            anchor = 'middle';
+          }
+
+          if (n.col === 1) {
+            // Subtle white backdrop box for center column readability
+            const boxW = 186, boxH = 40;
+            const bx = n.x + nodeW / 2 - boxW / 2;
+            const by = n.y + n.h / 2 - boxH / 2;
+            g.appendChild(svgEl('rect', {
+              x: bx, y: by, width: boxW, height: boxH, rx: 3,
+              fill: '#FFFFFF', stroke: '#000000', 'stroke-width': isPinned ? '2' : '1'
+            }));
+            g.appendChild(svgEl('text', {
+              x: labelX, y: by + 16, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700'
+            }, n.label));
+            g.appendChild(svgEl('text', {
+              x: labelX, y: by + 32, 'text-anchor': 'middle', 'font-size': '10.5'
+            }, n.sub));
+          } else {
+            const cy = n.y + n.h / 2;
+            g.appendChild(svgEl('text', {
+              x: labelX, y: cy - 3, 'text-anchor': anchor, 'font-size': '12.5', 'font-weight': '700'
+            }, n.label));
+            g.appendChild(svgEl('text', {
+              x: labelX, y: cy + 13, 'text-anchor': anchor, 'font-size': '10.5'
+            }, n.sub));
+          }
+
+          const activate = () => {
+            pinnedSankeyNode = (pinnedSankeyNode === n.id) ? null : n.id;
+            updateSankeyInspector(`${n.tag} · ${n.label}`, n.detail + (pinnedSankeyNode ? ' （再次点击可解除锁定）' : ''));
+            renderSankey();
+          };
+
+          g.addEventListener('click', activate);
+          g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+          g.addEventListener('mouseenter', (e) => {
+            showTooltip(e, `${n.label}（${n.tag}）`, `${n.sub}<br>${n.detail}`);
+          });
+          g.addEventListener('mousemove', moveTooltip);
+          g.addEventListener('mouseleave', hideTooltip);
+
+          nodesGroup.appendChild(g);
+        });
+        svg.appendChild(nodesGroup);
+      }
+
+      function updateSankeyInspector(badge, text) {
+        document.getElementById('sankey-badge').textContent = badge;
+        document.getElementById('sankey-detail').innerHTML = text;
+      }
+
+      document.querySelectorAll('[data-sankey-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sankey-filter]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeSankeyFilter = btn.dataset.sankeyFilter;
+          pinnedSankeyNode = null;
+          const labels = {
+            all: ['全部传导路径', '展示 2026 年 11 月–12 月初全球跨资产资金迁徙全貌（含大企业发债一级抽血与实体反哺闭环）。'],
+            yield: ['高息虹吸链', '聚焦“10Y美债 ~5.05% + DXY 105”驱动的无息资产（黄金、加密、商品）向美元货基（>$13.5T）、短债与高息投资级债的票息迁移。'],
+            corp: ['大企业发债抽血链', '聚焦 2026 YTD $2.58T 美企发债潮（AI巨头占非金融IG ~31%、全球AI债$500B–$600B）：以 5.95% IG / 8.40% HY 票息抽吸二级市场资金，并经由 Capex 反哺数据中心 REITs。'],
+            margin: ['去杠杆踩踏链', '聚焦科技股回撤与加密暴跌触发的跨市场保证金补缴（Margin Call），黄金与铜因流动性高遭被动变现。'],
+            rotation: ['结构性轮动链', '聚焦高拥挤 AI 硬件与传统物业向宽基被动美股、欧洲股市及数据中心/医疗 REITs 的防御性轮动。']
+          };
+          updateSankeyInspector(labels[activeSankeyFilter][0], labels[activeSankeyFilter][1]);
+          renderSankey();
+        });
+      });
+
+      /* ========================================================================
+         4. CHART 02: DIVERGING NET FLOW BAR CHART (RECENT vs YTD)
+         ======================================================================== */
+      let flowMode = 'recent';
+
+      function renderDivergence() {
+        const svg = document.getElementById('divergence-svg');
+        svg.innerHTML = '';
+
+        const W = 1160, H = 510;
+        const leftLabelW = 235;
+        const rightNoteW = 345;
+        const chartLeft = leftLabelW;
+        const chartRight = W - rightNoteW;
+        const chartW = chartRight - chartLeft;
+        const zeroX = chartLeft + chartW / 2;
+        const topY = 42;
+        const rowH = 40;
+
+        // Sort by active metric descending
+        const sorted = [...ASSETS].sort((a, b) => {
+          const va = flowMode === 'ytd' ? a.ytdFlow : a.recentFlow;
+          const vb = flowMode === 'ytd' ? b.ytdFlow : b.recentFlow;
+          return vb - va;
+        });
+
+        const xOf = (val) => zeroX + (val / 100) * (chartW / 2 - 14);
+
+        // Gridlines & Axis ticks
+        [-100, -50, 0, 50, 100].forEach(tick => {
+          const x = xOf(tick);
+          svg.appendChild(svgEl('line', {
+            x1: x, y1: topY - 10, x2: x, y2: topY + sorted.length * rowH,
+            stroke: tick === 0 ? '#000000' : '#CBD5E1',
+            'stroke-width': tick === 0 ? '1.6' : '1',
+            'stroke-dasharray': tick === 0 ? 'none' : '3,3'
+          }));
+          svg.appendChild(svgEl('text', {
+            x, y: topY - 18, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': tick === 0 ? '700' : '600',
+            'font-family': 'var(--font-mono)'
+          }, tick > 0 ? `+${tick}` : `${tick}`));
+        });
+
+        // Header annotations
+        svg.appendChild(svgEl('text', { x: chartLeft + 10, y: 14, 'font-size': '11.5', 'font-weight': '700' }, '← 净流出 / 流动性收缩'));
+        svg.appendChild(svgEl('text', { x: chartRight - 10, y: 14, 'text-anchor': 'end', 'font-size': '11.5', 'font-weight': '700' }, '净流入 / 资金虹吸 →'));
+        svg.appendChild(svgEl('text', { x: chartRight + 16, y: 14, 'font-size': '11.5', 'font-weight': '700' }, '核心实测口径与市场锚点'));
+
+        sorted.forEach((a, i) => {
+          const y = topY + i * rowH;
+          const cy = y + rowH / 2;
+
+          // Subtle row divider
+          svg.appendChild(svgEl('line', {
+            x1: 8, y1: y + rowH, x2: W - 8, y2: y + rowH,
+            stroke: '#E2E8F0', 'stroke-width': '1'
+          }));
+
+          // Asset label + color dot
+          svg.appendChild(svgEl('circle', { cx: 14, cy, r: 5, fill: a.color, stroke: '#000000', 'stroke-width': '0.8' }));
+          svg.appendChild(svgEl('text', { x: 26, y: cy + 4, 'font-size': '12.5', 'font-weight': '700' }, a.name));
+
+          const valPrimary = flowMode === 'ytd' ? a.ytdFlow : a.recentFlow;
+          const barX = valPrimary >= 0 ? zeroX : xOf(valPrimary);
+          const barW = Math.abs(xOf(valPrimary) - zeroX);
+          const barColor = valPrimary >= 0 ? '#0F766E' : '#B91C1C';
+
+          const barH = flowMode === 'compare' ? 14 : 20;
+          const barY = flowMode === 'compare' ? cy - 12 : cy - barH / 2;
+
+          const barRect = svgEl('rect', {
+            x: barX, y: barY, width: Math.max(2, barW), height: barH,
+            rx: 2, fill: barColor, 'fill-opacity': '0.88', stroke: '#000000', 'stroke-width': '0.8',
+            style: 'cursor:pointer;'
+          });
+          svg.appendChild(barRect);
+
+          // In compare mode, draw second slim bar for YTD
+          if (flowMode === 'compare') {
+            const ytdX = a.ytdFlow >= 0 ? zeroX : xOf(a.ytdFlow);
+            const ytdW = Math.abs(xOf(a.ytdFlow) - zeroX);
+            svg.appendChild(svgEl('rect', {
+              x: ytdX, y: cy + 4, width: Math.max(2, ytdW), height: 9,
+              rx: 1, fill: a.ytdFlow >= 0 ? '#0F766E' : '#B91C1C', 'fill-opacity': '0.32',
+              stroke: '#000000', 'stroke-width': '0.8'
+            }));
+          } else if (flowMode === 'recent') {
+            // Draw YTD diamond marker for structural comparison
+            const dx = xOf(a.ytdFlow);
+            svg.appendChild(svgEl('polygon', {
+              points: `${dx},${cy - 6} ${dx + 6},${cy} ${dx},${cy + 6} ${dx - 6},${cy}`,
+              fill: '#FFFFFF', stroke: '#000000', 'stroke-width': '1.8'
+            }));
+          }
+
+          // Value label beside bar
+          const valTextX = valPrimary >= 0 ? xOf(valPrimary) + 6 : xOf(valPrimary) - 6;
+          const valAnchor = valPrimary >= 0 ? 'start' : 'end';
+          svg.appendChild(svgEl('text', {
+            x: valTextX, y: flowMode === 'compare' ? cy - 1 : cy + 4,
+            'text-anchor': valAnchor, 'font-size': '11.5', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, (valPrimary > 0 ? `+${valPrimary}` : `${valPrimary}`)));
+
+          // Right measured metric note (truncated cleanly if long)
+          const noteShort = a.measuredFlow.length > 36 ? a.measuredFlow.slice(0, 35) + '…' : a.measuredFlow;
+          svg.appendChild(svgEl('text', {
+            x: chartRight + 16, y: cy + 4, 'font-size': '11.2'
+          }, noteShort));
+
+          // Invisible hit target for crisp interaction
+          const hit = svgEl('rect', {
+            x: 0, y, width: W, height: rowH, fill: 'transparent', style: 'cursor:pointer;'
+          });
+          hit.addEventListener('mouseenter', (e) => {
+            showTooltip(
+              e,
+              `${a.name}（${a.statusLabel}）`,
+              `<strong>11–12月短期动能：</strong><span class="num">${a.recentFlow > 0 ? '+' : ''}${a.recentFlow}</span><br>` +
+              `<strong>2026 YTD 结构定位：</strong><span class="num">${a.ytdFlow > 0 ? '+' : ''}${a.ytdFlow}</span><br>` +
+              `<strong>实测口径：</strong>${a.measuredFlow}<br>` +
+              `<strong>核心逻辑：</strong>${a.mechanism}`
+            );
+          });
+          hit.addEventListener('mousemove', moveTooltip);
+          hit.addEventListener('mouseleave', hideTooltip);
+          hit.addEventListener('click', () => {
+            selectAsset(a.id);
+            document.getElementById('quadrant').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          svg.appendChild(hit);
+        });
+      }
+
+      document.querySelectorAll('[data-flow-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-flow-mode]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          flowMode = btn.dataset.flowMode;
+          renderDivergence();
+        });
+      });
+
+      /* ========================================================================
+         5. CHART 03: QUADRANT SCATTER + INTERACTIVE ASSET INSPECTOR
+         ======================================================================== */
+      let selectedAssetId = 'gold';
+
+      function renderQuadrant() {
+        const svg = document.getElementById('quadrant-svg');
+        svg.innerHTML = '';
+
+        const W = 740, H = 500;
+        const pad = { top: 36, right: 34, bottom: 54, left: 64 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const xScale = (liq) => pad.left + ((liq + 4) / 112) * plotW;
+        const yScale = (sens) => pad.top + ((108 - sens) / 216) * plotH;
+
+        // Subtle Quadrant Backgrounds (very light neutral framing)
+        const midX = xScale(55);
+        const midY = yScale(0);
+
+        svg.appendChild(svgEl('rect', { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: '#FFFFFF', stroke: '#000000', 'stroke-width': '1.2' }));
+        svg.appendChild(svgEl('line', { x1: midX, y1: pad.top, x2: midX, y2: pad.top + plotH, stroke: '#475569', 'stroke-width': '1.2', 'stroke-dasharray': '5,4' }));
+        svg.appendChild(svgEl('line', { x1: pad.left, y1: midY, x2: pad.left + plotW, y2: midY, stroke: '#000000', 'stroke-width': '1.4' }));
+
+        // Quadrant Labels
+        const qLabels = [
+          { x: pad.left + 10, y: pad.top + 18, anchor: 'start', text: '低流动性 · 利率中性/防御区' },
+          { x: pad.left + plotW - 10, y: pad.top + 18, anchor: 'end', text: '高流动性 · 高息虹吸受益区（资金避风港）' },
+          { x: pad.left + 10, y: pad.top + plotH - 10, anchor: 'start', text: '低流动性 · 利率冻结承压区（成交冰封）' },
+          { x: pad.left + plotW - 10, y: pad.top + plotH - 10, anchor: 'end', text: '高流动性 · 利率敏感与去杠杆“提款机”区' }
+        ];
+        qLabels.forEach(ql => {
+          svg.appendChild(svgEl('text', {
+            x: ql.x, y: ql.y, 'text-anchor': ql.anchor, 'font-size': '11', 'font-weight': '700', opacity: '0.78'
+          }, ql.text));
+        });
+
+        // Axis ticks
+        [0, 25, 50, 75, 100].forEach(t => {
+          const x = xScale(t);
+          svg.appendChild(svgEl('line', { x1: x, y1: pad.top + plotH, x2: x, y2: pad.top + plotH + 5, stroke: '#000000' }));
+          svg.appendChild(svgEl('text', { x, y: pad.top + plotH + 19, 'text-anchor': 'middle', 'font-size': '11', 'font-family': 'var(--font-mono)' }, String(t)));
+        });
+
+        [-100, -50, 0, 50, 100].forEach(t => {
+          const y = yScale(t);
+          svg.appendChild(svgEl('line', { x1: pad.left - 5, y1: y, x2: pad.left, y2: y, stroke: '#000000' }));
+          svg.appendChild(svgEl('text', { x: pad.left - 10, y: y + 4, 'text-anchor': 'end', 'font-size': '11', 'font-family': 'var(--font-mono)' }, t > 0 ? `+${t}` : String(t)));
+        });
+
+        // Axis Titles
+        svg.appendChild(svgEl('text', {
+          x: pad.left + plotW / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700'
+        }, '即时变现流动性深度指数（0 = 极难变现，100 = 极高深度）→'));
+
+        const yTitle = svgEl('text', {
+          x: 16, y: pad.top + plotH / 2, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700',
+          transform: `rotate(-90, 16, ${pad.top + plotH / 2})`
+        }, '高利率（5%美债）与强美元净影响（-承压 / +受益）');
+        svg.appendChild(yTitle);
+
+        // Label offsets to guarantee zero text collision
+        const labelOffsets = {
+          mmf: { dx: -20, dy: 4, anchor: 'end' },
+          treasuries: { dx: -22, dy: 4, anchor: 'end' },
+          corp_debt: { dx: -22, dy: 4, anchor: 'end' },
+          equities: { dx: -24, dy: 4, anchor: 'end' },
+          reit: { dx: -16, dy: 4, anchor: 'end' },
+          semi: { dx: -22, dy: -10, anchor: 'end' },
+          housing: { dx: 30, dy: 4, anchor: 'start' },
+          gold: { dx: 22, dy: 4, anchor: 'start' },
+          oil: { dx: -18, dy: -16, anchor: 'end' },
+          metals: { dx: -18, dy: 4, anchor: 'end' },
+          crypto: { dx: -16, dy: 4, anchor: 'end' }
+        };
+
+        // Draw bubbles (largest first so smaller bubbles remain clickable)
+        const bySize = [...ASSETS].sort((a, b) => b.poolSize - a.poolSize);
+        bySize.forEach(a => {
+          const cx = xScale(a.liquidity);
+          const cy = yScale(a.rateSensitivity);
+          const r = Math.max(11, Math.min(26, 8 + Math.log10(a.poolSize + 1) * 7.2));
+          const isSel = a.id === selectedAssetId;
+
+          const g = svgEl('g', { class: 'scatter-bubble', tabindex: '0', role: 'button', 'aria-label': `查看 ${a.name} 详情` });
+
+          if (isSel) {
+            g.appendChild(svgEl('circle', {
+              cx, cy, r: r + 5, fill: 'none', stroke: '#000000', 'stroke-width': '1.8', 'stroke-dasharray': '3,2'
+            }));
+          }
+
+          g.appendChild(svgEl('circle', {
+            cx, cy, r,
+            fill: a.color,
+            'fill-opacity': isSel ? '0.92' : '0.68',
+            stroke: '#000000',
+            'stroke-width': isSel ? '2.4' : '1.2'
+          }));
+
+          const off = labelOffsets[a.id] || { dx: 0, dy: -r - 6, anchor: 'middle' };
+          g.appendChild(svgEl('text', {
+            x: cx + off.dx, y: cy + off.dy, 'text-anchor': off.anchor,
+            'font-size': isSel ? '12.5' : '11.5', 'font-weight': '700'
+          }, a.shortName));
+
+          g.addEventListener('click', () => selectAsset(a.id));
+          g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAsset(a.id); } });
+          g.addEventListener('mouseenter', (e) => {
+            showTooltip(e, a.name,
+              `变现深度：<strong class="num">${a.liquidity}/100</strong><br>` +
+              `利率影响：<strong class="num">${a.rateSensitivity > 0 ? '+' : ''}${a.rateSensitivity}</strong><br>` +
+              `11–12月动能：<strong class="num">${a.recentFlow > 0 ? '+' : ''}${a.recentFlow}</strong><br>` +
+              `点击在右侧锁定详细研报`
+            );
+          });
+          g.addEventListener('mousemove', moveTooltip);
+          g.addEventListener('mouseleave', hideTooltip);
+
+          svg.appendChild(g);
+        });
+      }
+
+      function renderDrilldown() {
+        const a = ASSETS.find(x => x.id === selectedAssetId) || ASSETS[0];
+        const el = document.getElementById('asset-drilldown');
+        el.innerHTML = `
+          <div class="drill-header">
+            <div>
+              <div class="sec-num" style="display:flex;align-items:center;gap:6px;">
+                <span class="dot" style="background:${a.color};"></span>${a.category}
+              </div>
+              <h3>${a.name}</h3>
+            </div>
+            <span class="drill-tag">${a.statusLabel}</span>
+          </div>
+          <div class="drill-metrics">
+            <div class="dm-box">
+              <span class="dm-k">11–12月资金动能</span>
+              <span class="dm-v">${a.recentFlow > 0 ? '+' : ''}${a.recentFlow} / 100</span>
+            </div>
+            <div class="dm-box">
+              <span class="dm-k">2026 YTD 全年定位</span>
+              <span class="dm-v">${a.ytdFlow > 0 ? '+' : ''}${a.ytdFlow} / 100</span>
+            </div>
+            <div class="dm-box">
+              <span class="dm-k">变现流动性深度</span>
+              <span class="dm-v">${a.liquidity} / 100</span>
+            </div>
+            <div class="dm-box">
+              <span class="dm-k">高利率(5%)敏感度</span>
+              <span class="dm-v">${a.rateSensitivity > 0 ? '+' : ''}${a.rateSensitivity}</span>
+            </div>
+          </div>
+          <ul class="drill-list">
+            <li><strong>2026年12月初市场锚点</strong>${a.price}</li>
+            <li><strong>实测资金流口径</strong>${a.measuredFlow}</li>
+            <li><strong>核心传导机制</strong>${a.mechanism}</li>
+            <li><strong>2027 Q1 观察催化</strong>${a.catalyst}</li>
+          </ul>
+        `;
+      }
+
+      function selectAsset(id) {
+        selectedAssetId = id;
+        renderQuadrant();
+        renderDrilldown();
+        document.querySelectorAll('.mini-card').forEach(c => {
+          c.classList.toggle('selected', c.dataset.assetId === id);
+        });
+      }
+
+      /* ========================================================================
+         6. CHART 04: STRESS CORRELATION MATRIX HEATMAP
+         ======================================================================== */
+      const CORR_LABELS = ['美元/10Y美债', '货基/现金', '大企业信用债', '黄金', '原油', '铜/白银', '加密货币', '半导体/AI', '传统房产', '运营REITs'];
+
+      // Symmetric 10x10 matrices: Stress (Nov 2026 Squeeze) vs Normal Regime
+      const CORR_STRESS = [
+        [ 1.00,  0.76,  0.34, -0.78, -0.62, -0.74, -0.84, -0.68, -0.52, -0.40],
+        [ 0.76,  1.00,  0.42, -0.64, -0.50, -0.60, -0.78, -0.52, -0.36, -0.22],
+        [ 0.34,  0.42,  1.00, -0.44, -0.32, -0.36, -0.52, -0.24, -0.28,  0.38],
+        [-0.78, -0.64, -0.44,  1.00,  0.54,  0.76,  0.68,  0.62,  0.24,  0.34],
+        [-0.62, -0.50, -0.32,  0.54,  1.00,  0.72,  0.56,  0.48,  0.18,  0.20],
+        [-0.74, -0.60, -0.36,  0.76,  0.72,  1.00,  0.74,  0.78,  0.28,  0.42],
+        [-0.84, -0.78, -0.52,  0.68,  0.56,  0.74,  1.00,  0.76,  0.20,  0.30],
+        [-0.68, -0.52, -0.24,  0.62,  0.48,  0.78,  0.76,  1.00,  0.22,  0.54],
+        [-0.52, -0.36, -0.28,  0.24,  0.18,  0.28,  0.20,  0.22,  1.00,  0.46],
+        [-0.40, -0.22,  0.38,  0.34,  0.20,  0.42,  0.30,  0.54,  0.46,  1.00]
+      ];
+
+      const CORR_NORMAL = [
+        [ 1.00,  0.48, -0.22, -0.42, -0.25, -0.36, -0.34, -0.28, -0.35, -0.32],
+        [ 0.48,  1.00,  0.08, -0.18, -0.10, -0.15, -0.22, -0.14, -0.18, -0.12],
+        [-0.22,  0.08,  1.00,  0.18,  0.12,  0.20,  0.16,  0.26,  0.22,  0.34],
+        [-0.42, -0.18,  0.18,  1.00,  0.28,  0.46,  0.12,  0.08,  0.14,  0.18],
+        [-0.25, -0.10,  0.12,  0.28,  1.00,  0.48,  0.18,  0.15,  0.12,  0.10],
+        [-0.36, -0.15,  0.20,  0.46,  0.48,  1.00,  0.32,  0.44,  0.26,  0.30],
+        [-0.34, -0.22,  0.16,  0.12,  0.18,  0.32,  1.00,  0.48,  0.10,  0.16],
+        [-0.28, -0.14,  0.26,  0.08,  0.15,  0.44,  0.48,  1.00,  0.16,  0.42],
+        [-0.35, -0.18,  0.22,  0.14,  0.12,  0.26,  0.10,  0.16,  1.00,  0.62],
+        [-0.32, -0.12,  0.34,  0.18,  0.10,  0.30,  0.16,  0.42,  0.62,  1.00]
+      ];
+
+      let corrMode = 'stress';
+
+      function corrFill(v) {
+        // High contrast, light-enough tint so pure black text #000000 remains legible at every cell
+        const abs = Math.min(1, Math.abs(v));
+        if (abs < 0.06) return '#FFFFFF';
+        if (v > 0) {
+          // Teal tint ramp
+          const alpha = (0.10 + abs * 0.42).toFixed(2);
+          return `rgba(15, 118, 110, ${alpha})`;
+        } else {
+          // Crimson tint ramp
+          const alpha = (0.10 + abs * 0.42).toFixed(2);
+          return `rgba(185, 28, 28, ${alpha})`;
+        }
+      }
+
+      function renderHeatmap() {
+        const svg = document.getElementById('heatmap-svg');
+        svg.innerHTML = '';
+
+        const N = CORR_LABELS.length;
+        const left = 114, top = 104, cell = 46;
+
+        for (let i = 0; i < N; i++) {
+          // Row labels
+          svg.appendChild(svgEl('text', {
+            x: left - 10, y: top + i * cell + cell / 2 + 4,
+            'text-anchor': 'end', 'font-size': '11.5', 'font-weight': '700'
+          }, CORR_LABELS[i]));
+
+          // Column labels (rotated -38 deg)
+          const cx = left + i * cell + cell / 2;
+          svg.appendChild(svgEl('text', {
+            x: cx, y: top - 10, 'text-anchor': 'start', 'font-size': '11.5', 'font-weight': '700',
+            transform: `rotate(-38, ${cx}, ${top - 10})`
+          }, CORR_LABELS[i]));
+
+          for (let j = 0; j < N; j++) {
+            const valStress = CORR_STRESS[i][j];
+            const valNormal = CORR_NORMAL[i][j];
+            const val = corrMode === 'stress' ? valStress : (corrMode === 'normal' ? valNormal : +(valStress - valNormal).toFixed(2));
+
+            const x = left + j * cell;
+            const y = top + i * cell;
+
+            const rect = svgEl('rect', {
+              x, y, width: cell - 2, height: cell - 2, rx: 2,
+              fill: i === j ? '#F1F5F9' : corrFill(val),
+              stroke: '#000000',
+              'stroke-width': i === j ? '0.6' : '0.8',
+              class: 'matrix-cell'
+            });
+
+            const txt = svgEl('text', {
+              x: x + (cell - 2) / 2,
+              y: y + (cell - 2) / 2 + 4,
+              'text-anchor': 'middle',
+              'font-size': '11',
+              'font-weight': Math.abs(val) >= 0.6 && i !== j ? '700' : '600',
+              'font-family': 'var(--font-mono)',
+              'pointer-events': 'none'
+            }, i === j ? '—' : (val > 0 ? `+${val.toFixed(2)}` : val.toFixed(2)));
+
+            rect.addEventListener('mouseenter', (e) => {
+              if (i === j) return;
+              rect.setAttribute('stroke-width', '2.2');
+              const delta = (valStress - valNormal);
+              showTooltip(
+                e,
+                `${CORR_LABELS[i]} × ${CORR_LABELS[j]}`,
+                `11月挤兑态相关系数：<strong class="num">${valStress > 0 ? '+' : ''}${valStress.toFixed(2)}</strong><br>` +
+                `历史常态相关系数：<strong class="num">${valNormal > 0 ? '+' : ''}${valNormal.toFixed(2)}</strong><br>` +
+                `压力跃升差值 (Δ)：<strong class="num">${delta > 0 ? '+' : ''}${delta.toFixed(2)}</strong>`
+              );
+            });
+            rect.addEventListener('mousemove', moveTooltip);
+            rect.addEventListener('mouseleave', () => {
+              rect.setAttribute('stroke-width', i === j ? '0.6' : '0.8');
+              hideTooltip();
+            });
+
+            svg.appendChild(rect);
+            svg.appendChild(txt);
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-corr-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-corr-mode]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          corrMode = btn.dataset.corrMode;
+          const tagMap = {
+            stress: '当前：流动性挤兑态',
+            normal: '当前：历史常态分散态',
+            delta: '当前：挤兑态 − 常态 差值'
+          };
+          document.getElementById('corr-mode-tag').textContent = tagMap[corrMode];
+          renderHeatmap();
+        });
+      });
+
+      /* ========================================================================
+         7. CHART 05: QUARTERLY SMALL MULTIPLES (Q1 -> Q4 2026)
+         ======================================================================== */
+      function renderMultiples() {
+        const container = document.getElementById('multiples-grid');
+        container.innerHTML = '';
+
+        // 9 core asset categories in a balanced 3x3 grid (including Corporate Bond Issuance)
+        const orderIds = ['mmf', 'treasuries', 'corp_debt', 'gold', 'oil', 'metals', 'crypto', 'semi', 'housing'];
+        const list = orderIds.map(id => ASSETS.find(a => a.id === id));
+
+        list.forEach(a => {
+          const card = document.createElement('div');
+          card.className = 'mini-card' + (a.id === selectedAssetId ? ' selected' : '');
+          card.dataset.assetId = a.id;
+          card.style.borderTopColor = a.color;
+          card.tabIndex = 0;
+
+          const qVals = a.quarters;
+          const W = 260, H = 96;
+          const padL = 22, padR = 14, padT = 14, padB = 22;
+          const xStep = (W - padL - padR) / 3;
+          const yOf = (v) => padT + ((100 - v) / 200) * (H - padT - padB);
+          const zeroY = yOf(0);
+
+          const pts = qVals.map((v, i) => [padL + i * xStep, yOf(v)]);
+          const polyPath = pts.map((p, i) => (i === 0 ? `M ${p[0]} ${p[1]}` : `L ${p[0]} ${p[1]}`)).join(' ');
+          const areaPath = `${polyPath} L ${pts[3][0]} ${zeroY} L ${pts[0][0]} ${zeroY} Z`;
+
+          const qLabels = ['Q1', 'Q2', 'Q3', 'Q4'];
+          let circlesSvg = '';
+          pts.forEach((p, i) => {
+            const v = qVals[i];
+            circlesSvg += `<circle cx="${p[0]}" cy="${p[1]}" r="3.8" fill="${v >= 0 ? '#0F766E' : '#B91C1C'}" stroke="#000" stroke-width="1" />`;
+            circlesSvg += `<text x="${p[0]}" y="${H - 5}" text-anchor="middle" font-size="10" font-family="var(--font-mono)">${qLabels[i]}</text>`;
+            circlesSvg += `<text x="${p[0]}" y="${v >= 0 ? p[1] - 6 : p[1] + 13}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="var(--font-mono)">${v > 0 ? '+' + v : v}</text>`;
+          });
+
+          const lastVal = qVals[3];
+          card.innerHTML = `
+            <div class="mini-top">
+              <span class="mini-title">${a.shortName}</span>
+              <span class="mini-status">Q4: ${lastVal > 0 ? '+' : ''}${lastVal}</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;" aria-label="${a.name} 2026逐季资金动能">
+              <line x1="${padL - 6}" y1="${zeroY}" x2="${W - padR + 6}" y2="${zeroY}" stroke="#000000" stroke-width="1" stroke-dasharray="3,2" />
+              <path d="${areaPath}" fill="${a.color}" fill-opacity="0.14" />
+              <path d="${polyPath}" fill="none" stroke="${a.color}" stroke-width="2.2" />
+              ${circlesSvg}
+            </svg>
+            <div class="mini-note">${a.quarterNotes}</div>
+          `;
+
+          const pick = () => {
+            selectAsset(a.id);
+            document.getElementById('quadrant').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          card.addEventListener('click', pick);
+          card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+          container.appendChild(card);
+        });
+      }
+
+      /* ========================================================================
+         7B. CHART 06: CORPORATE BOND ISSUANCE & YIELD LADDER SPECIAL MODULE
+         ======================================================================== */
+      function renderCorpDebtSpecial() {
+        // LEFT CHART: 2026 Corporate Issuance Magnitude & AI Debt Breakdown
+        const s1 = document.getElementById('corp-supply-svg');
+        s1.innerHTML = '';
+
+        s1.appendChild(svgEl('text', { x: 16, y: 24, 'font-size': '13.5', 'font-weight': '700' }, '2026 美国企业债一级供给规模与 AI 算力发债拆分（亿美元）'));
+        s1.appendChild(svgEl('text', { x: 16, y: 42, 'font-size': '11', opacity: '0.85' }, '截至 2026年11月 YTD 总发行 $2,575.5B（+19.9% YoY）；科技巨头转向举债基建'));
+
+        const bars = [
+          { label: '2026 YTD 美国企业债总发行', val: 2575.5, max: 2800, color: '#9D174D', tag: '$2,575.5B (+19.9% YoY)', tip: 'SIFMA 统计截至 2026 年 11 月美国企业债总发行量，较 2025 同期激增近两成。' },
+          { label: '2025 同期参照估算（反推基数）', val: 2148.0, max: 2800, color: '#94A3B8', tag: '~$2,148B（基准）', tip: '按同比 +19.9% 增速反推的 2025 年同期美国企业债发行参照水平。' },
+          { label: '全球 AI 算力与基建相关债务', val: 550.0, max: 2800, color: '#1D4ED8', tag: '$500B–$600B 区间', tip: 'Amazon、Alphabet、Meta、Oracle 及电力/机房生态发行的多币种长债、百年债与芯片抵押 SPV。' },
+          { label: '2026 全年美国政府债 ETF 流入', val: 150.0, max: 2800, color: '#047857', tag: '>$150B（对照体量）', tip: '对比可见：大企业一级发债规模远超单一债券 ETF 增量，构成极强的市场筹码吸收力。' }
+        ];
+
+        const bx = 20, bw = 410, startY = 66, rowStep = 50;
+        bars.forEach((b, i) => {
+          const y = startY + i * rowStep;
+          const w = Math.max(8, (b.val / b.max) * bw);
+
+          s1.appendChild(svgEl('text', { x: bx, y: y + 12, 'font-size': '11.5', 'font-weight': '700' }, b.label));
+          const rect = svgEl('rect', {
+            x: bx, y: y + 18, width: w, height: 18, rx: 2,
+            fill: b.color, 'fill-opacity': '0.88', stroke: '#000000', 'stroke-width': '0.9', style: 'cursor:pointer;'
+          });
+          s1.appendChild(rect);
+          s1.appendChild(svgEl('text', {
+            x: bx + w + 8, y: y + 31, 'font-size': '11', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, b.tag));
+
+          rect.addEventListener('mouseenter', (e) => showTooltip(e, b.label, `<strong>规模：</strong>${b.tag}<br>${b.tip}`));
+          rect.addEventListener('mousemove', moveTooltip);
+          rect.addEventListener('mouseleave', hideTooltip);
+        });
+
+        // Bottom 100% stacked proportion bar: Fed Non-Financial US IG Split (31% AI vs 69% Other)
+        const sy = 278;
+        s1.appendChild(svgEl('text', { x: bx, y: sy, 'font-size': '11.5', 'font-weight': '700' }, '美联储口径：2026 美国非金融投资级（IG）企业债发行结构占比'));
+        const fullW = 536;
+        const aiW = fullW * 0.31;
+        const othW = fullW * 0.69;
+
+        const rAi = svgEl('rect', { x: bx, y: sy + 10, width: aiW, height: 26, fill: '#9D174D', 'fill-opacity': '0.85', stroke: '#000000', 'stroke-width': '1', style: 'cursor:pointer;' });
+        const rOth = svgEl('rect', { x: bx + aiW, y: sy + 10, width: othW, height: 26, fill: '#E2E8F0', stroke: '#000000', 'stroke-width': '1', style: 'cursor:pointer;' });
+        s1.appendChild(rAi);
+        s1.appendChild(rOth);
+
+        s1.appendChild(svgEl('text', { x: bx + aiW / 2, y: sy + 27, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', style: 'fill:#FFFFFF;pointer-events:none;' }, 'AI 先进计算 ~31%'));
+        s1.appendChild(svgEl('text', { x: bx + aiW + othW / 2, y: sy + 27, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', style: 'pointer-events:none;' }, '公用事业、传统再融资墙及其他行业 ~69%'));
+
+        rAi.addEventListener('mouseenter', (e) => showTooltip(e, 'AI 算力与科技巨头 IG 发行（~31%）', 'Amazon、Alphabet、Meta、Oracle 等突破自筹惯例，发行美元/欧/英镑长债、百年债及表外 GPU 抵押 SPV，显著抬高非金融 IG 科技集中度。'));
+        rAi.addEventListener('mousemove', moveTooltip);
+        rAi.addEventListener('mouseleave', hideTooltip);
+
+        rOth.addEventListener('mouseenter', (e) => showTooltip(e, '传统行业与再融资墙发行（~69%）', '公用事业电网扩容叠加 2020–2021 年低息债券集中到期续作，支撑一级市场高供给。'));
+        rOth.addEventListener('mousemove', moveTooltip);
+        rOth.addEventListener('mouseleave', hideTooltip);
+
+        // RIGHT CHART: Global Yield Ladder (Siphon Effect vs Zero-Yield Assets)
+        const s2 = document.getElementById('yield-ladder-svg');
+        s2.innerHTML = '';
+
+        s2.appendChild(svgEl('text', { x: 16, y: 24, 'font-size': '13.5', 'font-weight': '700' }, '全球固收“票息阶梯” vs. 无息资产机会成本（2026年12月初）'));
+        s2.appendChild(svgEl('text', { x: 16, y: 42, 'font-size': '11', opacity: '0.85' }, '高息现金、美债与企业债构筑 3.7%–8.4% 收益阶梯，对零票息资产形成强力抽水'));
+
+        const ladder = [
+          { name: '黄金 / 比特币', rate: 0.0, spread: '0% 票息（机会成本飙升）', color: '#B45309', tip: '零票息资产在 5% 无风险美债与近 6% 蓝筹企业债面前承受极大持有成本压力。' },
+          { name: '美元货币基金', rate: 3.70, spread: '3.5%–3.9% 无风险流动性', color: '#0F766E', tip: '全球规模超 $13.5T，提供近 4% 日流动性收益。' },
+          { name: '10年期美国国债', rate: 5.05, spread: '5.01%–5.08% 全球定价锚', color: '#047857', tip: '全球资产折现率基准，突破 5% 形成资金重力井。' },
+          { name: '美国投资级企债 (IG)', rate: 5.95, spread: '5.90%–5.99% | OAS 94bp', color: '#9D174D', tip: '大企业（含AI科技巨头）发债提供近 6% 绝对收益率，信用利差维持历史紧位（94–98bp）。' },
+          { name: '美国高收益企债 (HY)', rate: 8.40, spread: '~8.40% | OAS 351bp', color: '#7F1D1D', tip: '11月平均 OAS 377bp、12月初收窄至 351bp，高票息吸引风险收益型固收资金。' }
+        ];
+
+        const pL = 56, pR = 26, pT = 70, pB = 64;
+        const cW = 580 - pL - pR;
+        const cH = 340 - pT - pB;
+        const maxR = 9.5;
+        const yOfR = (r) => pT + cH - (r / maxR) * cH;
+
+        [0, 2, 4, 6, 8].forEach(tick => {
+          const y = yOfR(tick);
+          s2.appendChild(svgEl('line', { x1: pL, y1: y, x2: 580 - pR, y2: y, stroke: tick === 0 ? '#000000' : '#E2E8F0', 'stroke-width': tick === 0 ? '1.4' : '1' }));
+          s2.appendChild(svgEl('text', { x: pL - 8, y: y + 4, 'text-anchor': 'end', 'font-size': '10.5', 'font-family': 'var(--font-mono)' }, `${tick}%`));
+        });
+
+        const colStep = cW / ladder.length;
+        const barW2 = 52;
+        ladder.forEach((item, i) => {
+          const cx = pL + i * colStep + colStep / 2;
+          const topY = yOfR(item.rate);
+          const h = Math.max(4, yOfR(0) - topY);
+
+          const rect = svgEl('rect', {
+            x: cx - barW2 / 2, y: item.rate === 0 ? yOfR(0) - 4 : topY, width: barW2, height: h, rx: 2,
+            fill: item.color, 'fill-opacity': '0.88', stroke: '#000000', 'stroke-width': '1', style: 'cursor:pointer;'
+          });
+          s2.appendChild(rect);
+
+          s2.appendChild(svgEl('text', {
+            x: cx, y: topY - 8, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, item.rate.toFixed(2) + '%'));
+
+          s2.appendChild(svgEl('text', {
+            x: cx, y: yOfR(0) + 18, 'text-anchor': 'middle', 'font-size': '10.8', 'font-weight': '700'
+          }, item.name));
+
+          const shortSub = item.spread.split('|')[1] ? item.spread.split('|')[1].trim() : (item.rate === 0 ? '零票息承压' : (item.rate === 5.05 ? '无风险锚' : '高息现金'));
+          s2.appendChild(svgEl('text', {
+            x: cx, y: yOfR(0) + 34, 'text-anchor': 'middle', 'font-size': '9.8', 'font-family': 'var(--font-mono)'
+          }, shortSub));
+
+          rect.addEventListener('mouseenter', (e) => showTooltip(e, item.name, `<strong>收益率与利差：</strong>${item.spread}<br>${item.tip}`));
+          rect.addEventListener('mousemove', moveTooltip);
+          rect.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+
+      /* ========================================================================
+         8. TABLE 01: SORTABLE & FILTERABLE THREE-LINE LEDGER
+         ======================================================================== */
+      let tableFilter = 'all';
+      let tableSort = { key: 'recentFlow', dir: -1 };
+
+      // Keep 9 primary rows (combine MMF + Treasuries? No, keep all 9 or 10 distinct rows so nothing is missed — let's check filter counts!)
+      // Wait: ASSETS has 10 items (4 inflow: mmf, treasuries, equities, reit; 5 outflow: semi, gold, oil, metals, crypto; 1 frozen: housing).
+      // Let's update filter button labels dynamically to reflect exact counts!
+      function syncFilterCounts() {
+        const counts = {
+          all: ASSETS.length,
+          inflow: ASSETS.filter(a => a.statusGroup === 'inflow').length,
+          outflow: ASSETS.filter(a => a.statusGroup === 'outflow').length,
+          frozen: ASSETS.filter(a => a.statusGroup === 'frozen').length
+        };
+        document.querySelector('[data-table-filter="all"]').textContent = `全部资产 (${counts.all})`;
+        document.querySelector('[data-table-filter="inflow"]').textContent = `净流入/承接 (${counts.inflow})`;
+        document.querySelector('[data-table-filter="outflow"]').textContent = `净流出/去杠杆 (${counts.outflow})`;
+        document.querySelector('[data-table-filter="frozen"]').textContent = `冻结/分化 (${counts.frozen})`;
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+
+        const filtered = ASSETS.filter(a => tableFilter === 'all' || a.statusGroup === tableFilter);
+        filtered.sort((a, b) => {
+          const k = tableSort.key;
+          if (typeof a[k] === 'string') return a[k].localeCompare(b[k], 'zh-CN') * tableSort.dir;
+          return (a[k] - b[k]) * tableSort.dir;
+        });
+
+        filtered.forEach(a => {
+          const tr = document.createElement('tr');
+          const rSign = a.recentFlow > 0 ? '+' : '';
+          const ySign = a.ytdFlow > 0 ? '+' : '';
+          const rDot = a.recentFlow >= 0 ? '#0F766E' : '#B91C1C';
+          const yDot = a.ytdFlow >= 0 ? '#0F766E' : '#B91C1C';
+
+          tr.innerHTML = `
+            <td>
+              <div style="display:flex;align-items:center;gap:7px;font-weight:700;">
+                <span class="dot" style="background:${a.color};"></span>
+                <span>${a.name}</span>
+              </div>
+              <div style="font-size:0.75rem;margin-top:2px;">${a.statusLabel}</div>
+            </td>
+            <td class="num" style="font-size:0.8rem;">${a.price}</td>
+            <td>
+              <span class="flow-pill"><span class="dot" style="background:${rDot};"></span>${rSign}${a.recentFlow}</span>
+            </td>
+            <td>
+              <span class="flow-pill"><span class="dot" style="background:${yDot};"></span>${ySign}${a.ytdFlow}</span>
+            </td>
+            <td>
+              <div class="bar-inline">
+                <div class="bar-track"><div class="bar-fill" style="width:${a.liquidity}%;background:#000000;"></div></div>
+                <span class="num" style="font-size:0.78rem;font-weight:700;">${a.liquidity}</span>
+              </div>
+            </td>
+            <td>${a.measuredFlow}</td>
+            <td>${a.mechanism}</td>
+            <td>${a.catalyst}</td>
+          `;
+
+          tr.addEventListener('click', () => {
+            selectAsset(a.id);
+            document.getElementById('quadrant').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll('[data-table-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-table-filter]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          tableFilter = btn.dataset.tableFilter;
+          renderTable();
+        });
+      });
+
+      document.querySelectorAll('#liquidity-table thead th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          if (tableSort.key === k) {
+            tableSort.dir *= -1;
+          } else {
+            tableSort.key = k;
+            tableSort.dir = -1;
+          }
+          renderTable();
+        });
+      });
+
+      /* ========================================================================
+         9. SECTION 07: DEEP RESEARCH DOSSIERS
+         ======================================================================== */
+      function renderDossiers() {
+        const grid = document.getElementById('dossier-grid');
+        grid.innerHTML = '';
+
+        // Highlight all requested 7 core tracks + MMF/Cash & Equities (all 10 cards in balanced 2-column layout)
+        const order = ['gold', 'oil', 'metals', 'crypto', 'semi', 'corp_debt', 'treasuries', 'mmf', 'housing', 'reit', 'equities'];
+        order.forEach(id => {
+          const a = ASSETS.find(x => x.id === id);
+          const card = document.createElement('article');
+          card.className = 'dossier-card';
+          card.innerHTML = `
+            <div class="dossier-top">
+              <div class="dossier-title-group">
+                <span class="dot" style="width:10px;height:10px;background:${a.color};"></span>
+                <h3>${a.name}</h3>
+              </div>
+              <span class="dossier-meta">短期动能 ${a.recentFlow > 0 ? '+' : ''}${a.recentFlow} | YTD ${a.ytdFlow > 0 ? '+' : ''}${a.ytdFlow}</span>
+            </div>
+            <div class="dossier-body">
+              <p><strong>【市场结构】</strong>${a.dossier.structure}</p>
+              <p><strong>【资金流向拆解】</strong>${a.dossier.flowDriver}</p>
+              <p><strong>【前瞻研判】</strong>${a.dossier.outlook}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      /* ========================================================================
+         9B. FU PENG SHRINK-CIRCLE RADAR, OPTIONS MICROSTRUCTURE DESK & CHECKLIST
+         ======================================================================== */
+      const SHRINK_NODES = [
+        // Ring 1 (radius ~46, survival threshold 95): Core Cash & High-Grade Yield
+        { label: '美元货基(>$13.5T)', ring: 1, r: 42, angle: -90, threshold: 97, note: '最内圈绝对安全岛：3.5%–3.9% 无风险票息，流动性越紧越吸金。' },
+        { label: '短久期美债', ring: 1, r: 44, angle: 30, threshold: 93, note: '11月政府债ETF净流入$13B，极端风险下的首要抵押品池。' },
+        { label: '蓝筹IG企业债(5.95%)', ring: 1, r: 44, angle: 150, threshold: 88, note: 'AI巨头与蓝筹投资级债（OAS 94bp），高息配置资金的核心承接层。' },
+
+        // Ring 2 (radius ~102, survival threshold 70-82): Core Equity, Gold, Semis, Op REITs
+        { label: '宽基美/欧股ETF', ring: 2, r: 102, angle: -55, threshold: 83, note: '11月美股被动ETF吸金$152B+、欧股12月初+$11.65B，处于第2圈抱团中枢。' },
+        { label: '黄金($3,600-$3,700)', ring: 2, r: 104, angle: 25, threshold: 76, note: '第2圈边缘：常规避险资产，但在跨市场保证金踩踏期易遭“提款机”短暂砸盘。' },
+        { label: '运营型REITs(数据中心)', ring: 2, r: 102, angle: 125, threshold: 80, note: '受益于AI机房刚需与科技巨头发债Capex回流，展现防御现金流韧性。' },
+        { label: '半导体核心(SOX/HBM)', ring: 2, r: 104, angle: -140, threshold: 73, note: '第2圈高波核心：短期遭遇AI Capex变现检验与内部换仓，但全年仍净流入。' },
+
+        // Ring 3 (radius ~152, survival threshold 50-65): Cyclical Commodities & Traditional Property
+        { label: '工业铜/白银', ring: 3, r: 152, angle: -20, threshold: 62, note: '第3圈周期层：铜创15年最大月跌、LME库存破34.6万吨，随强美元同步去杠杆。' },
+        { label: '原油(布油$93-$96)', ring: 3, r: 152, angle: 65, threshold: 58, note: '第3圈能源层：11月跌近20%，2027过剩预期压倒局部地缘溢价。' },
+        { label: '传统住宅/商办地产', ring: 3, r: 152, angle: 175, threshold: 54, note: '第3圈冻结层：美7%+房贷锁定效应与中国去库存周期导致成交流动性冰封。' },
+        { label: '高收益垃圾债(HY)', ring: 3, r: 152, angle: -115, threshold: 66, note: '第3圈信用边缘：8.40%票息具吸引力，但在再融资墙与套息冲击下利差极脆弱。' },
+
+        // Ring 4 (radius ~194, survival threshold 28-46): High-Beta Speculative Outer Ring (Cleared First!)
+        { label: '加密货币(BTC/稳定币)', ring: 4, r: 194, angle: -75, threshold: 42, note: '最外圈“先行指标”：明线ETF流出-$6.2B + 暗线稳定币收缩-$20B，缩圈周期率先被清退！' },
+        { label: '高杠杆芯片(SOXL等)', ring: 4, r: 194, angle: 10, threshold: 45, note: '最外圈杠杆层：日内成交成倍放量，波动率飙升时最先触发强平去杠杆。' },
+        { label: '锂电上游/小盘题材', ring: 4, r: 194, angle: 130, threshold: 36, note: '最外圈高弹性边缘：中游过剩叠加流动性收敛，估值与融资率先失血。' }
+      ];
+
+      function renderShrinkCircle() {
+        const slider = document.getElementById('tighten-slider');
+        const tighten = Number(slider.value); // 15..98
+        const valLabel = document.getElementById('tighten-val');
+        const phaseTxt = tighten >= 85 ? '极致紧缩（逼近核心圈）' :
+                         tighten >= 70 ? '2026年12月基准（第3–4圈出清）' :
+                         tighten >= 48 ? '温和收紧（仅外圈投机承压）' : '流动性充裕（全圈扩张）';
+        valLabel.textContent = `${tighten}% · ${phaseTxt}`;
+        document.getElementById('shrink-regime-tag').textContent = phaseTxt;
+
+        const svg = document.getElementById('shrink-circle-svg');
+        svg.innerHTML = '';
+
+        const cx = 330, cy = 222;
+        const rings = [
+          { r: 72, label: '第1圈：现金/短债/IG 安全岛' },
+          { r: 126, label: '第2圈：黄金/宽基/AI核心' },
+          { r: 174, label: '第3圈：铜油周期/传统地产/HY' },
+          { r: 210, label: '第4圈：加密/杠杆/高弹性（率先清退）' }
+        ];
+
+        // Draw static rings from outer to inner
+        [...rings].reverse().forEach((rg, idx) => {
+          svg.appendChild(svgEl('circle', {
+            cx, cy, r: rg.r,
+            fill: idx === 3 ? 'rgba(15, 118, 110, 0.06)' : '#FFFFFF',
+            stroke: '#CBD5E1', 'stroke-width': '1.2'
+          }));
+        });
+
+        // Ring labels at bottom axis
+        rings.forEach(rg => {
+          svg.appendChild(svgEl('text', {
+            x: cx, y: cy + rg.r - 4, 'text-anchor': 'middle',
+            'font-size': '9.5', 'font-weight': '700', opacity: '0.68'
+          }, rg.label));
+        });
+
+        // Live Contraction Boundary (毒圈警戒线): tighten=15 -> r=214, tighten=98 -> r=52
+        const safeRadius = 216 - ((tighten - 15) / (98 - 15)) * 164;
+
+        // Subtle danger halo outside safeRadius (mask-free stroke ring)
+        svg.appendChild(svgEl('circle', {
+          cx, cy, r: safeRadius,
+          fill: 'rgba(15, 118, 110, 0.05)',
+          stroke: '#B91C1C', 'stroke-width': '2.4', 'stroke-dasharray': '7,4'
+        }));
+        svg.appendChild(svgEl('text', {
+          x: cx + safeRadius * Math.cos(-Math.PI / 4) + 6,
+          y: cy + safeRadius * Math.sin(-Math.PI / 4) - 4,
+          'font-size': '10.5', 'font-weight': '700', style: 'fill:#B91C1C;'
+        }, `缩圈边界 (${tighten}%)`));
+
+        // Plot asset nodes
+        let clearedCount = 0;
+        SHRINK_NODES.forEach(n => {
+          const rad = (n.angle * Math.PI) / 180;
+          const x = cx + n.r * Math.cos(rad);
+          const y = cy + n.r * Math.sin(rad);
+          const isCleared = n.r > safeRadius;
+          if (isCleared) clearedCount++;
+
+          const fill = isCleared ? '#B91C1C' : '#0F766E';
+          const g = svgEl('g', { style: 'cursor:pointer;' });
+          g.appendChild(svgEl('circle', {
+            cx: x, cy: y, r: isCleared ? 6.5 : 6,
+            fill, stroke: '#000000', 'stroke-width': '1.2'
+          }));
+
+          // Clean white pill behind text for guaranteed legibility
+          const textW = Math.min(138, n.label.length * 8.2 + 12);
+          const anchor = x < cx - 20 ? 'end' : (x > cx + 20 ? 'start' : 'middle');
+          const tx = anchor === 'end' ? x - 10 : (anchor === 'start' ? x + 10 : x);
+          const ty = anchor === 'middle' ? y - 10 : y + 4;
+
+          const rx = anchor === 'end' ? tx - textW + 4 : (anchor === 'start' ? tx - 4 : tx - textW / 2);
+          g.appendChild(svgEl('rect', {
+            x: rx, y: ty - 11, width: textW, height: 15, rx: 2,
+            fill: 'rgba(255,255,255,0.92)', stroke: isCleared ? '#B91C1C' : '#000000', 'stroke-width': '0.6'
+          }));
+          g.appendChild(svgEl('text', {
+            x: tx, y: ty, 'text-anchor': anchor, 'font-size': '10.2', 'font-weight': '700'
+          }, n.label));
+
+          g.addEventListener('mouseenter', (e) => {
+            showTooltip(
+              e,
+              `${n.label}（第${n.ring}圈 · ${isCleared ? '已破圈/承压出清' : '安全圈内/相对承接'}）`,
+              `${n.note}<br><strong>当前收紧度：</strong><span class="num">${tighten}%</span>`
+            );
+          });
+          g.addEventListener('mousemove', moveTooltip);
+          g.addEventListener('mouseleave', hideTooltip);
+          svg.appendChild(g);
+        });
+
+        // Update Right-Side Water 3-Dimensions & Formula Card
+        const estRate = (3.4 + (tighten / 100) * 2.15).toFixed(2);
+        const estNetLiq = (6.55 - (tighten / 100) * 1.02).toFixed(2);
+        const waterEl = document.getElementById('water-gauges');
+        waterEl.innerHTML = `
+          <div class="water-card" style="border-left-color:${tighten >= 70 ? '#B91C1C' : '#0F766E'};">
+            <h4><span>① 水温（利率 / 机会成本）</span><span class="num">10Y美债 ~${estRate}%</span></h4>
+            <p>${tighten >= 70 ? '高水温高压状态：10Y美债站上 5% 且 IG 企业债逼近 6%，无息资产（黄金/BTC）与长久期估值遭受剧烈机会成本挤压。' : '水温相对温和：无风险票息对风险资产的虹吸力度减弱，久期与成长估值获喘息。'}</p>
+          </div>
+          <div class="water-card" style="border-left-color:${tighten >= 70 ? '#B91C1C' : '#0F766E'};">
+            <h4><span>② 水量（Fed净流动性与缓冲）</span><span class="num">~$${estNetLiq}T (RRP≈0)</span></h4>
+            <p>${tighten >= 70 ? '存量虽高但边际无海绵：ON RRP 归零后，财政部 $1T TGA 与大企业 $2.58T 发债直接抽干私营银行准备金。' : '财政发债与准备金投放趋于平衡，广义 M2（$105.2T）重新向风险端外溢。'}</p>
+          </div>
+          <div class="water-card" style="border-left-color:#1E293B;">
+            <h4><span>③ 水压分布（明线 + 暗线）</span><span class="num">破圈资产 ${clearedCount}/${SHRINK_NODES.length}</span></h4>
+            <p><strong>明线（合规ETF）：</strong>受高息分流，11月加密ETF流出 -$6.2B、黄金ETF流出 14–35吨；<strong>暗线（影子/链上）：</strong>稳定币两月收缩超 -$20B，双线失血加速外圈清退。</p>
+          </div>
+          <div class="water-card" style="border-left-color:#9D174D;">
+            <h4><span>④ 定价公式（分子 × 分母 × g因子）</span><span class="num">分母主导期</span></h4>
+            <p>当前<strong>分母端（无风险利率与流动性收紧）</strong>压倒分子端（AI 盈利叙事）；科技巨头自由现金流（FCF）因发债建算力承压，交易策略宜采取<strong>“左手高息现金/债 + 右手核心生产力”哑铃配置</strong>。</p>
+          </div>
+        `;
+      }
+
+      document.getElementById('tighten-slider').addEventListener('input', renderShrinkCircle);
+
+      /* ---------------- MODEL B: OPTIONS MICROSTRUCTURE DESK ---------------- */
+      const OPT_PRESETS = {
+        dec2026: { vix: 21.5, slope: -0.4, gex: -2.8, spot: -1.5 },
+        crash:   { vix: 32.0, slope: -4.2, gex: -6.5, spot: -3.8 },
+        vanna:   { vix: 15.5, slope:  2.4, gex:  3.2, spot:  2.5 },
+        opex:    { vix: 14.0, slope:  1.8, gex:  5.0, spot:  0.2 }
+      };
+
+      function getOptState() {
+        return {
+          vix: Number(document.getElementById('opt-vix').value),
+          slope: Number(document.getElementById('opt-slope').value),
+          gex: Number(document.getElementById('opt-gex').value),
+          spot: Number(document.getElementById('opt-spot').value)
+        };
+      }
+
+      function renderOptionsDesk() {
+        const st = getOptState();
+
+        document.getElementById('opt-vix-val').textContent = st.vix.toFixed(1);
+        document.getElementById('opt-slope-val').textContent = (st.slope > 0 ? '+' : '') + st.slope.toFixed(1);
+        document.getElementById('opt-gex-val').textContent = (st.gex >= 0 ? '+$' : '-$') + Math.abs(st.gex).toFixed(1) + 'B';
+        document.getElementById('opt-spot-val').textContent = (st.spot > 0 ? '+' : '') + st.spot.toFixed(1) + '%';
+
+        // Exact Greeks sign convention:
+        // Short Gamma (GEX < 0) + Spot down (< 0) -> Dealer MUST SELL (< 0), amplifying crash!
+        // Long Gamma (GEX > 0) + Spot down (< 0) -> Dealer BUYS dips (> 0), stabilizing!
+        const gammaFlow = +((-st.gex) * st.spot * 0.45).toFixed(2);
+        // Vanna Flow: VIX surge / backwardation forces OTM put delta hedging sales (< 0); vol crush drives Vanna buyback (> 0)
+        const vannaFlow = +(((20 - st.vix) * 0.35) + (st.slope * 0.85)).toFixed(2);
+        // Cross-asset margin spillover (crypto / gold ATM liquidation when VIX > 22 & spot drops)
+        const marginSpill = +((st.vix > 20 && st.spot < 0) ? -((st.vix - 18) * Math.abs(st.spot) * 0.14) : (st.spot > 0 && st.slope > 0 ? st.spot * 0.65 : 0)).toFixed(2);
+        const netDealerFlow = +(gammaFlow + vannaFlow).toFixed(2);
+
+        // Stampede Risk Score (0-100)
+        let riskScore = 20;
+        riskScore += Math.max(0, (st.vix - 14) * 2.1);
+        riskScore += st.slope < 0 ? Math.abs(st.slope) * 7.5 : -st.slope * 3.0;
+        riskScore += st.gex < 0 ? Math.abs(st.gex) * 4.2 : -st.gex * 2.5;
+        riskScore += st.spot < 0 ? Math.abs(st.spot) * 5.0 : -st.spot * 2.0;
+        riskScore = Math.max(4, Math.min(99, Math.round(riskScore)));
+
+        const verdict =
+          (st.vix >= 28 && st.slope <= -2.0 && st.gex < 0) ? '高危踩踏 · 左侧“VIX击球点”临近' :
+          (riskScore >= 68) ? '高危共振：负Gamma + 倒挂加速杀跌' :
+          (riskScore >= 45) ? '警戒态：波动率抬升 / 微观结构脆弱' :
+          (vannaFlow > 2.5) ? 'Vanna 挤压反弹：降波驱动做市商回补' : '低波缓冲：正Gamma钉住 / 波动收敛';
+
+        const riskColor = riskScore >= 68 ? '#B91C1C' : (riskScore >= 45 ? '#B45309' : '#0F766E');
+
+        document.getElementById('opt-risk-banner').innerHTML = `
+          <div class="risk-box" style="border-left-color:${riskColor};">
+            <span class="risk-box-k">综合流动性踩踏指数 (0–100)</span>
+            <span class="risk-box-v">${riskScore} / 100</span>
+          </div>
+          <div class="risk-box" style="border-left-color:${st.slope < 0 ? '#B91C1C' : '#0F766E'};">
+            <span class="risk-box-k">VIX 期限结构状态</span>
+            <span class="risk-box-v">${st.slope < 0 ? 'Backwardation（倒挂）' : 'Contango（正常升水）'}</span>
+          </div>
+          <div class="risk-box" style="border-left-color:${netDealerFlow < 0 ? '#B91C1C' : '#0F766E'};">
+            <span class="risk-box-k">做市商被动净对冲流</span>
+            <span class="risk-box-v">${netDealerFlow >= 0 ? '+$' : '-$'}${Math.abs(netDealerFlow).toFixed(2)}B (${netDealerFlow < 0 ? '被迫砸盘' : '机械买盘'})</span>
+          </div>
+          <div class="risk-box" style="border-left-color:#000000;">
+            <span class="risk-box-k">交易台微观结构判定</span>
+            <span class="risk-box-v" style="font-size:0.86rem;font-family:var(--font-sans);">${verdict}</span>
+          </div>
+        `;
+
+        // LEFT SVG: VIX Term Structure Curve
+        const sv = document.getElementById('vix-curve-svg');
+        sv.innerHTML = '';
+        sv.appendChild(svgEl('text', { x: 14, y: 20, 'font-size': '12.5', 'font-weight': '700' }, 'VIX 期货期限结构曲线（Spot → 6M）与“击球点”警戒线'));
+
+        const m1 = Math.max(10, +(st.vix + st.slope * 0.25).toFixed(1));
+        const m2 = Math.max(11, +(m1 + st.slope).toFixed(1));
+        const m3 = Math.max(12, +(m2 + st.slope * 0.45 + 0.4).toFixed(1));
+        const m6 = Math.max(13.5, +(m3 + st.slope * 0.25 + 0.7).toFixed(1));
+        const curvePts = [
+          { k: 'VIX 现货', v: st.vix },
+          { k: 'M1 近月', v: m1 },
+          { k: 'M2 次月', v: m2 },
+          { k: 'M3 季月', v: m3 },
+          { k: 'M6 远月', v: m6 }
+        ];
+
+        const pL = 46, pR = 24, pT = 42, pB = 40, W = 560, H = 285;
+        const cW = W - pL - pR, cH = H - pT - pB;
+        const minV = 10, maxV = 46;
+        const xOf = (idx) => pL + (idx / (curvePts.length - 1)) * cW;
+        const yOf = (v) => pT + cH - ((Math.min(maxV, Math.max(minV, v)) - minV) / (maxV - minV)) * cH;
+
+        [15, 20, 28, 35, 42].forEach(tick => {
+          const y = yOf(tick);
+          const isStrike = tick === 28;
+          sv.appendChild(svgEl('line', {
+            x1: pL, y1: y, x2: W - pR, y2: y,
+            stroke: isStrike ? '#B91C1C' : '#E2E8F0',
+            'stroke-width': isStrike ? '1.4' : '1',
+            'stroke-dasharray': isStrike ? '5,3' : 'none'
+          }));
+          sv.appendChild(svgEl('text', {
+            x: pL - 8, y: y + 4, 'text-anchor': 'end', 'font-size': '10', 'font-family': 'var(--font-mono)',
+            'font-weight': isStrike ? '700' : '400'
+          }, String(tick)));
+          if (isStrike) {
+            sv.appendChild(svgEl('text', {
+              x: W - pR - 4, y: y - 5, 'text-anchor': 'end', 'font-size': '10', 'font-weight': '700', style: 'fill:#B91C1C;'
+            }, 'VIX 28 击球点 / 恐慌临界线'));
+          }
+        });
+
+        const pathD = curvePts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i)} ${yOf(p.v)}`).join(' ');
+        const areaD = `${pathD} L ${xOf(4)} ${yOf(minV)} L ${xOf(0)} ${yOf(minV)} Z`;
+        const lineColor = st.slope < 0 ? '#B91C1C' : '#0F766E';
+
+        sv.appendChild(svgEl('path', { d: areaD, fill: lineColor, 'fill-opacity': '0.12' }));
+        sv.appendChild(svgEl('path', { d: pathD, fill: 'none', stroke: lineColor, 'stroke-width': '2.6' }));
+
+        curvePts.forEach((p, i) => {
+          const x = xOf(i), y = yOf(p.v);
+          const dot = svgEl('circle', { cx: x, cy: y, r: 5, fill: '#FFFFFF', stroke: lineColor, 'stroke-width': '2.4', style: 'cursor:pointer;' });
+          sv.appendChild(dot);
+          sv.appendChild(svgEl('text', { x, y: y - 10, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', 'font-family': 'var(--font-mono)' }, p.v.toFixed(1)));
+          sv.appendChild(svgEl('text', { x, y: H - 14, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '600' }, p.k));
+          dot.addEventListener('mouseenter', (e) => showTooltip(e, `${p.k}: ${p.v.toFixed(1)}`, st.slope < 0 ? '当前期限结构呈倒挂（Backwardation），表明短期恐慌保护需求激增，极易放大现货杀跌。' : '当前呈正常升水（Contango），远月高于近月，波动率卖方有序回场。'));
+          dot.addEventListener('mousemove', moveTooltip);
+          dot.addEventListener('mouseleave', hideTooltip);
+        });
+
+        // RIGHT SVG: Dealer Gamma + Vanna Hedging Flow Breakdown
+        const df = document.getElementById('dealer-flow-svg');
+        df.innerHTML = '';
+        df.appendChild(svgEl('text', { x: 14, y: 20, 'font-size': '12.5', 'font-weight': '700' }, '做市商动态对冲流拆解（Gamma + Vanna + 跨市场连带，$B）'));
+
+        const flowBars = [
+          { label: 'Gamma 被动对冲流', val: gammaFlow, tip: '当 Dealer 处于负 Gamma（GEX < 0）且现货下跌时，做市商被迫顺势卖出期货/现货对冲，放大踩踏；正 Gamma 时则逢低买盘托市。' },
+          { label: 'Vanna 波动率对冲流', val: vannaFlow, tip: 'VIX 飙升推高虚值看跌期权 Delta 迫使做市商抛售；一旦恐慌消退、VIX 急跌，Vanna 效应触发大规模机械回补买盘。' },
+          { label: '净做市商总流 (G+V)', val: netDealerFlow, tip: 'Gamma 流与 Vanna 流叠加后的做市商单日净买/卖现货压力。' },
+          { label: '跨市场连带流(金/币)', val: marginSpill, tip: '高波动下多资产账户抛售高流动性黄金与加密货币补缴保证金的估算外溢冲击。' }
+        ];
+
+        const maxAbs = Math.max(12, ...flowBars.map(b => Math.abs(b.val)) ) * 1.18;
+        const leftL = 148, rightPad = 64, topB = 48, rowB = 54;
+        const midX = leftL + (560 - leftL - rightPad) / 2;
+        const halfW = (560 - leftL - rightPad) / 2;
+
+        df.appendChild(svgEl('line', { x1: midX, y1: topB - 10, x2: midX, y2: topB + 4 * rowB - 10, stroke: '#000000', 'stroke-width': '1.5' }));
+        df.appendChild(svgEl('text', { x: midX - 8, y: topB - 14, 'text-anchor': 'end', 'font-size': '10', 'font-weight': '700' }, '← 被动抛售 / 踩踏压力'));
+        df.appendChild(svgEl('text', { x: midX + 8, y: topB - 14, 'text-anchor': 'start', 'font-size': '10', 'font-weight': '700' }, '机械买盘 / 回补挤压 →'));
+
+        flowBars.forEach((b, i) => {
+          const y = topB + i * rowB;
+          const cy = y + 20;
+          df.appendChild(svgEl('text', { x: leftL - 10, y: cy + 4, 'text-anchor': 'end', 'font-size': '11', 'font-weight': i === 2 ? '700' : '600' }, b.label));
+
+          const bw = (Math.abs(b.val) / maxAbs) * halfW;
+          const bx = b.val >= 0 ? midX : midX - bw;
+          const fill = b.val >= 0 ? '#0F766E' : '#B91C1C';
+
+          const rect = svgEl('rect', {
+            x: bx, y: cy - 11, width: Math.max(3, bw), height: 22, rx: 2,
+            fill, 'fill-opacity': i === 2 ? '0.94' : '0.78', stroke: '#000000', 'stroke-width': i === 2 ? '1.4' : '0.9', style: 'cursor:pointer;'
+          });
+          df.appendChild(rect);
+
+          const txtX = b.val >= 0 ? bx + Math.max(3, bw) + 6 : bx - 6;
+          df.appendChild(svgEl('text', {
+            x: txtX, y: cy + 4, 'text-anchor': b.val >= 0 ? 'start' : 'end',
+            'font-size': '11', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+          }, (b.val >= 0 ? '+$' : '-$') + Math.abs(b.val).toFixed(1) + 'B'));
+
+          rect.addEventListener('mouseenter', (e) => showTooltip(e, b.label, `<strong>估算流量：</strong><span class="num">${b.val >= 0 ? '+$' : '-$'}${Math.abs(b.val).toFixed(2)}B</span><br>${b.tip}`));
+          rect.addEventListener('mousemove', moveTooltip);
+          rect.addEventListener('mouseleave', hideTooltip);
+        });
+
+        // Auto-sync checklist micro items when sliders move
+        syncChecklistFromDesk(st);
+      }
+
+      document.querySelectorAll('[data-opt-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-opt-preset]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          const p = OPT_PRESETS[btn.dataset.optPreset];
+          document.getElementById('opt-vix').value = p.vix;
+          document.getElementById('opt-slope').value = p.slope;
+          document.getElementById('opt-gex').value = p.gex;
+          document.getElementById('opt-spot').value = p.spot;
+          renderOptionsDesk();
+        });
+      });
+
+      ['opt-vix', 'opt-slope', 'opt-gex', 'opt-spot'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.querySelectorAll('[data-opt-preset]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          renderOptionsDesk();
+        });
+      });
+
+      /* ---------------- MODEL C: DAILY TRADING DESK CHECKLIST ---------------- */
+      const CHECKLIST_ITEMS = [
+        { id: 'ck_rrp', title: '宏观水管：ON RRP 归零且 TGA > $950B 抽水银行准备金', defaultChecked: true },
+        { id: 'ck_rate', title: '分母压力：10Y 美债站上 5.0% 且 DXY 处于 105 高位', defaultChecked: true },
+        { id: 'ck_vix', title: '期权结构：VIX 期限结构倒挂（Backwardation）或 VIX ≥ 24', defaultChecked: true },
+        { id: 'ck_gamma', title: '做市商敞口：Dealer 落入负 Gamma（GEX < 0）放大双向波动', defaultChecked: true },
+        { id: 'ck_crypto', title: '先行指标：BTC 现货 ETF 持续净流出且链上稳定币收缩', defaultChecked: true },
+        { id: 'ck_corp', title: '一级抽血：大企业发债潮（YTD $2.58T）叠加激进 AI 发行人利差走阔', defaultChecked: true },
+        { id: 'ck_gold', title: '提款机信号：黄金与美股/加密出现同步急跌（相关性 > +0.60）', defaultChecked: true },
+        { id: 'ck_jpy', title: '套息红线：USD/JPY 逼近 160–161 财务省外汇干预警戒带', defaultChecked: true }
+      ];
+
+      let checklistState = {};
+      CHECKLIST_ITEMS.forEach(item => { checklistState[item.id] = item.defaultChecked; });
+
+      function syncChecklistFromDesk(st) {
+        checklistState.ck_vix = (st.slope < 0 || st.vix >= 24);
+        checklistState.ck_gamma = (st.gex < 0);
+        renderChecklist();
+      }
+
+      function renderChecklist() {
+        const grid = document.getElementById('desk-checklist');
+        grid.innerHTML = '';
+
+        let triggered = 0;
+        CHECKLIST_ITEMS.forEach(item => {
+          const checked = !!checklistState[item.id];
+          if (checked) triggered++;
+
+          const label = document.createElement('label');
+          label.className = 'check-row' + (checked ? ' triggered' : '');
+          label.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} data-ck-id="${item.id}" />
+            <span><strong>${checked ? '[已触发] ' : '[未触发] '}</strong>${item.title}</span>
+          `;
+          label.querySelector('input').addEventListener('change', (e) => {
+            checklistState[item.id] = e.target.checked;
+            renderChecklist();
+          });
+          grid.appendChild(label);
+        });
+
+        const pct = Math.round((triggered / CHECKLIST_ITEMS.length) * 100);
+        const stance =
+          triggered >= 7 ? '极端防御 / 哑铃右侧观望（高配货基短债 + 紧盯VIX击球点，严控高贝塔杠杆）' :
+          triggered >= 5 ? '偏防御哑铃配置（核心资产 + 高息债/现金对冲，规避外圈题材）' :
+          triggered >= 3 ? '中性结构轮动（精选盈利兑现主线与防御性现金流资产）' :
+          '流动性友好 / 左侧进攻（逐步提升风险资产与高弹性敞口）';
+        const barColor = triggered >= 6 ? '#B91C1C' : (triggered >= 4 ? '#B45309' : '#0F766E');
+
+        document.getElementById('check-meter').innerHTML = `
+          <div>
+            <strong>风险警戒触发数：</strong><span class="num" style="font-size:1.05rem;font-weight:700;">${triggered} / ${CHECKLIST_ITEMS.length}</span>
+          </div>
+          <div class="meter-bar-wrap" aria-label="流动性紧缩警戒度 ${pct}%">
+            <div class="meter-bar-fill" style="width:${pct}%;background:${barColor};"></div>
+          </div>
+          <div><strong>交易台策略映射：</strong>${stance}</div>
+        `;
+      }
+
+      document.getElementById('reset-checklist-btn').addEventListener('click', () => {
+        CHECKLIST_ITEMS.forEach(item => { checklistState[item.id] = item.defaultChecked; });
+        const p = OPT_PRESETS.dec2026;
+        document.getElementById('opt-vix').value = p.vix;
+        document.getElementById('opt-slope').value = p.slope;
+        document.getElementById('opt-gex').value = p.gex;
+        document.getElementById('opt-spot').value = p.spot;
+        document.getElementById('tighten-slider').value = 78;
+        renderShrinkCircle();
+        renderOptionsDesk();
+      });
+
+      /* ========================================================================
+         10. INITIALIZATION
+         ======================================================================== */
+      syncFilterCounts();
+      renderNetLiquidityPlumbing();
+      renderG4Divergence();
+      renderScenario();
+      renderShrinkCircle();
+      renderOptionsDesk();
+      renderSankey();
+      renderDivergence();
+      renderQuadrant();
+      renderDrilldown();
+      renderHeatmap();
+      renderMultiples();
+      renderCorpDebtSpecial();
+      renderTable();
+      renderDossiers();
+    })();
+  </script>
+</body>
+</html>
