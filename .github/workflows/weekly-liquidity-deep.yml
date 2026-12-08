@@ -1,9 +1,9 @@
-name: Weekly & Monthly Deep Liquidity Maintenance (每周六北京时间 12:00)
+name: Weekly & Monthly Deep Liquidity Maintenance (每周六北京时间 12:17)
 
 on:
   schedule:
-    # 04:00 UTC Saturday = 12:00 Asia/Shanghai Saturday
-    - cron: '0 4 * * 6'
+    # 04:17 UTC Saturday = 12:17 Asia/Shanghai Saturday (off-peak minute)
+    - cron: '17 4 * * 6'
   workflow_dispatch:
 
 permissions:

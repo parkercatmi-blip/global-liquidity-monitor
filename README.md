@@ -33,8 +33,8 @@ git push -u origin main
 
 | 工作流文件 | 执行时间（北京时间） | 维护内容 |
 | :--- | :--- | :--- |
-| `daily-liquidity-sync.yml` | 周一至周五 **12:00**（`0 4 * * 1-5` UTC） | 日频抓取 10Y 美债/DXY/USD·JPY/金银油铜/BTC/VIX/SOX 并刷新日频指标与 Checklist |
-| `weekly-liquidity-deep.yml` | 每周六 **12:00**（`0 4 * * 6` UTC） | 拉取 Fed H.4.1（总资产/TGA/RRP/准备金）、IG/HY 利差与月度宏观/大企业发债数据，全量深度刷新五篇研报 |
+| `daily-liquidity-sync.yml` | 周一至周五 **12:17**（`17 4 * * 1-5` UTC，错峰避开整点排队） | 日频抓取 10Y 美债/DXY/USD·JPY/金银油铜/BTC/VIX/SOX 并刷新日频指标与 Checklist |
+| `weekly-liquidity-deep.yml` | 每周六 **12:17**（`17 4 * * 6` UTC，错峰避开整点排队） | 拉取 Fed H.4.1（总资产/TGA/RRP/准备金）、IG/HY 利差与月度宏观/大企业发债数据，全量深度刷新五篇研报 |
 
 前往仓库 **Settings → Secrets and variables → Actions → New repository secret**，按需添加：
 

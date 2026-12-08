@@ -8,8 +8,8 @@ on:
       - 'data/latest-snapshot.json'
   workflow_run:
     workflows:
-      - 'Daily Global Liquidity Sync (工作日北京时间 12:00)'
-      - 'Weekly & Monthly Deep Liquidity Maintenance (每周六北京时间 12:00)'
+      - 'Daily Global Liquidity Sync (工作日北京时间 12:17)'
+      - 'Weekly & Monthly Deep Liquidity Maintenance (每周六北京时间 12:17)'
     types:
       - completed
   workflow_dispatch:
