@@ -1318,7 +1318,7 @@
     <section class="masthead">
       <div class="kicker-row">
         <span>GLOBAL MACRO &amp; CROSS-ASSET LIQUIDITY MONOGRAPH // 机构级全球流动性深度研报</span>
-        <span>数据基准期：2026-12-10 01:54 CST（自动同步：日频快刷）</span>
+        <span>数据基准期：2026-12-10 13:49 CST（自动同步：日频快刷）</span>
       </div>
       <div class="masthead-grid">
         <div>
@@ -1350,13 +1350,13 @@
       </div>
       <div class="kpi-cell">
         <span class="kpi-label">美国10年期国债 / 实际利率</span>
-        <span class="kpi-val">5.05% / ~1.75%</span>
-        <span class="kpi-sub"><span class="dot" style="background: var(--c-outflow);"></span>名义 5.01–5.08% 减核心PCE 3.3%</span>
+        <span class="kpi-val">4.94% / ~1.64%</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-outflow);"></span>10Y回落至 4.94%（-1.34%）减核心PCE 3.3%</span>
       </div>
       <div class="kpi-cell">
         <span class="kpi-label">美元指数 (DXY) / USD·JPY</span>
-        <span class="kpi-val">105.1 / 160.5</span>
-        <span class="kpi-sub"><span class="dot" style="background: var(--c-gold);"></span>美元21个月高点；日元触干预红线</span>
+        <span class="kpi-val">104.65 / 160.95</span>
+        <span class="kpi-sub"><span class="dot" style="background: var(--c-gold);"></span>DXY 104.65 横盘；日元逼近 161 干预红线</span>
       </div>
       <div class="kpi-cell">
         <span class="kpi-label">全球货币市场基金 (MMF)</span>
@@ -1822,9 +1822,9 @@
           <div class="slider-item">
             <div class="slider-top">
               <label for="opt-vix">VIX 现货恐慌指数</label>
-              <span class="slider-val" id="opt-vix-val">21.5</span>
+              <span class="slider-val" id="opt-vix-val">20.7</span>
             </div>
-            <input type="range" id="opt-vix" min="11" max="45" step="0.5" value="21.5" />
+            <input type="range" id="opt-vix" min="11" max="45" step="0.1" value="20.7" />
             <span class="slider-hint">≥28 触发“VIX 击球点”左侧警戒</span>
           </div>
           <div class="slider-item">
@@ -2132,7 +2132,7 @@
           color: '#047857',
           statusGroup: 'inflow',
           statusLabel: '防御净流入',
-          price: '10Y 美债 5.01%–5.08% | 短债领跑',
+          price: '10Y 美债 4.94%（-1.34%）| 短债领跑',
           recentFlow: 76,
           ytdFlow: 84,
           liquidity: 96,
@@ -2157,7 +2157,7 @@
           color: '#9D174D',
           statusGroup: 'inflow',
           statusLabel: '一级巨量抽血/利差紧绷',
-          price: 'IG 5.95% (OAS 94bp) | HY 8.40% (351bp)',
+          price: 'IG 5.95% (OAS 94bp) · LQD $103.66 | HY 8.40% · HYG $76.34',
           recentFlow: 64,
           ytdFlow: 91,
           liquidity: 74,
@@ -2232,7 +2232,7 @@
           color: '#1D4ED8',
           statusGroup: 'outflow',
           statusLabel: '剧烈震荡/内部换仓',
-          price: 'SOX 剧烈震荡 | SOXX 11月底触及超卖',
+          price: 'SOX 9,228.15（+3.29%）| 超卖修复震荡',
           recentFlow: -28,
           ytdFlow: 66,
           liquidity: 89,
@@ -2282,7 +2282,7 @@
           color: '#B45309',
           statusGroup: 'outflow',
           statusLabel: '高位回调/12月初企稳',
-          price: '现货 $3,600–$3,700/oz（年内高点 >$5,500）',
+          price: 'COMEX金 $3,811.9/oz（+0.27%）| GLD $352.71（+2.35%）',
           recentFlow: -54,
           ytdFlow: 52,
           liquidity: 91,
@@ -2307,7 +2307,7 @@
           color: '#334155',
           statusGroup: 'outflow',
           statusLabel: '过剩预期/投机撤离',
-          price: '布伦特 $93–$96/桶 | WTI $83–$85/桶',
+          price: '布伦特 $87.81/桶（-2.11%）| WTI $82.00/桶（-0.01%）',
           recentFlow: -65,
           ytdFlow: -12,
           liquidity: 87,
@@ -2332,7 +2332,7 @@
           color: '#C2410C',
           statusGroup: 'outflow',
           statusLabel: '历史级回撤/累库出清',
-          price: '铜 ~$12,122/吨 | 银 $43–$46/oz（高点 $118+）',
+          price: '铜 ~$12,412/吨（+0.90%）| 银 $45.78/oz（+0.69%）',
           recentFlow: -72,
           ytdFlow: 14,
           liquidity: 78,
@@ -2357,7 +2357,7 @@
           color: '#6D28D9',
           statusGroup: 'outflow',
           statusLabel: '剧烈失血/流动性枯竭',
-          price: 'BTC <$60,000（11月跌~23%）',
+          price: 'BTC $48,632（+2.82%）| IBIT $28.37（+5.66%）',
           recentFlow: -94,
           ytdFlow: -35,
           liquidity: 84,
@@ -3963,7 +3963,7 @@
 
       /* ---------------- MODEL B: OPTIONS MICROSTRUCTURE DESK ---------------- */
       const OPT_PRESETS = {
-        dec2026: { vix: 21.5, slope: -0.4, gex: -2.8, spot: -1.5 },
+        dec2026: { vix: 20.7, slope: -0.4, gex: -2.8, spot: -1.5 },
         crash:   { vix: 32.0, slope: -4.2, gex: -6.5, spot: -3.8 },
         vanna:   { vix: 15.5, slope:  2.4, gex:  3.2, spot:  2.5 },
         opex:    { vix: 14.0, slope:  1.8, gex:  5.0, spot:  0.2 }
@@ -4173,13 +4173,13 @@
       /* ---------------- MODEL C: DAILY TRADING DESK CHECKLIST ---------------- */
       const CHECKLIST_ITEMS = [
         { id: 'ck_rrp', title: '宏观水管：ON RRP 归零且 TGA > $950B 抽水银行准备金', defaultChecked: true },
-        { id: 'ck_rate', title: '分母压力：10Y 美债站上 5.0% 且 DXY 处于 105 高位', defaultChecked: true },
-        { id: 'ck_vix', title: '期权结构：VIX 期限结构倒挂（Backwardation）或 VIX ≥ 24', defaultChecked: true },
+        { id: 'ck_rate', title: '分母压力：10Y 美债站上 5.0% 且 DXY 处于 105 高位（当前 4.94% / 104.65，暂缓）', defaultChecked: false },
+        { id: 'ck_vix', title: '期权结构：VIX 期限结构倒挂（Backwardation）或 VIX ≥ 24（现货回落至 20.73）', defaultChecked: true },
         { id: 'ck_gamma', title: '做市商敞口：Dealer 落入负 Gamma（GEX < 0）放大双向波动', defaultChecked: true },
-        { id: 'ck_crypto', title: '先行指标：BTC 现货 ETF 持续净流出且链上稳定币收缩', defaultChecked: true },
+        { id: 'ck_crypto', title: '先行指标：BTC 现货 ETF 持续净流出且链上稳定币收缩（BTC 日内反抽至 $48,632）', defaultChecked: true },
         { id: 'ck_corp', title: '一级抽血：大企业发债潮（YTD $2.58T）叠加激进 AI 发行人利差走阔', defaultChecked: true },
-        { id: 'ck_gold', title: '提款机信号：黄金与美股/加密出现同步急跌（相关性 > +0.60）', defaultChecked: true },
-        { id: 'ck_jpy', title: '套息红线：USD/JPY 逼近 160–161 财务省外汇干预警戒带', defaultChecked: true }
+        { id: 'ck_gold', title: '提款机信号：黄金与美股/加密出现同步急跌（当日金/股/币同步反弹，暂未触发）', defaultChecked: false },
+        { id: 'ck_jpy', title: '套息红线：USD/JPY 逼近 160–161 财务省外汇干预警戒带（现 160.95）', defaultChecked: true }
       ];
 
       let checklistState = {};
