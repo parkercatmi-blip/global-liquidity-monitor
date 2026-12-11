@@ -1,113 +1,113 @@
 {
   "mode": "daily",
-  "fetchedAtUtc": "2026-12-10T19:39:39.349Z",
-  "fetchedAtBeijing": "2026-12-11 03:39",
+  "fetchedAtUtc": "2026-12-11T20:50:04.562Z",
+  "fetchedAtBeijing": "2026-12-12 04:50",
   "market": {
-    "usdjpy": {
-      "symbol": "JPY=X",
-      "price": 161.64,
-      "changePct": 0.56,
-      "currency": "JPY",
-      "asOf": "2026-12-10T19:39:39.000Z"
-    },
-    "copper": {
-      "symbol": "HG=F",
-      "price": 5.53,
-      "changePct": -0.81,
+    "dxy": {
+      "symbol": "DX-Y.NYB",
+      "price": 105.49,
+      "changePct": -0.17,
       "currency": "USD",
-      "asOf": "2026-12-10T19:29:32.000Z",
-      "approxUsdPerTon": 12192
-    },
-    "gld": {
-      "symbol": "GLD",
-      "price": 339.18,
-      "changePct": -3.84,
-      "currency": "USD",
-      "asOf": "2026-12-10T19:39:38.000Z"
-    },
-    "ibit": {
-      "symbol": "IBIT",
-      "price": 26.79,
-      "changePct": -5.57,
-      "currency": "USD",
-      "asOf": "2026-12-10T19:39:39.000Z"
+      "asOf": "2026-12-11T20:40:00.000Z"
     },
     "us10y": {
       "symbol": "^TNX",
-      "price": 4.92,
-      "changePct": -0.28,
+      "price": 4.88,
+      "changePct": -0.93,
       "currency": "USD",
-      "asOf": "2026-12-10T19:24:36.000Z"
-    },
-    "vix": {
-      "symbol": "^VIX",
-      "price": 25.72,
-      "changePct": 24.07,
-      "currency": "USD",
-      "asOf": "2026-12-10T19:24:31.000Z"
+      "asOf": "2026-12-11T19:59:55.000Z"
     },
     "silver": {
       "symbol": "SI=F",
-      "price": 43.98,
-      "changePct": -3.27,
+      "price": 43.73,
+      "changePct": -0.39,
       "currency": "USD",
-      "asOf": "2026-12-10T19:29:32.000Z"
+      "asOf": "2026-12-11T20:39:48.000Z"
+    },
+    "usdjpy": {
+      "symbol": "JPY=X",
+      "price": 161.38,
+      "changePct": 0.17,
+      "currency": "JPY",
+      "asOf": "2026-12-11T20:50:04.000Z"
     },
     "wti": {
       "symbol": "CL=F",
-      "price": 81.93,
-      "changePct": -0.1,
+      "price": 76.97,
+      "changePct": -6.03,
       "currency": "USD",
-      "asOf": "2026-12-10T19:29:40.000Z"
+      "asOf": "2026-12-11T20:40:02.000Z"
     },
-    "btc": {
-      "symbol": "BTC-USD",
-      "price": 47355.61,
-      "changePct": -6.08,
+    "gld": {
+      "symbol": "GLD",
+      "price": 340.8,
+      "changePct": 0.79,
       "currency": "USD",
-      "asOf": "2026-12-10T19:39:35.000Z"
+      "asOf": "2026-12-11T20:50:02.000Z"
     },
-    "brent": {
-      "symbol": "BZ=F",
-      "price": 90.21,
-      "changePct": 0.57,
+    "vix": {
+      "symbol": "^VIX",
+      "price": 23.81,
+      "changePct": -9.23,
       "currency": "USD",
-      "asOf": "2026-12-10T19:29:32.000Z"
-    },
-    "gold": {
-      "symbol": "GC=F",
-      "price": 3730.5,
-      "changePct": -1.88,
-      "currency": "USD",
-      "asOf": "2026-12-10T19:29:35.000Z"
-    },
-    "dxy": {
-      "symbol": "DX-Y.NYB",
-      "price": 105.59,
-      "changePct": 0.9,
-      "currency": "USD",
-      "asOf": "2026-12-10T19:29:38.000Z"
-    },
-    "lqd": {
-      "symbol": "LQD",
-      "price": 103.79,
-      "changePct": 0.13,
-      "currency": "USD",
-      "asOf": "2026-12-10T19:39:38.000Z"
+      "asOf": "2026-12-11T20:35:01.000Z"
     },
     "sox": {
       "symbol": "^SOX",
-      "price": 8903.08,
-      "changePct": -3.52,
+      "price": 9143.64,
+      "changePct": 3.96,
       "currency": "USD",
-      "asOf": "2026-12-10T19:39:37.000Z"
+      "asOf": "2026-12-11T20:50:01.000Z"
+    },
+    "brent": {
+      "symbol": "BZ=F",
+      "price": 82.81,
+      "changePct": -8.17,
+      "currency": "USD",
+      "asOf": "2026-12-11T20:39:29.000Z"
     },
     "hyg": {
       "symbol": "HYG",
-      "price": 76.09,
-      "changePct": -0.33,
+      "price": 76.13,
+      "changePct": 0.23,
       "currency": "USD",
-      "asOf": "2026-12-10T19:39:30.000Z"
+      "asOf": "2026-12-11T20:50:02.000Z"
+    },
+    "lqd": {
+      "symbol": "LQD",
+      "price": 103.85,
+      "changePct": 0.1,
+      "currency": "USD",
+      "asOf": "2026-12-11T20:50:02.000Z"
+    },
+    "copper": {
+      "symbol": "HG=F",
+      "price": 5.48,
+      "changePct": 0.04,
+      "currency": "USD",
+      "asOf": "2026-12-11T20:39:35.000Z",
+      "approxUsdPerTon": 12081
+    },
+    "ibit": {
+      "symbol": "IBIT",
+      "price": 26.33,
+      "changePct": -1.59,
+      "currency": "USD",
+      "asOf": "2026-12-11T20:50:00.000Z"
+    },
+    "btc": {
+      "symbol": "BTC-USD",
+      "price": 46563.33,
+      "changePct": -0.67,
+      "currency": "USD",
+      "asOf": "2026-12-11T20:50:03.000Z"
+    },
+    "gold": {
+      "symbol": "GC=F",
+      "price": 3742.9,
+      "changePct": -0.08,
+      "currency": "USD",
+      "asOf": "2026-12-11T20:40:00.000Z"
     }
   },
   "fred": {},
