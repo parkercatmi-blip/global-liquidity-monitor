@@ -78,3 +78,33 @@ console.log(
   '| DOM IDs:', ids.length,
   '| Anchors:', hrefs.length
 );
+
+const assert = require('node:assert/strict');
+const fx = html.match(/<script id="snapshot-fx-script">([\s\S]*?)<\/script>/);
+assert.ok(fx, 'Missing snapshot-driven FX script');
+assert.match(html, /id="snapshot-fx-value">— \/ —<\/span>/, 'FX must not ship hard-coded quotes');
+assert.match(html, /行情快照抓取：/);
+assert.match(html, /研报正文基准：/);
+const runFx = new Function('document', 'fetch', 'return ' + fx[1].trim());
+
+async function verifyFx() {
+  const nodes = { 'snapshot-fx-value': {}, 'snapshot-fx-detail': {} };
+  const doc = { getElementById: id => nodes[id] };
+  const snapshot = { market: {
+    dxy: { price: 106.12, changePct: 0.07, asOf: '2026-12-18T10:21:54Z' },
+    usdjpy: { price: 161.9, asOf: '2026-12-18T10:30:00Z' }
+  } };
+  await runFx(doc, async (url) => {
+    assert.equal(url, './data/latest-snapshot.json');
+    return { ok: true, json: async () => snapshot };
+  });
+  assert.equal(nodes['snapshot-fx-value'].textContent, '106.12 / 161.90');
+  assert.match(nodes['snapshot-fx-detail'].textContent, /\+0\.07%.*18:21/);
+  await runFx(doc, async () => ({ ok: true, json: async () => ({ market: { usdjpy: snapshot.market.usdjpy } }) }));
+  assert.equal(nodes['snapshot-fx-value'].textContent, '— / 161.90');
+  await runFx(doc, async () => ({ ok: false }));
+  assert.equal(nodes['snapshot-fx-value'].textContent, '— / —');
+  assert.match(nodes['snapshot-fx-detail'].textContent, /暂不可用/);
+  console.log('VERIFICATION PASSED | Snapshot FX values, timestamps, partial and unavailable states');
+}
+verifyFx().catch(error => { console.error(error); process.exitCode = 1; });
