@@ -155,8 +155,8 @@ async function main() {
   if (touchTimestamp && fs.existsSync(HTML_PATH)) {
     let html = fs.readFileSync(HTML_PATH, 'utf8');
     const updated = html.replace(
-      /数据基准期：[^<]+/,
-      `数据基准期：${snapshot.fetchedAtBeijing} CST（自动同步：${mode === 'weekly' ? '周月频深修' : '日频快刷'}）`
+      /(?:行情快照抓取|数据基准期)：[^<]+/,
+      `行情快照抓取：${snapshot.fetchedAtBeijing}（北京时间）`
     );
     if (updated !== html) {
       fs.writeFileSync(HTML_PATH, updated, 'utf8');
