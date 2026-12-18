@@ -1318,7 +1318,8 @@
     <section class="masthead">
       <div class="kicker-row">
         <span>GLOBAL MACRO &amp; CROSS-ASSET LIQUIDITY MONOGRAPH // 机构级全球流动性深度研报</span>
-        <span>数据基准期：2026-12-18 18:31 CST（自动同步：日频快刷）</span>
+        <span>行情快照抓取：2026-12-18 18:31（北京时间）</span>
+        <span>研报正文基准：以各章节标注为准</span>
       </div>
       <div class="masthead-grid">
         <div>
@@ -1355,8 +1356,8 @@
       </div>
       <div class="kpi-cell">
         <span class="kpi-label">美元指数 (DXY) / USD·JPY</span>
-        <span class="kpi-val">105.59 / 161.64</span>
-        <span class="kpi-sub"><span class="dot" style="background: var(--c-gold);"></span>DXY 105.59（+0.90%）重上105；日元破161警戒带</span>
+        <span class="kpi-val" id="snapshot-fx-value">— / —</span>
+        <span class="kpi-sub" id="snapshot-fx-detail" aria-live="polite">正在读取行情快照…</span>
       </div>
       <div class="kpi-cell">
         <span class="kpi-label">全球货币市场基金 (MMF)</span>
@@ -4263,6 +4264,39 @@
       renderTable();
       renderDossiers();
     })();
+  </script>
+  <script id="snapshot-fx-script">
+(async () => {
+  const value = document.getElementById('snapshot-fx-value');
+  const detail = document.getElementById('snapshot-fx-detail');
+  const timeFormat = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  function readQuote(record) {
+    if (!record || !Number.isFinite(record.price) || record.price <= 0 ||
+        typeof record.asOf !== 'string' || !Number.isFinite(Date.parse(record.asOf))) return null;
+    return record;
+  }
+  function quoteDetail(name, row) {
+    if (!row) return name + ' 暂无有效报价';
+    const move = Number.isFinite(row.changePct)
+      ? ' ' + (row.changePct > 0 ? '+' : '') + row.changePct.toFixed(2) + '%' : '';
+    return name + move + '（北京时间 ' + timeFormat.format(new Date(row.asOf)) + '）';
+  }
+  try {
+    const response = await fetch('./data/latest-snapshot.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Snapshot unavailable');
+    const data = await response.json();
+    const dxy = readQuote(data?.market?.dxy);
+    const jpy = readQuote(data?.market?.usdjpy);
+    value.textContent = [dxy, jpy].map(row => row ? row.price.toFixed(2) : '—').join(' / ');
+    detail.textContent = quoteDetail('DXY', dxy) + ' · ' + quoteDetail('USD/JPY', jpy);
+  } catch {
+    value.textContent = '— / —';
+    detail.textContent = '行情快照暂不可用，未显示历史报价。';
+  }
+})();
   </script>
 </body>
 </html>
