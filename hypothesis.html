@@ -14,15 +14,16 @@ table{width:100%;border-collapse:collapse;border-block:2px solid #000;text-align
 article{margin:18px 0 26px}summary{cursor:pointer}code{font-size:.9em}
 </style></head><body><main>
 <header><p class="tag">全球流动性看板</p><h1>假设验证</h1><p>在观察开始前登记：若 DXY 下跌，只有 USDCNY 下行且 CFETS 上行，才支持人民币同时对美元与一篮子货币走强。</p></header>
+<section aria-labelledby="market-title"><h2 id="market-title">真实数据</h2><p id="market-note" role="status">正在检查同目录的已核对历史数据。</p><div class="controls"><button type="button" id="load-market">重新读取行情记录</button><label for="market-file">离线导入行情 JSON</label> <input id="market-file" type="file" accept=".json,application/json"></div></section>
 <form id="review-form">
 <h2><label for="records">观察记录</label></h2>
 <p id="input-help">粘贴一条 JSON 记录，或一组历史记录。每项保留起止报价、发布时间与来源。同一窗口没有可比报价时，保留缺项，不拿旧值替换。</p>
 <textarea id="records" aria-describedby="input-help" spellcheck="false" required></textarea>
 <div class="controls"><button type="submit">验证记录</button><button type="button" id="load-example">载入合成样例</button></div>
 </form>
-<p id="message" role="status" aria-live="polite">等待输入。此页只读取输入，不抓报价、不存储或发送数据。</p>
+<p id="message" role="status" aria-live="polite">等待输入。此页只读，不连接交易。</p>
 <section id="results" aria-label="验证结果"></section>
-<details><summary>字段说明</summary><p>登记时间 <code>registeredAt</code> 必须早于起日；<code>start</code>、<code>end</code> 为统一的报价参考日期。每条报价的 <code>availableAt</code> 是首次可得时间，不是抓取时间。CFETS 如非每日发布，请选可用的共同参考日期；不要用日频涨跌直接对比周频涨跌。来源链接用于人工核对，页面不会自动验证源站或防止回填。</p></details>
+<details><summary>字段说明</summary><p>登记时间 <code>registeredAt</code> 必须早于起日；<code>start</code>、<code>end</code> 为统一的报价参考日期。每条报价的 <code>availableAt</code> 是首次可得时间，不是抓取时间。CFETS 如非每日发布，请选可用的共同参考日期；不要用日频涨跌直接对比周频涨跌。来源链接用于人工核对。历史回放如果无法核实首次可得时间，显示核对时点并明确标注；不计作事前验证。</p></details>
 </main><script>
 "use strict";
 
@@ -39,11 +40,13 @@ function validTime(s) {
     Number.isFinite(Date.parse(s));
 }
 function getResult(record, now = new Date().toISOString()) {
+  const historical = record?.kind === "historical";
+  const referenceTime = historical ? record?.capturedAt : record?.registeredAt;
   if (!record || typeof record !== "object" || !validDay(record.start) ||
       !validDay(record.end) || record.start >= record.end ||
-      !validTime(record.registeredAt) || record.registeredAt.slice(0,10) >= record.start ||
-      !validTime(now) || Date.parse(record.registeredAt) > Date.parse(now)) {
-    return {state:"invalid", label:"登记信息无效", reason:"登记必须早于观察起点；起止日期使用 YYYY-MM-DD，时间使用 UTC（以 Z 结尾）。"};
+      !validTime(referenceTime) || (historical ? referenceTime.slice(0,10) <= record.end : referenceTime.slice(0,10) >= record.start) ||
+      !validTime(now) || Date.parse(referenceTime) > Date.parse(now)) {
+    return {state:"invalid", label:"登记信息无效", reason:"事前登记须早于观察起点，历史回放须记录观察结束后的核对时间。日期用 YYYY-MM-DD，时间用 UTC（以 Z 结尾）。"};
   }
   const rows = [];
   let complete = true;
@@ -67,7 +70,7 @@ function getResult(record, now = new Date().toISOString()) {
     rows.push({name,start:issueA ? null : a,end:issueB ? null : b,issueA,issueB,
       move:issueA || issueB ? null : b.value > a.value ? 1 : b.value < a.value ? -1 : 0});
   }
-  const result = (state,label,reason) => ({state,label,reason,rows});
+  const result = (state,label,reason) => ({state,label,reason,rows,historical});
   if (now.slice(0,10) <= record.end) return result("pending","观察未结束","截止日结束后，再用已发布的同区间报价验证。");
   if (!complete) return result("missing","数据不足","缺失、错期或尚未发布的报价不能用旧值补齐。");
   const [dxy,usd,cny] = rows.map(r => r.move);
@@ -89,9 +92,10 @@ function render(records) {
   for (const record of records) {
     const r = getResult(record, now);
     const item = el("article");
-    item.append(el("h2", (sampleMode ? "合成样例 · " : "") + r.label));
-    if (r.rows) item.append(el("p", record.start + " 至 " + record.end + " · 登记 " + record.registeredAt));
+    item.append(el("h2", (sampleMode ? "合成样例 · " : r.historical ? "历史回放 · " : "") + r.label));
+    if (r.rows) item.append(el("p", record.start + " 至 " + record.end + (r.historical ? " · 核对 " + record.capturedAt : " · 登记 " + record.registeredAt)));
     item.append(el("p", r.reason));
+    if (r.historical) item.append(el("p","历史数据用于核对口径，不计入事前登记的验证结果。"));
     if (r.rows) {
       const box = el("div"); box.className = "table-wrap";
       const table = el("table");
@@ -105,6 +109,7 @@ function render(records) {
           const td = el("td", p ? String(p.value) : issue);
           if (p) {
             td.append(el("small", p.date + " · " + p.availableAt));
+            if (typeof p.timeBasis === "string") td.append(el("small",p.timeBasis));
             if (!sampleMode) {
               const link = el("a","报价来源"); link.href = new URL(p.source).href; link.target = "_blank"; link.rel = "noopener noreferrer"; td.append(link);
             }
@@ -135,4 +140,37 @@ document.getElementById("review-form").addEventListener("submit", e => {
     results.replaceChildren(); message.textContent = "无法读取 JSON。请检查引号、逗号和括号。";
   }
 });
+
+const marketNote = document.getElementById("market-note");
+function readMarketPayload(data) {
+  if (!validTime(data?.updatedAt) || Date.parse(data.updatedAt) > Date.now() ||
+      typeof data.method !== "string" || !Array.isArray(data.records) ||
+      !data.records.length || data.records.length > 100 || data.records.some(r =>
+        r?.kind !== "historical" || getResult(r).state === "invalid")) {
+    throw Error("未识别的历史行情文件");
+  }
+  sampleMode = false;
+  render(data.records);
+  marketNote.textContent = "最后核对：" + data.updatedAt + "。 " + data.method;
+}
+async function loadMarket() {
+  if (location.protocol === "file:") { marketNote.textContent = "离线时请导入仓库的 data/hypothesis-market.json。"; return; }
+  marketNote.textContent = "正在读取已核对历史数据。";
+  try {
+    const res = await fetch("./data/hypothesis-market.json", {cache:"no-store",credentials:"same-origin"});
+    if (!res.ok) throw Error("历史数据未发布");
+    readMarketPayload(await res.json());
+  } catch { marketNote.textContent = "历史数据暂不可读。可手动导入仓库的数据文件。"; }
+}
+document.getElementById("load-market").addEventListener("click",loadMarket);
+document.getElementById("market-file").addEventListener("change", async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    if (file.size > 2_000_000) throw Error("文件过大");
+    readMarketPayload(JSON.parse(await file.text()));
+  } catch { marketNote.textContent = "无法导入：请选择有效的历史行情 JSON（不超过 2 MB）。"; }
+  finally { e.target.value = ""; }
+});
+if (typeof location !== "undefined") loadMarket();
 </script></body></html>
