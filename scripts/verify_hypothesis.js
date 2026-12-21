@@ -47,4 +47,24 @@ ids.records.events.input();
 ids["review-form"].events.submit({ preventDefault(){} });
 assert.match(ids.results.text, /数据不足/);
 assert.match(ids.results.text, /报价来源/);
-console.log("PASS: 12 rule branches and 3 form flows");
+const market = JSON.parse(readFileSync(require("node:path").join(__dirname, "..", "data", "hypothesis-market.json"), "utf8"));
+assert.equal(ctx.getResult(market.records[0], market.updatedAt).state, "inactive");
+assert.equal(ctx.getResult(market.records[0], "2026-12-21T16:00:00Z").state, "invalid");
+for (const r of market.records) {
+  assert.equal(ctx.getResult(r,market.updatedAt).historical,true);
+  for (const obs of Object.values(r.observations)) {
+    for (const p of Object.values(obs)) {
+      assert.equal(new URL(p.source).protocol,"https:");
+      assert.ok(p.timeBasis);
+    }
+  }
+}
+const historicNoFlag = {...market.records[0]};
+delete historicNoFlag.kind;
+assert.equal(ctx.getResult(historicNoFlag,market.updatedAt).state,"invalid");
+vm.runInContext("readMarketPayload",ctx)(market);
+assert.match(ids.results.text,/历史回放 · 条件未触发/);
+assert.match(ids.results.text,/6\.70269/);
+assert.match(ids.results.text,/106\.19/);
+assert.throws(()=>vm.runInContext("readMarketPayload",ctx)({...market,records:[historicNoFlag]}));
+console.log("PASS: 12 rule cases, 3 form flows and historical source/import checks");
