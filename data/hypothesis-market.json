@@ -1,0 +1,64 @@
+{
+  "updatedAt": "2026-12-21T16:36:15Z",
+  "method": "同一参考日期，不代表同一时刻；DXY 取 ICE 日线收盘，不取盘中快照；USDCNY 取北京时间 16:30 的在岸即期收盘，不混用中间价、离岸价或夜盘；CFETS 按上一中国交易周最后交易日计。",
+  "records": [
+    {
+      "kind": "historical",
+      "capturedAt": "2026-12-21T16:36:15Z",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "observations": {
+        "DXY": {
+          "start": {
+            "date": "2026-12-11",
+            "value": 105.51,
+            "availableAt": "2026-12-21T16:36:15Z",
+            "timeBasis": "核对时点；ICE 日线首次可得时间未核实",
+            "source": "https://finance.yahoo.com/quote/DX-Y.NYB/history/"
+          },
+          "end": {
+            "date": "2026-12-18",
+            "value": 106.29,
+            "availableAt": "2026-12-21T16:36:15Z",
+            "timeBasis": "核对时点；ICE 日线首次可得时间未核实",
+            "source": "https://finance.yahoo.com/quote/DX-Y.NYB/history/"
+          }
+        },
+        "USDCNY": {
+          "start": {
+            "date": "2026-12-11",
+            "value": 6.6785,
+            "availableAt": "2026-12-11T08:43:00Z",
+            "timeBasis": "新华财经发布时间；北京时间 16:30 在岸即期收盘",
+            "source": "https://www.cnfin.com/kx/detail/20261211/4507887_1.html"
+          },
+          "end": {
+            "date": "2026-12-18",
+            "value": 6.70269,
+            "availableAt": "2026-12-18T08:33:00Z",
+            "timeBasis": "新华财经发布时间；北京时间 16:30 在岸即期收盘",
+            "source": "https://www.cnfin.com/kx/detail/20261218/4511099_1.html"
+          }
+        },
+        "CFETS": {
+          "start": {
+            "date": "2026-12-11",
+            "value": 105.92,
+            "availableAt": "2026-12-14T00:30:00Z",
+            "timeBasis": "按交易中心公布的周度发布时间",
+            "source": "https://www.cnfin.com/gs-lb/detail/20261214/4508549_1.html",
+            "benchmarkSource": "https://www.chinamoney.com.cn/chinese/bkrmbidx/"
+          },
+          "end": {
+            "date": "2026-12-18",
+            "value": 106.19,
+            "availableAt": "2026-12-21T00:30:00Z",
+            "timeBasis": "按交易中心公布的周度发布时间",
+            "source": "https://m.cnfin.com/gs-lb/zixun/20261221/4511709_1.html",
+            "benchmarkSource": "https://rfi.chinamoney.com.cn/wlmq/"
+          }
+        }
+      }
+    }
+  ]
+}
