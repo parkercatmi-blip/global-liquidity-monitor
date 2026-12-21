@@ -5,6 +5,8 @@ on:
     branches: ['main']
     paths:
       - 'index.html'
+      - 'hypothesis.html'
+      - 'data/hypothesis-market.json'
       - 'data/latest-snapshot.json'
   workflow_run:
     workflows:
@@ -43,6 +45,8 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html _site/index.html
+          if [ -f hypothesis.html ]; then cp hypothesis.html _site/hypothesis.html; fi
+          if [ -f data/hypothesis-market.json ]; then cp data/hypothesis-market.json _site/data/hypothesis-market.json; fi
           if [ -f data/latest-snapshot.json ]; then
             cp data/latest-snapshot.json _site/data/latest-snapshot.json
           fi
